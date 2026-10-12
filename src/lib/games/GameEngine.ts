@@ -731,8 +731,8 @@ export abstract class BaseGame {
     const activeDuration = (Date.now() - this.startTime - this.totalPausedDuration - currentPaused);
     const elapsedSec = Math.max(1, activeDuration / 1000);
     const elapsedMin = elapsedSec / 60;
-    const grossWPM = Math.round((this.correctKeystrokes / 5) / elapsedMin) || 0;
-    const netWPM = Math.max(0, Math.round(((this.correctKeystrokes - this.errors) / 5) / elapsedMin)) || 0;
+    const grossWPM = Math.round((this.totalKeystrokes / 5) / elapsedMin) || 0;
+    const netWPM = Math.max(0, Math.round((this.correctKeystrokes / 5) / elapsedMin)) || 0;
     const accuracy = this.totalKeystrokes > 0 ? Math.round((this.correctKeystrokes / this.totalKeystrokes) * 100) : 100;
 
     return {

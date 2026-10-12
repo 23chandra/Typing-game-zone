@@ -16,7 +16,6 @@ interface DungeonTrap {
 export class DungeonEscapeGame extends BaseGame {
   private traps: DungeonTrap[] = [];
   private currentTarget: DungeonTrap | null = null;
-  private runnerX: number = 110;
   private runnerY: number = 0;
   private runnerVY: number = 0;
   private isJumping: boolean = false;

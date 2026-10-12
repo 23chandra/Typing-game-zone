@@ -1,17 +1,17 @@
 ---
-// Authentic Monkeytype Speed Test Widget — 1:1 Monkeytype Engine
+// Authentic Pro Speed Test Widget — Precision Typing Engine
 // Complete with Themes, Command Palette, Smooth Caret, Live Telemetry, Spline Graphs, Replays & Custom Modes
 ---
 
 <div
-  id="monkeytype-root"
-  class="monkeytype-widget-root w-full max-w-5xl mx-auto rounded-3xl p-4 sm:p-8 font-mono transition-colors duration-300 relative select-none"
+  id="speedtest-root"
+  class="speedtest-widget-root w-full max-w-5xl mx-auto rounded-3xl p-4 sm:p-8 font-mono transition-colors duration-300 relative select-none"
   style="--mt-bg: #323437; --mt-main: #e2b714; --mt-caret: #e2b714; --mt-sub: #646669; --mt-sub-alt: #2c2e31; --mt-text: #d1d0c5; --mt-error: #ca4754; --mt-error-extra: #7e2a33; background-color: var(--mt-bg); color: var(--mt-text);"
 >
   <!-- Ambient backdrop soft glow based on main theme color -->
   <div class="absolute -top-32 left-1/2 -translate-x-1/2 w-96 h-96 rounded-full opacity-10 blur-3xl pointer-events-none transition-all duration-500" style="background-color: var(--mt-main);"></div>
 
-  <!-- Top Floating Monkeytype Config Bar -->
+  <!-- Top Floating Config Bar -->
   <div
     id="mt-config-bar"
     class="relative z-40 flex flex-wrap items-center justify-between gap-2 sm:gap-3 rounded-2xl p-2 sm:p-2.5 transition-opacity duration-300 text-xs font-semibold select-none shadow-sm"
@@ -419,7 +419,7 @@
 
   </div>
 
-  <!-- Iconic Monkeytype Results Screen -->
+  <!-- Pro Results Screen -->
   <div
     id="mt-result-view"
     class="hidden my-6 rounded-3xl p-6 sm:p-10 transition-all duration-300 font-mono relative border animate-in fade-in slide-in-from-bottom-4 duration-300"
@@ -683,7 +683,7 @@
     </div>
   </div>
 
-  <!-- Authentic Monkeytype Command Palette (Esc / Ctrl+Shift+P) -->
+  <!-- Command Palette (Esc / Ctrl+Shift+P) -->
   <div
     id="mt-cmd-palette"
     class="fixed inset-0 z-50 flex items-start justify-center pt-20 p-4 backdrop-blur-md bg-black/60 hidden select-none"
@@ -731,11 +731,11 @@
 
 <script>
   import {
-    MONKEYTYPE_CODE_SNIPPETS,
-    generateMonkeytypeWordList,
-    getMonkeytypeQuote
+    TYPING_CODE_SNIPPETS,
+    generateWordList,
+    getTypingQuote
   } from '../lib/wordLists';
-  import { MONKEYTYPE_THEMES, getThemeById, applyThemeToElement, applyThemeGlobal, type MonkeytypeTheme } from '../lib/monkeytypeThemes';
+  import { TYPING_THEMES, getThemeById, applyThemeToElement, applyThemeGlobal, type TypingTheme } from '../lib/typingThemes';
   import { soundEngine, type SwitchSoundType } from '../lib/soundEngine';
   import { storage } from '../lib/storage';
   import { transliterateInput, isNativeScriptSupported, applySmartAccents } from '../lib/transliterationEngine';
@@ -782,7 +782,7 @@
   let activeSpeedTestTimer: number | null = null;
   let activeCleanups: (() => void)[] = [];
 
-  function initMonkeytypeEngine() {
+  function initSpeedTestEngine() {
     // 1. Cleanup old active timers / listeners
     if (activeSpeedTestTimer) {
       clearInterval(activeSpeedTestTimer);
@@ -791,7 +791,7 @@
     activeCleanups.forEach(c => c());
     activeCleanups = [];
 
-    const rootEl = document.getElementById('monkeytype-root');
+    const rootEl = document.getElementById('speedtest-root');
     if (!rootEl) return;
 
     // 2. DOM Elements
@@ -892,7 +892,7 @@
     if (!wordsViewport || !wordsWrapper || !inputEl) return;
 
     // 3. State Management
-    let currentTheme: MonkeytypeTheme = getThemeById(localStorage.getItem('monkeytype_theme') || 'serika_dark');
+    let currentTheme: TypingTheme = getThemeById(localStorage.getItem('typing_theme') || 'serika_dark');
     let mode: 'time' | 'words' | 'quote' | 'zen' | 'custom' = 'time';
     let subOption: number = 30; // default 30s
     let quoteLength: 'all' | 'short' | 'medium' | 'long' | 'thicc' = 'all';
@@ -901,7 +901,7 @@
     let currentLatinBuffer = '';
     let includePunc = false;
     let includeNum = false;
-    let caretStyle: 'line' | 'block' | 'underline' | 'outline' | 'carrot' = (localStorage.getItem('monkeytype_caret') as any) || 'line';
+    let caretStyle: 'line' | 'block' | 'underline' | 'outline' | 'carrot' = (localStorage.getItem('typing_caret') as any) || 'line';
     let ghostMode: 'off' | 'pb' | '60' | '80' | '100' | '120' = (localStorage.getItem('mt_ghost_mode') as any) || 'off';
     let masterMode = false;
     let confidenceMode = false;
@@ -926,13 +926,11 @@
     let keystrokeLog: KeystrokeEvent[] = [];
     let missedWordsSet: Set<string> = new Set();
     let isReplayingMissed = false;
-
-    // Deduplication tracker
-    let lastKeyProcessedTime = 0;
-    let lastKeyProcessed = '';
+    let lastRecordedSec = 0;
+    let isProcessingKeyDown = false;
 
     // 4. Apply Initial Theme & Sync with Site-wide Theming
-    const applyCurrentTheme = (theme: MonkeytypeTheme) => {
+    const applyCurrentTheme = (theme: TypingTheme) => {
       currentTheme = theme;
       applyThemeGlobal(theme);
       applyThemeToElement(rootEl, theme);
@@ -949,8 +947,8 @@
         if (isTestComplete && trajectory.length > 0) drawSplineChart(trajectory);
       }
     };
-    window.addEventListener('monkeytype:theme-change', onSiteThemeChange);
-    activeCleanups.push(() => window.removeEventListener('monkeytype:theme-change', onSiteThemeChange));
+    window.addEventListener('typing:theme-change', onSiteThemeChange);
+    activeCleanups.push(() => window.removeEventListener('typing:theme-change', onSiteThemeChange));
 
     applyCurrentTheme(currentTheme);
 
@@ -1119,6 +1117,8 @@
       totalKeystrokes = 0;
       trajectory = [];
       keystrokeLog = [];
+      lastRecordedSec = 0;
+      isProcessingKeyDown = false;
 
       if (activeSpeedTestTimer) {
         clearInterval(activeSpeedTestTimer);
@@ -1133,14 +1133,14 @@
       if (isReplayingMissed) {
         isReplayingMissed = false;
       } else if (mode === 'quote') {
-        const q = getMonkeytypeQuote(quoteLength);
+        const q = getTypingQuote(quoteLength);
         words = q.text.trim().split(/\s+/);
         if (quoteAuthorEl) {
           quoteAuthorEl.textContent = `— ${q.author}`;
           quoteAuthorEl.classList.remove('hidden');
         }
       } else if (wordPool === 'code') {
-        const c = MONKEYTYPE_CODE_SNIPPETS[Math.floor(Math.random() * MONKEYTYPE_CODE_SNIPPETS.length)];
+        const c = TYPING_CODE_SNIPPETS[Math.floor(Math.random() * TYPING_CODE_SNIPPETS.length)];
         words = c.code.replace(/\r\n/g, '\n').split('\n').flatMap((line, idx, arr) => {
           const lineWords = line.trim().split(/\s+/).filter(Boolean);
           if (idx < arr.length - 1) lineWords.push('↵');
@@ -1152,11 +1152,11 @@
         words = customTextBuffer.trim().split(/\s+/).filter(Boolean);
         if (quoteAuthorEl) quoteAuthorEl.classList.add('hidden');
       } else if (mode === 'zen') {
-        words = generateMonkeytypeWordList(100, wordPool, includePunc, includeNum, wordPool, scriptMode);
+        words = generateWordList(100, wordPool, includePunc, includeNum, wordPool, scriptMode);
         if (quoteAuthorEl) quoteAuthorEl.classList.add('hidden');
       } else {
         const count = mode === 'words' ? subOption : Math.max(120, subOption * 4);
-        words = generateMonkeytypeWordList(count, wordPool, includePunc, includeNum, wordPool, scriptMode);
+        words = generateWordList(count, wordPool, includePunc, includeNum, wordPool, scriptMode);
         if (quoteAuthorEl) quoteAuthorEl.classList.add('hidden');
       }
 
@@ -1185,7 +1185,7 @@
       });
     }
 
-    // 8. Render Words DOM (Exact Monkeytype Letter structure)
+    // 8. Render Words DOM (Precision Letter structure)
     function renderWordsDOM() {
       if (!wordsWrapper) return;
       const caretEl = caret;
@@ -1261,6 +1261,7 @@
       isTestRunning = true;
       startTime = Date.now();
       trajectory = [{ second: 0, wpm: 0, rawWpm: 0, errors: 0 }];
+      lastRecordedSec = 0;
 
       configBar?.classList.add('opacity-15');
       if (liveWpmPill) liveWpmPill.classList.remove('opacity-0');
@@ -1277,15 +1278,19 @@
         const minutes = Math.max(0.016, elapsedSec / 60);
 
         const grossWpm = Math.round((totalKeystrokes / 5) / minutes) || 0;
-        const netWpm = Math.max(0, Math.round(((correctChars - errorChars) / 5) / minutes)) || 0;
+        const netWpm = Math.max(0, Math.round((correctChars / 5) / minutes)) || 0;
         const acc = totalKeystrokes > 0 ? Math.round((correctChars / totalKeystrokes) * 100) : 100;
 
-        trajectory.push({
-          second: Math.round(elapsedSec),
-          wpm: netWpm,
-          rawWpm: grossWpm,
-          errors: errorChars
-        });
+        const currentSec = Math.floor(elapsedSec);
+        if (currentSec > lastRecordedSec) {
+          lastRecordedSec = currentSec;
+          trajectory.push({
+            second: currentSec,
+            wpm: netWpm,
+            rawWpm: grossWpm,
+            errors: errorChars
+          });
+        }
 
         if (liveWpm) liveWpm.textContent = `${netWpm}`;
         if (liveAcc) liveAcc.textContent = `${acc}%`;
@@ -1297,7 +1302,7 @@
           timeRemaining = Math.max(0, subOption - Math.floor(elapsedSec));
           if (liveCounter) liveCounter.textContent = `${timeRemaining}`;
 
-          if (timeRemaining <= 0) {
+          if (elapsedSec >= subOption || timeRemaining <= 0) {
             finishTest();
             return;
           }
@@ -1308,7 +1313,7 @@
         } else {
           if (liveCounter) liveCounter.textContent = `${Math.floor(elapsedSec)}s`;
         }
-      }, 500);
+      }, 250);
     }
 
     // 11. Finish Test & Diagnostics
@@ -1326,8 +1331,18 @@
       const elapsedSec = mode === 'time' ? subOption : Math.max(1, (Date.now() - startTime) / 1000);
       const minutes = elapsedSec / 60;
       const rawWpmVal = Math.round((totalKeystrokes / 5) / minutes) || 0;
-      const netWpmVal = Math.max(0, Math.round(((correctChars - errorChars) / 5) / minutes)) || 0;
+      const netWpmVal = Math.max(0, Math.round((correctChars / 5) / minutes)) || 0;
       const accuracyVal = totalKeystrokes > 0 ? Math.round((correctChars / totalKeystrokes) * 100) : 100;
+
+      const finalSec = Math.round(elapsedSec);
+      if (trajectory.length === 0 || trajectory[trajectory.length - 1].second !== finalSec) {
+        trajectory.push({
+          second: finalSec,
+          wpm: netWpmVal,
+          rawWpm: rawWpmVal,
+          errors: errorChars
+        });
+      }
 
       // Consistency formula
       let consistency = 92;
@@ -1580,14 +1595,6 @@
     function handleKey(key: string) {
       if (isTestComplete) return;
 
-      // Deduplication guard: ignore duplicate event within 30ms
-      const now = performance.now();
-      if (now - lastKeyProcessedTime < 30 && key === lastKeyProcessed) {
-        return;
-      }
-      lastKeyProcessedTime = now;
-      lastKeyProcessed = key;
-
       if (!isTestRunning) startTest();
 
       const currentWord = words[currentWordIndex];
@@ -1603,6 +1610,14 @@
         currentLatinBuffer = '';
 
         if (currentCharIndex > 0 || currentWord === '↵') {
+          totalKeystrokes++;
+
+          const wordStates = wordCharStates[currentWordIndex];
+          const hasLetterError = wordStates ? wordStates.some(s => s === false) : false;
+          const isComplete = currentCharIndex >= currentWord.length || currentWord === '↵';
+          const hasExtra = (extraLetters && extraLetters.length > 0);
+          const isWordFullyCorrect = isComplete && !hasLetterError && !hasExtra;
+
           // If word incomplete, penalize missing characters
           if (letters && currentCharIndex < letters.length && currentWord !== '↵') {
             missedWordsSet.add(currentWord);
@@ -1617,13 +1632,26 @@
             }
           }
 
+          if (isWordFullyCorrect) {
+            correctChars++;
+          }
+
+          keystrokeLog.push({
+            char: key === 'Enter' ? 'Enter' : ' ',
+            expected: key === 'Enter' ? 'Enter' : ' ',
+            isCorrect: isWordFullyCorrect,
+            timestamp: Date.now() - (startTime || Date.now()),
+            wordIdx: currentWordIndex,
+            charIdx: currentCharIndex
+          });
+
           if (activeWordDiv) activeWordDiv.classList.remove('active-word');
           currentWordIndex++;
           currentCharIndex = 0;
 
           // Infinite Zen mode word append
           if (mode === 'zen' && currentWordIndex >= words.length - 10) {
-            const moreWords = generateMonkeytypeWordList(50, wordPool, includePunc, includeNum, wordPool, scriptMode);
+            const moreWords = generateWordList(50, wordPool, includePunc, includeNum, wordPool, scriptMode);
             words.push(...moreWords);
             moreWords.forEach(w => wordCharStates.push(new Array(w.length).fill(null)));
             moreWords.forEach((w, idx) => {
@@ -1856,7 +1884,9 @@
       if (e.key === ' ' || e.key === 'Backspace' || e.key === 'Enter' || (e.key.length === 1 && !e.ctrlKey && !e.metaKey && !e.altKey)) {
         e.preventDefault();
         e.stopPropagation();
+        isProcessingKeyDown = true;
         handleKey(e.key);
+        setTimeout(() => { isProcessingKeyDown = false; }, 20);
       }
     };
     inputEl?.addEventListener('keydown', onInputKeyDown);
@@ -1865,10 +1895,15 @@
     // Global Key Listener for Quick Focus / Command Palette / Tab Restart
     const onGlobalKeyDown = (e: KeyboardEvent) => {
       const isSpeedTestPage = window.location.pathname.startsWith('/speed-test');
+      const target = e.target as HTMLElement | null;
+
+      // Don't duplicate keydown already handled by inputEl
+      if (target === inputEl) {
+        return;
+      }
 
       // Don't intercept if user is typing in a modal textfield or search box
-      const target = e.target as HTMLElement | null;
-      if (target && target !== inputEl && (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA')) {
+      if (target && (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA')) {
         return;
       }
 
@@ -1928,6 +1963,10 @@
 
     // Fallback for virtual keyboards & mobile IME input
     const onInputValue = (e: Event) => {
+      if (isProcessingKeyDown) {
+        (e.target as HTMLInputElement).value = '';
+        return;
+      }
       soundEngine.initContext();
       const val = (e.target as HTMLInputElement).value;
       if (val.length > 0) {
@@ -1964,7 +2003,7 @@
     cmdHintBtn?.addEventListener('click', toggleCommandPalette);
 
     const commands = [
-      ...MONKEYTYPE_THEMES.map(t => ({ label: `Theme: ${t.name}`, action: () => applyCurrentTheme(t), icon: '🎨' })),
+      ...TYPING_THEMES.map(t => ({ label: `Theme: ${t.name}`, action: () => applyCurrentTheme(t), icon: '🎨' })),
       { label: 'Time: 15s', action: () => setTimeMode(15), icon: '⏱️' },
       { label: 'Time: 30s', action: () => setTimeMode(30), icon: '⏱️' },
       { label: 'Time: 60s', action: () => setTimeMode(60), icon: '⏱️' },
@@ -2579,7 +2618,7 @@
       const acc = resAcc?.textContent || '100%';
       const cons = resConsistency?.textContent || '90%';
       const ttype = resTestType?.textContent || 'time 30';
-      const text = `⚡ Monkeytype Result\n🏆 WPM: ${net} (raw ${raw}) | ACC: ${acc}\n🎯 Mode: ${ttype} | Consistency: ${cons}\n🎨 Theme: ${currentTheme.name}\n🎮 Test your speed: https://typinggamezone.com/speed-test`;
+      const text = `⚡ Speed Test Result\n🏆 WPM: ${net} (raw ${raw}) | ACC: ${acc}\n🎯 Mode: ${ttype} | Consistency: ${cons}\n🎨 Theme: ${currentTheme.name}\n🎮 Test your speed: https://typinggamezone.com/speed-test`;
 
       navigator.clipboard.writeText(text).then(() => {
         if (shareLabel) shareLabel.textContent = 'Copied to Clipboard! ✓';
@@ -2646,11 +2685,11 @@
   }
 
   if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', initMonkeytypeEngine);
+    document.addEventListener('DOMContentLoaded', initSpeedTestEngine);
   } else {
-    initMonkeytypeEngine();
+    initSpeedTestEngine();
   }
-  document.addEventListener('astro:page-load', initMonkeytypeEngine);
+  document.addEventListener('astro:page-load', initSpeedTestEngine);
   document.addEventListener('astro:before-swap', () => {
     if (activeSpeedTestTimer) {
       clearInterval(activeSpeedTestTimer);

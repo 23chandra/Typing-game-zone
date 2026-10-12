@@ -8,13 +8,32 @@ const seoDescription = 'Explore answers to 37 top typing questions on Typing Gam
 const seoKeywords = 'typing faq, typing questions, touch typing faq, what is a good typing speed, what is 20 wpm, who invented qwerty, how to practice typing, typing game online free, 10 key typing skills, typing games free, typing speed by age';
 
 const faqStructuredData = generateFAQSchema(FAQ_DATA);
+
+const faqBreadcrumbSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  'itemListElement': [
+    {
+      '@type': 'ListItem',
+      'position': 1,
+      'name': 'Home',
+      'item': 'https://typinggamezone.com'
+    },
+    {
+      '@type': 'ListItem',
+      'position': 2,
+      'name': 'FAQ & Knowledge Base',
+      'item': 'https://typinggamezone.com/faq'
+    }
+  ]
+};
 ---
 
 <Layout
   title={seoTitle}
   description={seoDescription}
   keywords={seoKeywords}
-  structuredData={faqStructuredData}
+  structuredData={[faqStructuredData, faqBreadcrumbSchema]}
 >
   <div class="py-12 sm:py-16 bg-canvas-soft border-b border-hairline">
     <div class="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">

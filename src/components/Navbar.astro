@@ -1,6 +1,6 @@
 ---
-// Navigation bar following DESIGN.md specifications with Global Monkeytype Theme Switcher
-import { MONKEYTYPE_THEMES } from '../lib/monkeytypeThemes';
+// Navigation bar following DESIGN.md specifications with Global Theme Switcher
+import { TYPING_THEMES } from '../lib/typingThemes';
 import { SUPPORTED_LANGUAGES } from '../lib/i18n';
 import SiteLogo from './SiteLogo.astro';
 ---
@@ -131,7 +131,7 @@ import SiteLogo from './SiteLogo.astro';
 
           <!-- Themes List -->
           <div id="nav-theme-list" class="overflow-y-auto flex-1 flex flex-col gap-1 pr-1 max-h-60 smooth-scroll-x">
-            {MONKEYTYPE_THEMES.map(theme => (
+            {TYPING_THEMES.map(theme => (
               <button
                 type="button"
                 data-theme-id={theme.id}
@@ -339,7 +339,7 @@ import SiteLogo from './SiteLogo.astro';
 
 <script>
   import { soundEngine, type SwitchSoundType } from '../lib/soundEngine';
-  import { applyThemeGlobal, getThemeById, type MonkeytypeTheme } from '../lib/monkeytypeThemes';
+  import { applyThemeGlobal, getThemeById, type TypingTheme } from '../lib/typingThemes';
   import { storage } from '../lib/storage';
   import { getCurrentLanguage, setLanguage, getLanguageDef, initI18n } from '../lib/i18n';
 
@@ -552,8 +552,8 @@ import SiteLogo from './SiteLogo.astro';
     });
 
     // --- THEME ENGINE UI SYNC ---
-    const updateThemeUI = (theme?: MonkeytypeTheme) => {
-      const curId = theme ? theme.id : (localStorage.getItem('monkeytype_theme') || 'serika_dark');
+    const updateThemeUI = (theme?: TypingTheme) => {
+      const curId = theme ? theme.id : (localStorage.getItem('typing_theme') || 'serika_dark');
       const curTheme = theme || getThemeById(curId);
 
       if (themeLabel) themeLabel.textContent = curTheme.name;
@@ -613,7 +613,7 @@ import SiteLogo from './SiteLogo.astro';
     });
 
     // Listen to global theme change event
-    window.addEventListener('monkeytype:theme-change', (e: any) => {
+    window.addEventListener('typing:theme-change', (e: any) => {
       updateThemeUI(e.detail);
     });
 

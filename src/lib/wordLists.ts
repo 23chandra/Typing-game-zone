@@ -7,7 +7,7 @@ import { getCurrentLanguage } from './i18n';
 // --------------------------------------------------------------------------
 // 1. ENGLISH WORD POOLS (200 & 1000)
 // --------------------------------------------------------------------------
-export const MONKEYTYPE_ENGLISH_200 = [
+export const TYPING_ENGLISH_200 = [
   'the', 'be', 'of', 'and', 'a', 'to', 'in', 'he', 'have', 'it',
   'that', 'for', 'they', 'I', 'with', 'as', 'not', 'on', 'she', 'at',
   'by', 'this', 'we', 'you', 'do', 'but', 'his', 'from', 'they', 'say',
@@ -30,8 +30,8 @@ export const MONKEYTYPE_ENGLISH_200 = [
   'self', 'earth', 'father', 'head', 'stand', 'own', 'page', 'should', 'country', 'found'
 ];
 
-export const MONKEYTYPE_ENGLISH_1K = [
-  ...MONKEYTYPE_ENGLISH_200,
+export const TYPING_ENGLISH_1K = [
+  ...TYPING_ENGLISH_200,
   'answer', 'school', 'grow', 'study', 'still', 'plant', 'cover', 'food', 'sun', 'four',
   'between', 'state', 'keep', 'eye', 'never', 'last', 'let', 'thought', 'city', 'tree',
   'cross', 'farm', 'hard', 'start', 'might', 'story', 'saw', 'far', 'sea', 'draw',
@@ -95,7 +95,7 @@ export const MONKEYTYPE_ENGLISH_1K = [
 // --------------------------------------------------------------------------
 // 2. INTERNATIONAL 200-WORD POOLS
 // --------------------------------------------------------------------------
-export const MONKEYTYPE_HINDI_200 = [
+export const TYPING_HINDI_200 = [
   'aur', 'hai', 'ki', 'ke', 'ka', 'mein', 'ko', 'se', 'yeh', 'bhi',
   'tha', 'kuch', 'karte', 'nahi', 'toh', 'par', 'aap', 'hum', 'woh', 'kar',
   'rahe', 'kya', 'apne', 'saath', 'baad', 'hoga', 'lekin', 'sab', 'agar', 'jab',
@@ -108,7 +108,7 @@ export const MONKEYTYPE_HINDI_200 = [
   'gaadi', 'kitab', 'kalam', 'awaaz', 'khel', 'safalta', 'mehnat', 'vishwas', 'shanti', 'sundar'
 ];
 
-export const MONKEYTYPE_SPANISH_200 = [
+export const TYPING_SPANISH_200 = [
   'de', 'la', 'que', 'el', 'en', 'y', 'a', 'los', 'se', 'del',
   'las', 'un', 'por', 'con', 'no', 'una', 'su', 'para', 'es', 'al',
   'lo', 'como', 'mas', 'pero', 'sus', 'le', 'ya', 'o', 'este', 'si',
@@ -121,7 +121,7 @@ export const MONKEYTYPE_SPANISH_200 = [
   'mundo', 'casa', 'dia', 'hombre', 'mujer', 'trabajo', 'luz', 'mano', 'fuerza', 'camino'
 ];
 
-export const MONKEYTYPE_FRENCH_200 = [
+export const TYPING_FRENCH_200 = [
   'de', 'la', 'le', 'et', 'les', 'des', 'en', 'un', 'du', 'une',
   'que', 'est', 'pour', 'qui', 'dans', 'a', 'par', 'sur', 'au', 'plus',
   'ne', 'pas', 'avec', 'ce', 'son', 'se', 'aux', 'ses', 'ou', 'il',
@@ -133,7 +133,7 @@ export const MONKEYTYPE_FRENCH_200 = [
   'passer', 'croire', 'aimer', 'falloir', 'mettre', 'main', 'chose', 'part', 'force', 'yeux'
 ];
 
-export const MONKEYTYPE_GERMAN_200 = [
+export const TYPING_GERMAN_200 = [
   'der', 'die', 'und', 'in', 'den', 'von', 'zu', 'das', 'mit', 'sich',
   'des', 'auf', 'fuer', 'ist', 'im', 'dem', 'nicht', 'ein', 'eine', 'als',
   'auch', 'es', 'an', 'werden', 'aus', 'er', 'hat', 'dass', 'sie', 'nach',
@@ -145,7 +145,7 @@ export const MONKEYTYPE_GERMAN_200 = [
   'auge', 'welt', 'stadt', 'arbeit', 'tag', 'nacht', 'licht', 'kraft', 'weg', 'woche'
 ];
 
-export const MONKEYTYPE_JAPANESE_200 = [
+export const TYPING_JAPANESE_200 = [
   'kore', 'sore', 'are', 'watashi', 'anata', 'kare', 'kanojo', 'hito', 'toki', 'koto',
   'mono', 'basho', 'sekai', 'nihon', 'kyou', 'ashita', 'kinou', 'ima', 'korekara', 'zutto',
   'kokoro', 'yume', 'kibou', 'ai', 'tomo', 'kazoku', 'ie', 'michi', 'sora', 'umi',
@@ -155,7 +155,7 @@ export const MONKEYTYPE_JAPANESE_200 = [
   'chiisai', 'omoshiroi', 'utsukushii', 'arigatou', 'ganbare', 'daisuki', 'yoroshiku', 'hajime', 'owari', 'jikan'
 ];
 
-export const MONKEYTYPE_PORTUGUESE_200 = [
+export const TYPING_PORTUGUESE_200 = [
   'de', 'a', 'o', 'que', 'e', 'do', 'da', 'em', 'um', 'para',
   'com', 'nao', 'uma', 'os', 'no', 'se', 'na', 'por', 'mais', 'as',
   'dos', 'como', 'mas', 'foi', 'ao', 'ele', 'das', 'tem', 'a', 'seu',
@@ -166,7 +166,7 @@ export const MONKEYTYPE_PORTUGUESE_200 = [
   'mao', 'luz', 'forca', 'caminho', 'cidade', 'casa', 'noite', 'amor', 'olho', 'palavra'
 ];
 
-export const MONKEYTYPE_RUSSIAN_200 = [
+export const TYPING_RUSSIAN_200 = [
   'i', 'v', 'ne', 'na', 'ya', 'chto', 'on', 's', 'po', 'eto',
   'kak', 'no', 'oni', 'k', 'u', 'ty', 'iz', 'my', 'za', 'vy',
   'tak', 'zhe', 'ot', 'o', 'vot', 'dlya', 'da', 'byl', 'tolko', 'ee',
@@ -176,7 +176,7 @@ export const MONKEYTYPE_RUSSIAN_200 = [
   'serdtse', 'sila', 'dusha', 'delo', 'vopros', 'mysl', 'kniga', 'voda', 'ogon', 'pesnya'
 ];
 
-export const MONKEYTYPE_ARABIC_200 = [
+export const TYPING_ARABIC_200 = [
   'fi', 'min', 'ala', 'ila', 'an', 'ma', 'inna', 'la', 'hadha', 'alladhi',
   'kull', 'wa', 'kana', 'allati', 'laysa', 'huna', 'kayfa', 'mata', 'ayna', 'man',
   'yawm', 'kitab', 'qalam', 'nur', 'shams', 'qamar', 'sama', 'ard', 'bahr', 'nahr',
@@ -185,7 +185,7 @@ export const MONKEYTYPE_ARABIC_200 = [
   'safina', 'najm', 'tarariq', 'suwar', 'sawti', 'riyada', 'haraka', 'sirr', 'dunya', 'watan'
 ];
 
-export const MONKEYTYPE_CHINESE_200 = [
+export const TYPING_CHINESE_200 = [
   'de', 'shi', 'wo', 'ni', 'ta', 'le', 'zai', 'you', 'ren', 'zhe',
   'bu', 'yi', 'da', 'zhong', 'guo', 'dao', 'shuo', 'men', 'ge', 'he',
   'hui', 'dui', 'sheng', 'zi', 'yao', 'zhe', 'qu', 'kan', 'lai', 'ye',
@@ -195,7 +195,7 @@ export const MONKEYTYPE_CHINESE_200 = [
   'shu', 'hua', 'yin', 'yue', 'you', 'xi', 'su', 'du', 'ji', 'qiao', 'sheng'
 ];
 
-export const MONKEYTYPE_ITALIAN_200 = [
+export const TYPING_ITALIAN_200 = [
   'di', 'e', 'il', 'la', 'che', 'in', 'un', 'per', 'una', 'non',
   'del', 'le', 'i', 'si', 'da', 'su', 'con', 'ha', 'ma', 'al',
   'come', 'piu', 'cosa', 'gli', 'anche', 'della', 'questo', 'o', 'sono', 'io',
@@ -204,7 +204,7 @@ export const MONKEYTYPE_ITALIAN_200 = [
   'sole', 'mare', 'terra', 'cielo', 'parola', 'musica', 'gioco', 'veloce', 'forza', 'sogno'
 ];
 
-export const MONKEYTYPE_KOREAN_200 = [
+export const TYPING_KOREAN_200 = [
   'geu', 'i', 'jeo', 'na', 'neuk', 'uri', 'geudeul', 'sarang', 'maeum', 'gireum',
   'haneul', 'bada', 'namu', 'kkot', 'baram', 'bi', 'bit', 'bam', 'achim', 'sori',
   'son', 'nun', 'gwi', 'him', 'mal', 'chaek', 'norae', 'saek', 'il', 'sigan',
@@ -212,7 +212,7 @@ export const MONKEYTYPE_KOREAN_200 = [
   'sijak', 'kkeut', 'yeoljeong', 'sokdo', 'geim', 'gongbu', 'seonggong', 'huimang', 'pyeonghwa', 'jayu'
 ];
 
-export const MONKEYTYPE_INDONESIAN_200 = [
+export const TYPING_INDONESIAN_200 = [
   'yang', 'di', 'dan', 'ini', 'dari', 'untuk', 'pada', 'dengan', 'adalah', 'itu',
   'ke', 'bisa', 'ada', 'mereka', 'kita', 'saya', 'kamu', 'sudah', 'akan', 'tidak',
   'juga', 'oleh', 'hanya', 'saat', 'lebih', 'banyak', 'seperti', 'dalam', 'semua', 'hari',
@@ -221,7 +221,7 @@ export const MONKEYTYPE_INDONESIAN_200 = [
   'air', 'api', 'angin', 'laut', 'gunung', 'bintang', 'bulan', 'matahari', 'kekuatan', 'semangat'
 ];
 
-export const MONKEYTYPE_TURKISH_200 = [
+export const TYPING_TURKISH_200 = [
   'bir', 've', 'bu', 'da', 'de', 'icin', 'ile', 'cok', 'daha', 'gibi',
   'en', 'kadar', 'var', 'yok', 'olan', 'ama', 'sonra', 'kendi', 'olarak', 'her',
   'o', 'ne', 'göre', 'ancak', 'ben', 'sen', 'biz', 'onlar', 'bunu', 'buna',
@@ -230,7 +230,7 @@ export const MONKEYTYPE_TURKISH_200 = [
   'su', 'ates', 'ruzgar', 'deniz', 'dag', 'yildiz', 'ay', 'gunes', 'guc', 'hiz'
 ];
 
-export const MONKEYTYPE_VIETNAMESE_200 = [
+export const TYPING_VIETNAMESE_200 = [
   'va', 'cua', 'la', 'co', 'trong', 'nguoi', 'mot', 'cho', 'khong', 'duoc',
   'nay', 'voi', 've', 'cac', 'nhung', 'da', 'den', 'se', 'khi', 'nhu',
   'vao', 'ra', 'de', 'toi', 'ban', 'chung', 'anh', 'em', 'ngay', 'thoi',
@@ -239,7 +239,7 @@ export const MONKEYTYPE_VIETNAMESE_200 = [
   'nuoc', 'lua', 'gio', 'bien', 'nui', 'sao', 'trang', 'mat', 'troi', 'suc', 'manh'
 ];
 
-export const MONKEYTYPE_BENGALI_200 = [
+export const TYPING_BENGALI_200 = [
   'ebong', 'o', 'er', 'te', 'theke', 'kore', 'holo', 'ache', 'nei', 'ekti',
   'ei', 'sei', 'je', 'tara', 'amra', 'ami', 'tumi', 'apni', 'shob', 'din',
   'shomoy', 'jibon', 'prithibi', 'bari', 'rasta', 'manush', 'chokh', 'mon', 'haat', 'alo',
@@ -250,7 +250,7 @@ export const MONKEYTYPE_BENGALI_200 = [
 // --------------------------------------------------------------------------
 // 2B. AUTHENTIC NATIVE SCRIPT WORD POOLS (Pure Script Collections)
 // --------------------------------------------------------------------------
-export const MONKEYTYPE_HINDI_DEVANAGARI_200 = [
+export const TYPING_HINDI_DEVANAGARI_200 = [
   'और', 'है', 'की', 'के', 'का', 'में', 'को', 'से', 'यह', 'भी',
   'था', 'कुछ', 'नहीं', 'तो', 'पर', 'आप', 'हम', 'वह', 'कर', 'रहे',
   'क्या', 'अपने', 'साथ', 'बाद', 'होगा', 'लेकिन', 'सब', 'अगर', 'जब', 'फिर',
@@ -263,7 +263,7 @@ export const MONKEYTYPE_HINDI_DEVANAGARI_200 = [
   'खेल', 'सफलता', 'मेहनत', 'विश्वास', 'शांति', 'सुंदर', 'नमस्ते', 'भारत', 'ज्ञान', 'सत्य'
 ];
 
-export const MONKEYTYPE_JAPANESE_KANA_200 = [
+export const TYPING_JAPANESE_KANA_200 = [
   'の', 'に', 'は', 'を', 'た', 'が', 'で', 'て', 'と', 'し',
   'れ', 'さ', 'あ', 'る', 'く', 'い', 'う', 'そ', 'な', 'こ',
   'これ', 'それ', 'あれ', '私', 'あなた', 'ともだち', 'ひと', 'もの', 'こと', 'とき',
@@ -274,7 +274,7 @@ export const MONKEYTYPE_JAPANESE_KANA_200 = [
   'こんにちは', 'ありがとう', 'さようなら', 'おはよう', 'すし', 'さむらい', 'かたな', 'とうきょう', 'ふじさん', 'きぼう'
 ];
 
-export const MONKEYTYPE_RUSSIAN_CYRILLIC_200 = [
+export const TYPING_RUSSIAN_CYRILLIC_200 = [
   'и', 'в', 'не', 'на', 'я', 'что', 'тот', 'быть', 'с', 'он',
   'а', 'по', 'это', 'она', 'этот', 'к', 'но', 'они', 'мы', 'как',
   'из', 'у', 'который', 'то', 'за', 'свой', 'что', 'весь', 'год', 'от',
@@ -284,7 +284,7 @@ export const MONKEYTYPE_RUSSIAN_CYRILLIC_200 = [
   'привет', 'спасибо', 'россия', 'работа', 'город', 'мысль', 'радость', 'успех', 'любовь', 'сила'
 ];
 
-export const MONKEYTYPE_ARABIC_NATIVE_200 = [
+export const TYPING_ARABIC_NATIVE_200 = [
   'في', 'من', 'عن', 'على', 'إلى', 'مع', 'هذا', 'هذه', 'كل', 'هو',
   'هي', 'أن', 'لا', 'ما', 'كان', 'يكون', 'الذي', 'التي', 'قال', 'يقول',
   'أنا', 'نحن', 'أنت', 'هم', 'حتى', 'إذا', 'لو', 'قد', 'ثم', 'أو',
@@ -293,7 +293,7 @@ export const MONKEYTYPE_ARABIC_NATIVE_200 = [
   'مرحبا', 'شكرا', 'سلام', 'أمل', 'حب', 'نجاح', 'عمل', 'علم', 'قوة', 'جمال'
 ];
 
-export const MONKEYTYPE_GERMAN_UMLAUTS_200 = [
+export const TYPING_GERMAN_UMLAUTS_200 = [
   'schön', 'über', 'groß', 'mädchen', 'käfer', 'außerdem', 'für', 'möglich', 'körper', 'spät',
   'während', 'öffnen', 'drücken', 'verfügbar', 'schließlich', 'ändern', 'hören', 'wählen', 'schüler', 'größe',
   'nähe', 'glücklich', 'können', 'müssen', 'vollständig', 'erklären', 'qualität', 'übung', 'träger', 'lösung',
@@ -302,7 +302,7 @@ export const MONKEYTYPE_GERMAN_UMLAUTS_200 = [
   'es', 'an', 'werden', 'aus', 'er', 'hat', 'dass', 'sie', 'nach', 'wird'
 ];
 
-export const MONKEYTYPE_BENGALI_NATIVE_200 = [
+export const TYPING_BENGALI_NATIVE_200 = [
   'এবং', 'ও', 'এর', 'তে', 'থেকে', 'করে', 'হলো', 'আছে', 'নেই', 'একটি',
   'এই', 'সেই', 'যে', 'তারা', 'আমরা', 'আমি', 'তুমি', 'আপনি', 'সব', 'দিন',
   'সময়', 'জীবন', 'পৃথিবী', 'বাড়ি', 'রাস্তা', 'মানুষ', 'চোখ', 'মন', 'হাত', 'আলো',
@@ -310,7 +310,7 @@ export const MONKEYTYPE_BENGALI_NATIVE_200 = [
   'জল', 'আগুন', 'হাওয়া', 'সাগর', 'পাহাড়', 'তারা', 'চাঁদ', 'সূর্য', 'শক্তি', 'গতি'
 ];
 
-export const MONKEYTYPE_CHINESE_HANZI_200 = [
+export const TYPING_CHINESE_HANZI_200 = [
   '的', '一', '是', '在', '不', '了', '有', '和', '人', '这',
   '中', '大', '为', '上', '个', '国', '我', '以', '要', '他',
   '时', '来', '用', '生', '到', '作', '地', '于', '出', '就',
@@ -323,7 +323,7 @@ export const MONKEYTYPE_CHINESE_HANZI_200 = [
   '你好', '世界', '中国', '朋友', '快乐', '希望', '梦想', '光明', '成功', '和平'
 ];
 
-export const MONKEYTYPE_KOREAN_HANGUL_200 = [
+export const TYPING_KOREAN_HANGUL_200 = [
   '그', '이', '저', '나', '우리', '사람', '때', '일', '말', '사회',
   '문제', '문화', '집', '눈', '마음', '생각', '시간', '손', '속', '곳',
   '물', '앞', '길', '소리', '나라', '몸', '얼굴', '어머니', '여자', '머리',
@@ -333,7 +333,7 @@ export const MONKEYTYPE_KOREAN_HANGUL_200 = [
   '안녕하세요', '감사합니다', '한국어', '한국', '승리', '희망', '청춘', '미래', '우정', '감동'
 ];
 
-export const MONKEYTYPE_SPANISH_NATIVE_200 = [
+export const TYPING_SPANISH_NATIVE_200 = [
   'de', 'la', 'que', 'el', 'en', 'y', 'a', 'los', 'se', 'del',
   'las', 'un', 'por', 'con', 'no', 'una', 'su', 'para', 'es', 'al',
   'lo', 'como', 'más', 'pero', 'sus', 'le', 'ya', 'o', 'este', 'sí',
@@ -345,7 +345,7 @@ export const MONKEYTYPE_SPANISH_NATIVE_200 = [
   'país', 'ciudad', 'mañana', 'canción', 'árbol', 'música', 'esperanza', 'libertad', 'alegría', 'pasión'
 ];
 
-export const MONKEYTYPE_FRENCH_NATIVE_200 = [
+export const TYPING_FRENCH_NATIVE_200 = [
   'de', 'la', 'le', 'et', 'les', 'des', 'en', 'un', 'du', 'une',
   'que', 'est', 'pour', 'qui', 'dans', 'à', 'par', 'sur', 'au', 'plus',
   'ne', 'pas', 'avec', 'ce', 'son', 'se', 'aux', 'ses', 'ou', 'il',
@@ -357,7 +357,7 @@ export const MONKEYTYPE_FRENCH_NATIVE_200 = [
   'déjà', 'grâce', 'liberté', 'égalité', 'fraternité', 'rêve', 'lumière', 'succès', 'espoir', 'vérité'
 ];
 
-export const MONKEYTYPE_PORTUGUESE_NATIVE_200 = [
+export const TYPING_PORTUGUESE_NATIVE_200 = [
   'de', 'a', 'o', 'que', 'e', 'do', 'da', 'em', 'um', 'para',
   'com', 'não', 'uma', 'os', 'no', 'se', 'na', 'por', 'mais', 'as',
   'dos', 'como', 'mas', 'foi', 'ao', 'ele', 'das', 'tem', 'à', 'seu',
@@ -369,7 +369,7 @@ export const MONKEYTYPE_PORTUGUESE_NATIVE_200 = [
   'português', 'irmão', 'nação', 'país', 'visão', 'razão', 'emoção', 'esperança', 'vitória', 'canção'
 ];
 
-export const MONKEYTYPE_TURKISH_NATIVE_200 = [
+export const TYPING_TURKISH_NATIVE_200 = [
   'bir', 've', 'bu', 'da', 'de', 'için', 'ile', 'çok', 'daha', 'gibi',
   'en', 'kadar', 'var', 'yok', 'olan', 'ama', 'sonra', 'kendi', 'olarak', 'her',
   'o', 'ne', 'göre', 'ancak', 'ben', 'sen', 'biz', 'onlar', 'bunu', 'buna',
@@ -379,7 +379,7 @@ export const MONKEYTYPE_TURKISH_NATIVE_200 = [
   'türkçe', 'yaşam', 'özgürlük', 'başarı', 'umut', 'barış', 'mutluluk', 'güzel', 'öğrenci', 'bilgi'
 ];
 
-export const MONKEYTYPE_VIETNAMESE_NATIVE_200 = [
+export const TYPING_VIETNAMESE_NATIVE_200 = [
   'và', 'của', 'là', 'có', 'trong', 'người', 'một', 'cho', 'không', 'được',
   'này', 'với', 'về', 'các', 'những', 'đã', 'đến', 'sẽ', 'khi', 'như',
   'vào', 'ra', 'để', 'tôi', 'bạn', 'chúng', 'anh', 'em', 'ngày', 'thời',
@@ -389,7 +389,7 @@ export const MONKEYTYPE_VIETNAMESE_NATIVE_200 = [
   'hạnh', 'phúc', 'tự', 'do', 'hòa', 'bình', 'thành', 'công', 'ước', 'mơ'
 ];
 
-export const MONKEYTYPE_ITALIAN_NATIVE_200 = [
+export const TYPING_ITALIAN_NATIVE_200 = [
   'di', 'e', 'il', 'la', 'che', 'in', 'un', 'per', 'una', 'non',
   'del', 'le', 'i', 'si', 'da', 'su', 'con', 'ha', 'ma', 'al',
   'come', 'più', 'cosa', 'gli', 'anche', 'della', 'questo', 'o', 'sono', 'io',
@@ -414,8 +414,8 @@ export interface GameWordCollections {
 
 export const LOCALIZED_GAME_WORDS: Record<string, Partial<GameWordCollections>> = {
   en: {
-    easy: MONKEYTYPE_ENGLISH_200.filter(w => w.length <= 4),
-    medium: MONKEYTYPE_ENGLISH_200.filter(w => w.length >= 4 && w.length <= 7),
+    easy: TYPING_ENGLISH_200.filter(w => w.length <= 4),
+    medium: TYPING_ENGLISH_200.filter(w => w.length >= 4 && w.length <= 7),
     hard: [
       'accelerate', 'achievement', 'annihilation', 'apocalyptic', 'atmospheric', 'backpropagation',
       'bioluminescence', 'cataclysmic', 'chronosphere', 'containment', 'cybersecurity', 'decryption',
@@ -736,7 +736,7 @@ export interface CategorizedQuote {
   length: 'short' | 'medium' | 'long' | 'thicc';
 }
 
-export const MONKEYTYPE_QUOTES: CategorizedQuote[] = [
+export const TYPING_QUOTES: CategorizedQuote[] = [
   // English Quotes
   { id: 1, text: 'Simplicity is prerequisite for reliability.', author: 'Edsger W. Dijkstra', lang: 'en', length: 'short' },
   { id: 2, text: 'Stay hungry, stay foolish.', author: 'Steve Jobs', lang: 'en', length: 'short' },
@@ -781,7 +781,7 @@ export interface CodeSnippet {
   code: string;
 }
 
-export const MONKEYTYPE_CODE_SNIPPETS: CodeSnippet[] = [
+export const TYPING_CODE_SNIPPETS: CodeSnippet[] = [
   { id: 1, language: 'JavaScript', code: 'const calculateWPM = (chars, timeMin) => Math.round((chars / 5) / timeMin);' },
   { id: 2, language: 'TypeScript', code: 'interface TypingResult { wpm: number; rawWpm: number; accuracy: number; consistency: number; }' },
   { id: 3, language: 'Python', code: 'def fibonacci(n: int) -> list[int]:\n    a, b = 0, 1\n    result = []\n    for _ in range(n):\n        result.append(a)\n        a, b = b, a + b\n    return result' },
@@ -881,45 +881,45 @@ export function getWordPoolForLanguage(lang: string, poolType = '200', scriptMod
   const code = (lang || 'en').toLowerCase().trim();
   if (scriptMode === 'native') {
     switch (code) {
-      case 'hi': case 'hindi': return MONKEYTYPE_HINDI_DEVANAGARI_200;
-      case 'ja': case 'japanese': return MONKEYTYPE_JAPANESE_KANA_200;
-      case 'ru': case 'russian': return MONKEYTYPE_RUSSIAN_CYRILLIC_200;
-      case 'ar': case 'arabic': return MONKEYTYPE_ARABIC_NATIVE_200;
-      case 'de': case 'german': return MONKEYTYPE_GERMAN_UMLAUTS_200;
-      case 'bn': case 'bengali': return MONKEYTYPE_BENGALI_NATIVE_200;
-      case 'zh': case 'chinese': return MONKEYTYPE_CHINESE_HANZI_200;
-      case 'ko': case 'korean': return MONKEYTYPE_KOREAN_HANGUL_200;
-      case 'es': case 'spanish': return MONKEYTYPE_SPANISH_NATIVE_200;
-      case 'fr': case 'french': return MONKEYTYPE_FRENCH_NATIVE_200;
-      case 'pt': case 'portuguese': return MONKEYTYPE_PORTUGUESE_NATIVE_200;
-      case 'tr': case 'turkish': return MONKEYTYPE_TURKISH_NATIVE_200;
-      case 'vi': case 'vietnamese': return MONKEYTYPE_VIETNAMESE_NATIVE_200;
-      case 'it': case 'italian': return MONKEYTYPE_ITALIAN_NATIVE_200;
-      case 'id': case 'indonesian': return MONKEYTYPE_INDONESIAN_200;
+      case 'hi': case 'hindi': return TYPING_HINDI_DEVANAGARI_200;
+      case 'ja': case 'japanese': return TYPING_JAPANESE_KANA_200;
+      case 'ru': case 'russian': return TYPING_RUSSIAN_CYRILLIC_200;
+      case 'ar': case 'arabic': return TYPING_ARABIC_NATIVE_200;
+      case 'de': case 'german': return TYPING_GERMAN_UMLAUTS_200;
+      case 'bn': case 'bengali': return TYPING_BENGALI_NATIVE_200;
+      case 'zh': case 'chinese': return TYPING_CHINESE_HANZI_200;
+      case 'ko': case 'korean': return TYPING_KOREAN_HANGUL_200;
+      case 'es': case 'spanish': return TYPING_SPANISH_NATIVE_200;
+      case 'fr': case 'french': return TYPING_FRENCH_NATIVE_200;
+      case 'pt': case 'portuguese': return TYPING_PORTUGUESE_NATIVE_200;
+      case 'tr': case 'turkish': return TYPING_TURKISH_NATIVE_200;
+      case 'vi': case 'vietnamese': return TYPING_VIETNAMESE_NATIVE_200;
+      case 'it': case 'italian': return TYPING_ITALIAN_NATIVE_200;
+      case 'id': case 'indonesian': return TYPING_INDONESIAN_200;
       default:
-        return poolType === '1k' ? MONKEYTYPE_ENGLISH_1K : MONKEYTYPE_ENGLISH_200;
+        return poolType === '1k' ? TYPING_ENGLISH_1K : TYPING_ENGLISH_200;
     }
   }
 
   // Latin / Romaji / Pinyin fallback mode
   switch (code) {
-    case 'hi': case 'hindi': return MONKEYTYPE_HINDI_200;
-    case 'es': case 'spanish': return MONKEYTYPE_SPANISH_200;
-    case 'fr': case 'french': return MONKEYTYPE_FRENCH_200;
-    case 'de': case 'german': return MONKEYTYPE_GERMAN_200;
-    case 'ja': case 'japanese': return MONKEYTYPE_JAPANESE_200;
-    case 'pt': case 'portuguese': return MONKEYTYPE_PORTUGUESE_200;
-    case 'ru': case 'russian': return MONKEYTYPE_RUSSIAN_200;
-    case 'ar': case 'arabic': return MONKEYTYPE_ARABIC_200;
-    case 'zh': case 'chinese': return MONKEYTYPE_CHINESE_200;
-    case 'it': case 'italian': return MONKEYTYPE_ITALIAN_200;
-    case 'ko': case 'korean': return MONKEYTYPE_KOREAN_200;
-    case 'id': case 'indonesian': return MONKEYTYPE_INDONESIAN_200;
-    case 'tr': case 'turkish': return MONKEYTYPE_TURKISH_200;
-    case 'vi': case 'vietnamese': return MONKEYTYPE_VIETNAMESE_200;
-    case 'bn': case 'bengali': return MONKEYTYPE_BENGALI_200;
+    case 'hi': case 'hindi': return TYPING_HINDI_200;
+    case 'es': case 'spanish': return TYPING_SPANISH_200;
+    case 'fr': case 'french': return TYPING_FRENCH_200;
+    case 'de': case 'german': return TYPING_GERMAN_200;
+    case 'ja': case 'japanese': return TYPING_JAPANESE_200;
+    case 'pt': case 'portuguese': return TYPING_PORTUGUESE_200;
+    case 'ru': case 'russian': return TYPING_RUSSIAN_200;
+    case 'ar': case 'arabic': return TYPING_ARABIC_200;
+    case 'zh': case 'chinese': return TYPING_CHINESE_200;
+    case 'it': case 'italian': return TYPING_ITALIAN_200;
+    case 'ko': case 'korean': return TYPING_KOREAN_200;
+    case 'id': case 'indonesian': return TYPING_INDONESIAN_200;
+    case 'tr': case 'turkish': return TYPING_TURKISH_200;
+    case 'vi': case 'vietnamese': return TYPING_VIETNAMESE_200;
+    case 'bn': case 'bengali': return TYPING_BENGALI_200;
     default:
-      return poolType === '1k' ? MONKEYTYPE_ENGLISH_1K : MONKEYTYPE_ENGLISH_200;
+      return poolType === '1k' ? TYPING_ENGLISH_1K : TYPING_ENGLISH_200;
   }
 }
 
@@ -952,7 +952,7 @@ export function getRandomWords(
   return result;
 }
 
-export function generateMonkeytypeWordList(
+export function generateWordList(
   count: number,
   language = 'english',
   includePunc = false,
@@ -960,11 +960,11 @@ export function generateMonkeytypeWordList(
   langCode = 'en',
   scriptMode: 'native' | 'latin' = 'native'
 ): string[] {
-  let pool = MONKEYTYPE_ENGLISH_200;
+  let pool = TYPING_ENGLISH_200;
   const targetLang = (langCode && langCode !== 'en') ? langCode : language;
 
   if (targetLang === 'english1k') {
-    pool = MONKEYTYPE_ENGLISH_1K;
+    pool = TYPING_ENGLISH_1K;
   } else {
     pool = getWordPoolForLanguage(targetLang, '200', scriptMode);
   }
@@ -998,20 +998,20 @@ export function generateMonkeytypeWordList(
   return words;
 }
 
-export function getMonkeytypeQuote(
+export function getTypingQuote(
   lengthType: 'all' | 'short' | 'medium' | 'long' | 'thicc' = 'all',
   lang?: string
 ): CategorizedQuote {
-  let list = MONKEYTYPE_QUOTES;
+  let list = TYPING_QUOTES;
   if (lang) {
-    const langQuotes = MONKEYTYPE_QUOTES.filter(q => q.lang === lang);
+    const langQuotes = TYPING_QUOTES.filter(q => q.lang === lang);
     if (langQuotes.length > 0) list = langQuotes;
   }
   if (lengthType !== 'all') {
     const filtered = list.filter(q => q.length === lengthType);
     if (filtered.length > 0) list = filtered;
   }
-  return list[Math.floor(Math.random() * list.length)] || MONKEYTYPE_QUOTES[0];
+  return list[Math.floor(Math.random() * list.length)] || TYPING_QUOTES[0];
 }
 
 export function generateWeakKeysDrill(weakKeys: string[], count = 25, lang = 'en'): string[] {

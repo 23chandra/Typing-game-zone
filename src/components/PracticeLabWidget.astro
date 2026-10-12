@@ -1,6 +1,6 @@
 ---
 // Interactive Touch Typing Practice Lab Widget
-// Powered by standard ANSI QWERTY 15.0u Grid Engine with 17 Authentic Monkeytype Themes
+// Powered by standard ANSI QWERTY 15.0u Grid Engine with 17 Authentic Color Themes
 ---
 
 <div
@@ -686,9 +686,7 @@
     let isDrillComplete = false;
     let wordCharStates: (boolean | null)[][] = [];
 
-    // Deduplication tracker
-    let lastPracticeKeyTime = 0;
-    let lastPracticeKey = '';
+    let isProcessingKeyDown = false;
 
     // Map for O(1) Keycap Lookups
     const keycapsMap = new Map<string, HTMLElement>();
@@ -978,14 +976,6 @@
     function handleKey(key: string) {
       if (isDrillComplete) return;
 
-      // Deduplication guard: ignore duplicate event within 30ms
-      const now = performance.now();
-      if (now - lastPracticeKeyTime < 30 && key === lastPracticeKey) {
-        return;
-      }
-      lastPracticeKeyTime = now;
-      lastPracticeKey = key;
-
       if (!isDrillRunning) {
         isDrillRunning = true;
         startTime = Date.now();
@@ -1015,6 +1005,13 @@
         currentLatinBuffer = '';
 
         if (currentCharIndex > 0) {
+          totalKeystrokes++;
+
+          const wordStates = wordCharStates[currentWordIndex];
+          const hasLetterError = wordStates ? wordStates.some(s => s === false) : false;
+          const isComplete = currentCharIndex >= currentWord.length;
+          const isWordFullyCorrect = isComplete && !hasLetterError;
+
           if (letters && currentCharIndex < letters.length) {
             // Penalize untyped characters
             for (let i = currentCharIndex; i < letters.length; i++) {
@@ -1023,6 +1020,10 @@
               errorChars++;
               if (wordCharStates[currentWordIndex]) wordCharStates[currentWordIndex][i] = false;
             }
+          }
+
+          if (isWordFullyCorrect) {
+            correctChars++;
           }
 
           if (activeWordDiv) activeWordDiv.classList.remove('active-word', 'font-bold');
@@ -1127,7 +1128,7 @@
 
         // Live Telemetry Calculation
         const elapsedMin = Math.max(0.016, (Date.now() - startTime) / 60000);
-        const netWpm = Math.max(0, Math.round(((correctChars - errorChars) / 5) / elapsedMin));
+        const netWpm = Math.max(0, Math.round((correctChars / 5) / elapsedMin));
         const acc = totalKeystrokes > 0 ? Math.round((correctChars / totalKeystrokes) * 100) : 100;
 
         if (liveWpm) liveWpm.textContent = `${netWpm}`;
@@ -1152,7 +1153,7 @@
 
       const elapsedSec = Math.max(1, (Date.now() - startTime) / 1000);
       const minutes = elapsedSec / 60;
-      const netWpmVal = Math.max(0, Math.round(((correctChars - errorChars) / 5) / minutes));
+      const netWpmVal = Math.max(0, Math.round((correctChars / 5) / minutes));
       const accuracyVal = totalKeystrokes > 0 ? Math.round((correctChars / totalKeystrokes) * 100) : 100;
 
       // Grade calculation
@@ -1249,7 +1250,9 @@
       if (e.key === ' ' || e.key === 'Backspace' || (e.key.length === 1 && !e.ctrlKey && !e.metaKey && !e.altKey)) {
         e.preventDefault();
         e.stopPropagation();
+        isProcessingKeyDown = true;
         handleKey(e.key);
+        setTimeout(() => { isProcessingKeyDown = false; }, 20);
       }
     };
     inputEl?.addEventListener('keydown', onInputKeyDown);
@@ -1259,7 +1262,12 @@
     const onGlobalKey = (e: KeyboardEvent) => {
       const isPracticePage = window.location.pathname.startsWith('/practice');
       const target = e.target as HTMLElement | null;
-      if (target && target !== inputEl && (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA')) {
+
+      if (target === inputEl) {
+        return;
+      }
+
+      if (target && (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA')) {
         return;
       }
 
@@ -1293,6 +1301,10 @@
 
     // Fallback for virtual keyboards & mobile IME input
     const onPracticeInputValue = (e: Event) => {
+      if (isProcessingKeyDown) {
+        (e.target as HTMLInputElement).value = '';
+        return;
+      }
       soundEngine.initContext();
       const val = (e.target as HTMLInputElement).value;
       if (val.length > 0) {
@@ -1644,8 +1656,8 @@
       renderVirtualKeyboardDOM();
       updateInstructorAndKeyboard();
     };
-    window.addEventListener('monkeytype:theme-change', onThemeChange);
-    activeCleanups.push(() => window.removeEventListener('monkeytype:theme-change', onThemeChange));
+    window.addEventListener('typing:theme-change', onThemeChange);
+    activeCleanups.push(() => window.removeEventListener('typing:theme-change', onThemeChange));
 
     // Global Language Change Event Listener
     const onLangChange = (e: any) => {

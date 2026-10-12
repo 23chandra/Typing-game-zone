@@ -86,7 +86,7 @@
 }
 
 :root {
-  /* Default: Serika Dark (Monkeytype default) */
+  /* Default: Serika Dark (Default palette) */
   --site-bg: #323437;
   --site-canvas: #2c2e31;
   --site-canvas-soft: #323437;
@@ -109,7 +109,7 @@
   --site-warning-soft: rgba(226, 183, 20, 0.2);
   --site-warning-deep: #c59b0f;
 
-  /* Monkeytype native properties */
+  /* Typing theme native properties */
   --mt-bg: #323437;
   --mt-main: #e2b714;
   --mt-caret: #e2b714;

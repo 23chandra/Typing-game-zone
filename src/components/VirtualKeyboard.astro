@@ -145,10 +145,7 @@
     const modeTouchBtn = document.getElementById('vk-mode-touch-btn');
     const modeNativeBtn = document.getElementById('vk-mode-native-btn');
 
-    let currentInputMode: 'touch' | 'native' = 'touch';
-
     const setInputMode = (mode: 'touch' | 'native') => {
-      currentInputMode = mode;
       if (mode === 'native') {
         nativeInputBox?.classList.remove('hidden');
         modeNativeBtn?.classList.add('active');

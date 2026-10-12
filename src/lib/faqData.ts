@@ -43,7 +43,7 @@ export const FAQ_DATA: FAQItem[] = [
     category: 'games',
     categoryLabel: 'Typing Games & Tools',
     shortAnswer: 'You can test your typing skills instantly using the free Speed Test Bench on Typing Game Zone to measure WPM, accuracy, and consistency.',
-    answerHtml: '<p>You can benchmark your typing skills in real time using the free <a href="/speed-test" class="text-link underline hover:opacity-80">Live Speed Test Bench</a> on Typing Game Zone. The speed test features:</p><ul class="list-disc pl-5 my-2 space-y-1"><li><strong>Customizable Timers:</strong> Select 15s, 30s, 60s, or 120s benchmark durations.</li><li><strong>Telemetry & Graphs:</strong> Instant measurement of Gross WPM, Net WPM, Keystroke Accuracy (%), and Cadence Consistency.</li><li><strong>17 Monkeytype Themes:</strong> Choose between Serika Dark, Dracula, Cyberpunk, Carbon, Matrix, and more.</li><li><strong>Procedural Switch Audio:</strong> Hear realistic Cherry MX Blue, Panda Thock, or Typewriter sounds on every keystroke.</li></ul>',
+    answerHtml: '<p>You can benchmark your typing skills in real time using the free <a href="/speed-test" class="text-link underline hover:opacity-80">Live Speed Test Bench</a> on Typing Game Zone. The speed test features:</p><ul class="list-disc pl-5 my-2 space-y-1"><li><strong>Customizable Timers:</strong> Select 15s, 30s, 60s, or 120s benchmark durations.</li><li><strong>Telemetry & Graphs:</strong> Instant measurement of Gross WPM, Net WPM, Keystroke Accuracy (%), and Cadence Consistency.</li><li><strong>17 Custom Themes:</strong> Choose between Serika Dark, Dracula, Cyberpunk, Carbon, Matrix, and more.</li><li><strong>Procedural Switch Audio:</strong> Hear realistic Cherry MX Blue, Panda Thock, or Typewriter sounds on every keystroke.</li></ul>',
     keywords: ['test typing skills', 'typing speed test', 'check typing wpm', 'typing benchmark test', 'free typing test online']
   },
   {
@@ -144,7 +144,7 @@ export const FAQ_DATA: FAQItem[] = [
     category: 'speed',
     categoryLabel: 'Speed & Benchmarks (WPM)',
     shortAnswer: 'The top 1% of typists achieve sustained speeds of 120+ WPM on standard keyboards, with world champions reaching 150 to 216+ WPM.',
-    answerHtml: '<p>The <strong>top 1% of typists</strong> achieve sustained typing speeds of <strong>120 WPM or higher</strong> with 98%+ accuracy on standard QWERTY keyboards. Elite competitive speed typists on platforms like Monkeytype and Typing Game Zone reach burst velocities between <strong>150 and 216+ WPM</strong> through whole-word visual recognition, high burst cadence, sub-millisecond finger transitions, and specialized mechanical switches.</p>',
+    answerHtml: '<p>The <strong>top 1% of typists</strong> achieve sustained typing speeds of <strong>120 WPM or higher</strong> with 98%+ accuracy on standard QWERTY keyboards. Elite competitive speed typists on competitive speed typing platforms and Typing Game Zone reach burst velocities between <strong>150 and 216+ WPM</strong> through whole-word visual recognition, high burst cadence, sub-millisecond finger transitions, and specialized mechanical switches.</p>',
     keywords: ['what is the top 1% of wpm', 'top 1 percent typing speed', 'fastest typist wpm', 'world record typing speed', 'elite typing wpm']
   },
 

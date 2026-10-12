@@ -19,12 +19,12 @@ const {
   description = 'Play 21 free 2D typing games online at Typing Game Zone! Master fast typing with arcade action, zombie survival, typing lessons, speed tests, and mechanical switch audio.',
   keywords = 'Typing game zone, Typing game online, Typing online, Typing lessons, Typing, free typing game online, fast typing game online, typing game online free, word typing game online, typing game online for kids, typing master word typing game online, kids typing game online, keyboard typing game online, zombie typing game online, 2d typing game online, 2d typing game online free, 2d typing game, typing game zone guess who i am, free typing game zone, typing game zone snake',
   canonicalUrl = new URL(Astro.url.pathname, 'https://typinggamezone.com').href,
-  ogImage = 'https://typinggamezone.com/og-image.svg',
+  ogImage = 'https://typinggamezone.com/og-image.png',
   ogType = 'website',
   structuredData
 } = Astro.props;
 
-// Core WebSite & WebApplication Schema.org JSON-LD
+// Core WebSite, WebApplication & Organization Schema.org JSON-LD
 const baseStructuredData = [
   {
     '@context': 'https://schema.org',
@@ -42,6 +42,14 @@ const baseStructuredData = [
         '@type': 'ImageObject',
         'url': 'https://typinggamezone.com/logo.svg'
       }
+    },
+    'potentialAction': {
+      '@type': 'SearchAction',
+      'target': {
+        '@type': 'EntryPoint',
+        'urlTemplate': 'https://typinggamezone.com/?cat={search_term_string}'
+      },
+      'query-input': 'required name=search_term_string'
     }
   },
   {
@@ -50,13 +58,38 @@ const baseStructuredData = [
     'name': 'Typing Game Zone',
     'url': 'https://typinggamezone.com',
     'applicationCategory': 'GameApplication, EducationalApplication',
+    'applicationSubCategory': 'Typing Games & Speed Tests',
     'operatingSystem': 'Any (Web Browser)',
+    'browserRequirements': 'Requires HTML5 Canvas and Web Audio API support',
     'offers': {
       '@type': 'Offer',
       'price': '0',
       'priceCurrency': 'USD'
     },
-    'description': 'Comprehensive suite of 21 free 2D typing games online, customizable speed tests, and interactive typing lessons with mechanical switch sound synthesis.'
+    'description': 'Comprehensive suite of 21 free 2D typing games online, customizable speed tests, and interactive typing lessons with mechanical switch sound synthesis.',
+    'featureList': [
+      '21 Free 2D Canvas Typing Games',
+      'Live WPM and Keystroke Telemetry',
+      'Touch Typing Lessons & ANSI QWERTY Finger Quadrant Guide',
+      'Procedural Mechanical Switch Audio Synthesis (Cherry MX Blue, Panda Thock, Linear Red)',
+      '17 Curated Color Themes (Serika Dark, Dracula, Cyberpunk, Carbon, Matrix)',
+      'Multi-Language Support Across 16 Global Languages'
+    ]
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Organization',
+    'name': 'Typing Game Zone',
+    'url': 'https://typinggamezone.com',
+    'logo': 'https://typinggamezone.com/logo.svg',
+    'image': 'https://typinggamezone.com/og-image.png',
+    'description': 'Global web gaming and typing education platform providing 21 free 2D typing games, touch typing courses, and speed benchmarks.',
+    'email': 'contact@typinggamezone.com',
+    'contactPoint': {
+      '@type': 'ContactPoint',
+      'email': 'contact@typinggamezone.com',
+      'contactType': 'Customer Support'
+    }
   }
 ];
 
@@ -88,7 +121,7 @@ const allStructuredData = structuredData
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <meta name="apple-mobile-web-app-title" content="TypingGameZone" />
     <link rel="manifest" href="/site.webmanifest" />
-    <link rel="sitemap" href="/sitemap-index.xml" />
+    <link rel="sitemap" type="application/xml" title="Sitemap" href="/sitemap-index.xml" />
     <meta name="generator" content={Astro.generator} />
 
     <!-- Primary SEO Meta Tags -->
@@ -98,8 +131,11 @@ const allStructuredData = structuredData
     <meta name="keywords" content={keywords} />
     <link rel="canonical" href={canonicalUrl} />
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+    <meta name="googlebot" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+    <meta name="bingbot" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
     <meta name="theme-color" content="#323437" />
     <meta name="author" content="Typing Game Zone" />
+    <meta name="rating" content="General" />
 
     <!-- Open Graph / Facebook Meta Tags -->
     <meta property="og:site_name" content="Typing Game Zone" />
@@ -109,6 +145,7 @@ const allStructuredData = structuredData
     <meta property="og:description" content={description} />
     <meta property="og:image" content={ogImage} />
     <meta property="og:image:secure_url" content={ogImage} />
+    <meta property="og:image:type" content="image/png" />
     <meta property="og:image:alt" content={title} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
@@ -128,23 +165,23 @@ const allStructuredData = structuredData
     <script type="application/ld+json" is:inline set:html={JSON.stringify(allStructuredData)} />
 
     <!-- International SEO hreflang tags -->
-    <link rel="alternate" hreflang="x-default" href="https://typinggamezone.com" />
-    <link rel="alternate" hreflang="en" href="https://typinggamezone.com?lang=en" />
-    <link rel="alternate" hreflang="hi" href="https://typinggamezone.com?lang=hi" />
-    <link rel="alternate" hreflang="es" href="https://typinggamezone.com?lang=es" />
-    <link rel="alternate" hreflang="fr" href="https://typinggamezone.com?lang=fr" />
-    <link rel="alternate" hreflang="de" href="https://typinggamezone.com?lang=de" />
-    <link rel="alternate" hreflang="ja" href="https://typinggamezone.com?lang=ja" />
-    <link rel="alternate" hreflang="pt" href="https://typinggamezone.com?lang=pt" />
-    <link rel="alternate" hreflang="ru" href="https://typinggamezone.com?lang=ru" />
-    <link rel="alternate" hreflang="ar" href="https://typinggamezone.com?lang=ar" />
-    <link rel="alternate" hreflang="zh" href="https://typinggamezone.com?lang=zh" />
-    <link rel="alternate" hreflang="it" href="https://typinggamezone.com?lang=it" />
-    <link rel="alternate" hreflang="ko" href="https://typinggamezone.com?lang=ko" />
-    <link rel="alternate" hreflang="id" href="https://typinggamezone.com?lang=id" />
-    <link rel="alternate" hreflang="tr" href="https://typinggamezone.com?lang=tr" />
-    <link rel="alternate" hreflang="vi" href="https://typinggamezone.com?lang=vi" />
-    <link rel="alternate" hreflang="bn" href="https://typinggamezone.com?lang=bn" />
+    <link rel="alternate" hreflang="x-default" href={canonicalUrl} />
+    <link rel="alternate" hreflang="en" href={`${canonicalUrl.replace(/\/$/, '') || 'https://typinggamezone.com'}${canonicalUrl.includes('?') ? '&' : '?'}lang=en`} />
+    <link rel="alternate" hreflang="hi" href={`${canonicalUrl.replace(/\/$/, '') || 'https://typinggamezone.com'}${canonicalUrl.includes('?') ? '&' : '?'}lang=hi`} />
+    <link rel="alternate" hreflang="es" href={`${canonicalUrl.replace(/\/$/, '') || 'https://typinggamezone.com'}${canonicalUrl.includes('?') ? '&' : '?'}lang=es`} />
+    <link rel="alternate" hreflang="fr" href={`${canonicalUrl.replace(/\/$/, '') || 'https://typinggamezone.com'}${canonicalUrl.includes('?') ? '&' : '?'}lang=fr`} />
+    <link rel="alternate" hreflang="de" href={`${canonicalUrl.replace(/\/$/, '') || 'https://typinggamezone.com'}${canonicalUrl.includes('?') ? '&' : '?'}lang=de`} />
+    <link rel="alternate" hreflang="ja" href={`${canonicalUrl.replace(/\/$/, '') || 'https://typinggamezone.com'}${canonicalUrl.includes('?') ? '&' : '?'}lang=ja`} />
+    <link rel="alternate" hreflang="pt" href={`${canonicalUrl.replace(/\/$/, '') || 'https://typinggamezone.com'}${canonicalUrl.includes('?') ? '&' : '?'}lang=pt`} />
+    <link rel="alternate" hreflang="ru" href={`${canonicalUrl.replace(/\/$/, '') || 'https://typinggamezone.com'}${canonicalUrl.includes('?') ? '&' : '?'}lang=ru`} />
+    <link rel="alternate" hreflang="ar" href={`${canonicalUrl.replace(/\/$/, '') || 'https://typinggamezone.com'}${canonicalUrl.includes('?') ? '&' : '?'}lang=ar`} />
+    <link rel="alternate" hreflang="zh" href={`${canonicalUrl.replace(/\/$/, '') || 'https://typinggamezone.com'}${canonicalUrl.includes('?') ? '&' : '?'}lang=zh`} />
+    <link rel="alternate" hreflang="it" href={`${canonicalUrl.replace(/\/$/, '') || 'https://typinggamezone.com'}${canonicalUrl.includes('?') ? '&' : '?'}lang=it`} />
+    <link rel="alternate" hreflang="ko" href={`${canonicalUrl.replace(/\/$/, '') || 'https://typinggamezone.com'}${canonicalUrl.includes('?') ? '&' : '?'}lang=ko`} />
+    <link rel="alternate" hreflang="id" href={`${canonicalUrl.replace(/\/$/, '') || 'https://typinggamezone.com'}${canonicalUrl.includes('?') ? '&' : '?'}lang=id`} />
+    <link rel="alternate" hreflang="tr" href={`${canonicalUrl.replace(/\/$/, '') || 'https://typinggamezone.com'}${canonicalUrl.includes('?') ? '&' : '?'}lang=tr`} />
+    <link rel="alternate" hreflang="vi" href={`${canonicalUrl.replace(/\/$/, '') || 'https://typinggamezone.com'}${canonicalUrl.includes('?') ? '&' : '?'}lang=vi`} />
+    <link rel="alternate" hreflang="bn" href={`${canonicalUrl.replace(/\/$/, '') || 'https://typinggamezone.com'}${canonicalUrl.includes('?') ? '&' : '?'}lang=bn`} />
 
     <!-- Google Fonts for Geist, Inter & International Typography Support -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -201,7 +238,7 @@ const allStructuredData = structuredData
             retro_90s: { bg: '#2b2d42', main: '#ffb703', sub: '#8d99ae', subAlt: '#1f2030', text: '#edf2f4', error: '#ef233c', errorExtra: '#d90429', isLight: false }
           };
 
-          const savedId = localStorage.getItem('monkeytype_theme') || 'serika_dark';
+          const savedId = localStorage.getItem('typing_theme') || 'serika_dark';
           const t = themes[savedId] || themes.serika_dark;
           const root = document.documentElement;
 
@@ -212,7 +249,7 @@ const allStructuredData = structuredData
             root.classList.add('dark');
           }
 
-          // Monkeytype tokens
+          // Custom theme tokens
           root.style.setProperty('--mt-bg', t.bg);
           root.style.setProperty('--mt-main', t.main);
           root.style.setProperty('--mt-caret', t.main);
@@ -290,7 +327,7 @@ const allStructuredData = structuredData
 </html>
 
 <script>
-  import { initGlobalTheme } from '../lib/monkeytypeThemes';
+  import { initGlobalTheme } from '../lib/typingThemes';
   import { soundEngine } from '../lib/soundEngine';
   import { initI18n } from '../lib/i18n';
 
@@ -307,7 +344,7 @@ const allStructuredData = structuredData
 
   // Sync across tabs
   window.addEventListener('storage', (e) => {
-    if (e.key === 'monkeytype_theme') {
+    if (e.key === 'typing_theme') {
       initGlobalTheme();
     }
     if (e.key === 'typing_game_zone_lang') {

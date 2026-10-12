@@ -14,13 +14,28 @@ const seoDescription = 'Play 21 free 2D typing games online at Typing Game Zone!
 const seoKeywords = 'Typing game zone, Typing game online, Typing online, Typing lessons, Typing, free typing game online, fast typing game online, typing game online free, word typing game online, typing game online for kids, typing master word typing game online, kids typing game online, keyboard typing game online, zombie typing game online, 2d typing game online, 2d typing game online free, 2d typing game, typing game zone guess who i am, free typing game zone, typing game zone snake, typing faq';
 
 const faqStructuredData = generateFAQSchema(FAQ_DATA);
+
+const gamesItemListStructuredData = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  'name': '21 Free 2D Typing Games Online',
+  'description': 'Collection of 21 free 2D typing arcade, action, fighting, and puzzle games on Typing Game Zone.',
+  'numberOfItems': totalGames,
+  'itemListElement': ALL_GAMES.map((game, index) => ({
+    '@type': 'ListItem',
+    'position': index + 1,
+    'name': game.title,
+    'description': game.description,
+    'url': `https://typinggamezone.com/game/${game.id}`
+  }))
+};
 ---
 
 <Layout
   title={seoTitle}
   description={seoDescription}
   keywords={seoKeywords}
-  structuredData={faqStructuredData}
+  structuredData={[faqStructuredData, gamesItemListStructuredData]}
 >
   <!-- 1. Hero Band with Atmospheric Mesh Gradient Backdrop -->
   <section class="relative overflow-hidden border-b border-hairline bg-canvas py-16 sm:py-24 mesh-gradient-hero">
@@ -40,7 +55,7 @@ const faqStructuredData = generateFAQSchema(FAQ_DATA);
 
       <!-- Body Lead Paragraph -->
       <p class="mt-4 sm:mt-6 text-sm sm:text-base md:text-lg text-body max-w-2xl mx-auto leading-relaxed" data-i18n="hero.subtitle">
-        Immerse yourself in arcade boss battles, neon slicing, zombie shootouts, and Monkeytype-grade speed tests with realistic mechanical switch audio synthesis.
+        Immerse yourself in arcade boss battles, neon slicing, zombie shootouts, and pro-grade speed tests with realistic mechanical switch audio synthesis.
       </p>
 
       <!-- CTA Buttons Row -->
@@ -358,7 +373,7 @@ const faqStructuredData = generateFAQSchema(FAQ_DATA);
             </h3>
           </div>
           <p data-i18n-html="home.sub5Html">
-            For typists striving to reach speeds of 80 to 120+ WPM, whole-word chunking unlocks peak velocity. When you play a dedicated <strong>word typing game online</strong>, your visual cortex recognizes word shapes instantly, allowing your fingers to execute fluid motor bursts. Inspired by benchmarks like Typing Master and Monkeytype, our <strong>typing master word typing game online</strong> test bench delivers lab-grade telemetry. Benchmark your speed across 15s, 30s, and 60s intervals with instant calculations of gross WPM, net WPM, and accuracy. Our Web Audio synthesizer procedurally generates the acoustics of 7 iconic mechanical switches (Cherry MX Blues, Holy Panda thocks, Linear Reds, and vintage typewriter bells) for rich acoustic feedback.
+            For typists striving to reach speeds of 80 to 120+ WPM, whole-word chunking unlocks peak velocity. When you play a dedicated <strong>word typing game online</strong>, your visual cortex recognizes word shapes instantly, allowing your fingers to execute fluid motor bursts. Inspired by benchmarks like Typing Master and competitive speed tests, our <strong>typing master word typing game online</strong> test bench delivers lab-grade telemetry. Benchmark your speed across 15s, 30s, and 60s intervals with instant calculations of gross WPM, net WPM, and accuracy. Our Web Audio synthesizer procedurally generates the acoustics of 7 iconic mechanical switches (Cherry MX Blues, Holy Panda thocks, Linear Reds, and vintage typewriter bells) for rich acoustic feedback.
           </p>
         </section>
 

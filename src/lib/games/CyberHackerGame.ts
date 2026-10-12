@@ -74,7 +74,7 @@ export class CyberHackerGame extends BaseGame {
     const x = Math.random() * (maxX - minX) + minX;
     const y = Math.random() * (this.height - 150) + 65;
     const limit = Math.max(4.0, 9.0 - this.currentLevel * 0.85);
-    const cat = this.currentLevel === 1 ? 'easy' : this.currentLevel <= 3 ? 'technology' : 'hard';
+    const cat = this.currentLevel === 1 ? 'easy' : this.currentLevel <= 3 ? 'cyber' : 'hard';
     const word = getRandomWord(cat, this.lang);
 
     this.nodes.push({

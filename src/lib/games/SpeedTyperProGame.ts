@@ -137,7 +137,7 @@ export class SpeedTyperProGame extends BaseGame {
     ctx.fillStyle = '#0e121a';
     ctx.fillRect(0, 0, this.width, this.height);
 
-    const { dashY, startY, trackH, laneH } = this.getTrackMetrics();
+    const { startY, trackH, laneH } = this.getTrackMetrics();
     const padX = this.isMobile ? 12 : 30;
 
     // Asphalt Pavement

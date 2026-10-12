@@ -1,21 +1,26 @@
 {
-  "name": "TypingGameZone",
-  "short_name": "TypingGame",
+  "name": "Typing Game Zone",
+  "short_name": "TypingGameZone",
+  "description": "Free 2D typing games online, keyboard speed tests, touch typing lessons, and arcade typing practice.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "theme_color": "#323437",
+  "background_color": "#323437",
+  "categories": ["games", "education", "utilities"],
   "icons": [
     {
       "src": "/web-app-manifest-192x192.png",
       "sizes": "192x192",
       "type": "image/png",
-      "purpose": "maskable"
+      "purpose": "maskable any"
     },
     {
       "src": "/web-app-manifest-512x512.png",
       "sizes": "512x512",
       "type": "image/png",
-      "purpose": "maskable"
+      "purpose": "maskable any"
     }
-  ],
-  "theme_color": "#ffffff",
-  "background_color": "#ffffff",
-  "display": "standalone"
+  ]
 }

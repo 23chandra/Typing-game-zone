@@ -20,7 +20,7 @@ export default defineConfig({
         if (item.url === 'https://typinggamezone.com/' || item.url === 'https://typinggamezone.com') {
           item.changefreq = ChangeFreqEnum.DAILY;
           item.priority = 1.0;
-        } else if (/(\/arcade|\/practice|\/speed-test|\/leaderboards)/.test(item.url)) {
+        } else if (/(\/arcade|\/practice|\/speed-test|\/leaderboards|\/faq)/.test(item.url)) {
           item.changefreq = ChangeFreqEnum.DAILY;
           item.priority = 0.9;
         } else if (/\/game\//.test(item.url)) {

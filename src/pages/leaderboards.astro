@@ -12,7 +12,7 @@ const leaderboardStructuredData = {
       '@type': 'ListItem',
       'position': 1,
       'name': 'Home',
-      'item': 'https://typinggamezone.com/'
+      'item': 'https://typinggamezone.com'
     },
     {
       '@type': 'ListItem',
@@ -32,6 +32,12 @@ const leaderboardStructuredData = {
 >
   <div class="py-12 sm:py-16 bg-canvas-soft min-h-screen">
     <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <!-- Breadcrumb Navigation -->
+      <nav class="flex items-center gap-2 text-xs font-mono text-mute mb-8" aria-label="Breadcrumb">
+        <a href="/" class="hover:text-ink transition" data-i18n="nav.home">Home</a>
+        <span>/</span>
+        <span class="text-ink font-semibold" data-i18n="nav.leaderboards">Leaderboards</span>
+      </nav>
       
       <!-- Page Header -->
       <div class="text-center max-w-3xl mx-auto mb-10">

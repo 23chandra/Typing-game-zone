@@ -209,7 +209,7 @@ export const LOCALIZED_FAQS: Record<string, Record<string, LocalizedFAQContent>>
     "test-typing-skills": {
       "question": "¿Cómo puedo evaluar mis habilidades de mecanografía?",
       "shortAnswer": "Puedes evaluar tus habilidades de mecanografía al instante utilizando la Prueba de Velocidad gratuita en Typing Game Zone para medir WPM, precisión y consistencia.",
-      "answerHtml": "<p>Puedes evaluar tus habilidades de mecanografía en tiempo real usando el <a href=\"/speed-test\" class=\"text-link underline hover:opacity-80\">Banco de Prueba de Velocidad en Vivo</a> gratuito en Typing Game Zone. La prueba de velocidad incluye:</p><ul class=\"list-disc pl-5 my-2 space-y-1\"><li><strong>Temporizadores personalizables:</strong> Selecciona duraciones de prueba de 15s, 30s, 60s o 120s.</li><li><strong>Telemetría y gráficos:</strong> Medición instantánea de WPM bruto, WPM neto, precisión de pulsaciones (%) y consistencia de cadencia.</li><li><strong>17 temas estilo Monkeytype:</strong> Elige entre Serika Dark, Dracula, Cyberpunk, Carbon, Matrix y más.</li><li><strong>Audio procedural de switches:</strong> Escucha sonidos realistas de Cherry MX Blue, Panda Thock o máquina de escribir en cada pulsación.</li></ul>"
+      "answerHtml": "<p>Puedes evaluar tus habilidades de mecanografía en tiempo real usando el <a href=\"/speed-test\" class=\"text-link underline hover:opacity-80\">Banco de Prueba de Velocidad en Vivo</a> gratuito en Typing Game Zone. La prueba de velocidad incluye:</p><ul class=\"list-disc pl-5 my-2 space-y-1\"><li><strong>Temporizadores personalizables:</strong> Selecciona duraciones de prueba de 15s, 30s, 60s o 120s.</li><li><strong>Telemetría y gráficos:</strong> Medición instantánea de WPM bruto, WPM neto, precisión de pulsaciones (%) y consistencia de cadencia.</li><li><strong>17 temas personalizados:</strong> Elige entre Serika Dark, Dracula, Cyberpunk, Carbon, Matrix y más.</li><li><strong>Audio procedural de switches:</strong> Escucha sonidos realistas de Cherry MX Blue, Panda Thock o máquina de escribir en cada pulsación.</li></ul>"
     },
     "ghost-typing": {
       "question": "¿Qué es el ghost typing o escritura fantasma?",
@@ -264,7 +264,7 @@ export const LOCALIZED_FAQS: Record<string, Record<string, LocalizedFAQContent>>
     "top-1-percent-wpm": {
       "question": "¿Cuál es la velocidad del 1% superior en WPM?",
       "shortAnswer": "El 1% superior de los mecanógrafos alcanza velocidades sostenidas de más de 120 WPM en teclados estándar, y los campeones mundiales llegan a entre 150 y más de 216 WPM.",
-      "answerHtml": "<p>El <strong>1% superior de los mecanógrafos</strong> logra velocidades sostenidas de <strong>120 WPM o más</strong> con más del 98% de precisión en teclados QWERTY estándar. Los mecanógrafos competitivos de élite en plataformas como Monkeytype y Typing Game Zone alcanzan ráfagas de velocidad de entre <strong>150 y más de 216 WPM</strong> gracias al reconocimiento visual de palabras completas, una alta cadencia de ráfaga, transiciones de dedos en submilisegundos y switches mecánicos especializados.</p>"
+      "answerHtml": "<p>El <strong>1% superior de los mecanógrafos</strong> logra velocidades sostenidas de <strong>120 WPM o más</strong> con más del 98% de precisión en teclados QWERTY estándar. Los mecanógrafos competitivos de élite en plataformas competitivas y Typing Game Zone alcanzan ráfagas de velocidad de entre <strong>150 y más de 216 WPM</strong> gracias al reconocimiento visual de palabras completas, una alta cadencia de ráfaga, transiciones de dedos en submilisegundos y switches mecánicos especializados.</p>"
     },
     "ten-finger-typing-called": {
       "question": "¿Cómo se llama escribir con 10 dedos?",
@@ -396,7 +396,7 @@ export const LOCALIZED_FAQS: Record<string, Record<string, LocalizedFAQContent>>
     "test-typing-skills": {
       "question": "Comment puis-je tester mes compétences en dactylographie ?",
       "shortAnswer": "Vous pouvez tester vos compétences de frappe instantanément grâce au banc d'essai de test de vitesse gratuit sur Typing Game Zone pour mesurer vos MPM, votre précision et votre régularité.",
-      "answerHtml": "<p>Vous pouvez évaluer vos compétences de dactylographie en temps réel à l'aide du <a href=\"/speed-test\" class=\"text-link underline hover:opacity-80\">banc de test de vitesse en direct</a> gratuit sur Typing Game Zone. Le test de vitesse propose :</p><ul class=\"list-disc pl-5 my-2 space-y-1\"><li><strong>Minuteurs personnalisables :</strong> sélectionnez des durées d'évaluation de 15 s, 30 s, 60 s ou 120 s.</li><li><strong>Télémétrie et graphiques :</strong> mesure instantanée des MPM bruts, MPM nets, précision des frappes (%) et régularité de la cadence.</li><li><strong>17 thèmes Monkeytype :</strong> choisissez parmi Serika Dark, Dracula, Cyberpunk, Carbon, Matrix et bien plus.</li><li><strong>Audio procédural de switchs :</strong> profitez de sons réalistes de Cherry MX Blue, Panda Thock ou machine à écrire à chaque frappe de touche.</li></ul>"
+      "answerHtml": "<p>Vous pouvez évaluer vos compétences de dactylographie en temps réel à l'aide du <a href=\"/speed-test\" class=\"text-link underline hover:opacity-80\">banc de test de vitesse en direct</a> gratuit sur Typing Game Zone. Le test de vitesse propose :</p><ul class=\"list-disc pl-5 my-2 space-y-1\"><li><strong>Minuteurs personnalisables :</strong> sélectionnez des durées d'évaluation de 15 s, 30 s, 60 s ou 120 s.</li><li><strong>Télémétrie et graphiques :</strong> mesure instantanée des MPM bruts, MPM nets, précision des frappes (%) et régularité de la cadence.</li><li><strong>17 thèmes personnalisés :</strong> choisissez parmi Serika Dark, Dracula, Cyberpunk, Carbon, Matrix et bien plus.</li><li><strong>Audio procédural de switchs :</strong> profitez de sons réalistes de Cherry MX Blue, Panda Thock ou machine à écrire à chaque frappe de touche.</li></ul>"
     },
     "ghost-typing": {
       "question": "Qu'est-ce que le ghost typing (frappe fantôme) ?",
@@ -451,7 +451,7 @@ export const LOCALIZED_FAQS: Record<string, Record<string, LocalizedFAQContent>>
     "top-1-percent-wpm": {
       "question": "Que représente le top 1 % en MPM ?",
       "shortAnswer": "Le top 1 % des dactylographes atteint des vitesses soutenues de 120+ MPM sur clavier standard, les champions du monde grimpant de 150 à plus de 216 MPM.",
-      "answerHtml": "<p>Le <strong>top 1 % des dactylographes</strong> atteint des vitesses de frappe soutenues de <strong>120 MPM ou plus</strong> avec une précision supérieure à 98 % sur des claviers standards. Les champions de vitesse sur des plateformes comme Monkeytype et Typing Game Zone atteignent des pointes entre <strong>150 et 216+ MPM</strong> grâce à la reconnaissance globale des mots, une cadence explosive, des transitions inter-doigts de l'ordre de la milliseconde et des switchs mécaniques spécialisés.</p>"
+      "answerHtml": "<p>Le <strong>top 1 % des dactylographes</strong> atteint des vitesses de frappe soutenues de <strong>120 MPM ou plus</strong> avec une précision supérieure à 98 % sur des claviers standards. Les champions de vitesse sur des plateformes compétitives et Typing Game Zone atteignent des pointes entre <strong>150 et 216+ MPM</strong> grâce à la reconnaissance globale des mots, une cadence explosive, des transitions inter-doigts de l'ordre de la milliseconde et des switchs mécaniques spécialisés.</p>"
     },
     "ten-finger-typing-called": {
       "question": "Comment s'appelle la frappe à 10 doigts ?",
@@ -583,7 +583,7 @@ export const LOCALIZED_FAQS: Record<string, Record<string, LocalizedFAQContent>>
     "test-typing-skills": {
       "question": "Wie kann ich meine Tippfähigkeiten testen?",
       "shortAnswer": "Sie können Ihre Tippfähigkeiten sofort mit dem kostenlosen Geschwindigkeitstest auf Typing Game Zone testen, um WPM, Genauigkeit und Konsistenz zu messen.",
-      "answerHtml": "<p>Sie können Ihre Tippfähigkeiten in Echtzeit mit dem kostenlosen <a href=\"/speed-test\" class=\"text-link underline hover:opacity-80\">Live-Geschwindigkeitstest</a> auf Typing Game Zone messen. Der Test bietet:</p><ul class=\"list-disc pl-5 my-2 space-y-1\"><li><strong>Anpassbare Timer:</strong> Wählen Sie Testdauern von 15 s, 30 s, 60 s oder 120 s.</li><li><strong>Telemetrie & Diagramme:</strong> Sofortige Messung von Brutto-WPM, Netto-WPM, Tastenanschlag-Genauigkeit (%) und Rhythmus-Konsistenz.</li><li><strong>17 Monkeytype-Themes:</strong> Wählen Sie zwischen Serika Dark, Dracula, Cyberpunk, Carbon, Matrix und weiteren Designs.</li><li><strong>Prozedurales Schalter-Audio:</strong> Hören Sie bei jedem Tastenanschlag realistische Cherry-MX-Blue-, Panda-Thock- oder Schreibmaschinen-Sounds.</li></ul>"
+      "answerHtml": "<p>Sie können Ihre Tippfähigkeiten in Echtzeit mit dem kostenlosen <a href=\"/speed-test\" class=\"text-link underline hover:opacity-80\">Live-Geschwindigkeitstest</a> auf Typing Game Zone messen. Der Test bietet:</p><ul class=\"list-disc pl-5 my-2 space-y-1\"><li><strong>Anpassbare Timer:</strong> Wählen Sie Testdauern von 15 s, 30 s, 60 s oder 120 s.</li><li><strong>Telemetrie & Diagramme:</strong> Sofortige Messung von Brutto-WPM, Netto-WPM, Tastenanschlag-Genauigkeit (%) und Rhythmus-Konsistenz.</li><li><strong>17 individuelle Themes:</strong> Wählen Sie zwischen Serika Dark, Dracula, Cyberpunk, Carbon, Matrix und weiteren Designs.</li><li><strong>Prozedurales Schalter-Audio:</strong> Hören Sie bei jedem Tastenanschlag realistische Cherry-MX-Blue-, Panda-Thock- oder Schreibmaschinen-Sounds.</li></ul>"
     },
     "ghost-typing": {
       "question": "Was ist Ghost-Typing?",
@@ -638,7 +638,7 @@ export const LOCALIZED_FAQS: Record<string, Record<string, LocalizedFAQContent>>
     "top-1-percent-wpm": {
       "question": "Wie schnell tippt das oberste 1 Prozent (WPM)?",
       "shortAnswer": "Das oberste 1 % der Schnellschreiber erreicht auf Standardtastaturen dauerhafte Geschwindigkeiten von über 120 WPM, während Weltmeister 150 bis über 216 WPM erzielen.",
-      "answerHtml": "<p>Das <strong>oberste 1 % der Schnellschreiber</strong> erreicht auf Standardtastaturen dauerhafte Tippgeschwindigkeiten von <strong>120 WPM oder mehr</strong> bei einer Genauigkeit von über 98 %. Elite-Tastatursportler auf Plattformen wie Monkeytype und Typing Game Zone erzielen Spitzengeschwindigkeiten zwischen <strong>150 und über 216 WPM</strong> dank ganzheitlicher Worterkennung, extrem hoher Anschlagsfrequenz, blitzschnellen Fingerübergängen im Submillisekundenbereich und spezialisierten mechanischen Schaltern.</p>"
+      "answerHtml": "<p>Das <strong>oberste 1 % der Schnellschreiber</strong> erreicht auf Standardtastaturen dauerhafte Tippgeschwindigkeiten von <strong>120 WPM oder mehr</strong> bei einer Genauigkeit von über 98 %. Elite-Tastatursportler auf Wettkampf-Plattformen und Typing Game Zone erzielen Spitzengeschwindigkeiten zwischen <strong>150 und über 216 WPM</strong> dank ganzheitlicher Worterkennung, extrem hoher Anschlagsfrequenz, blitzschnellen Fingerübergängen im Submillisekundenbereich und spezialisierten mechanischen Schaltern.</p>"
     },
     "ten-finger-typing-called": {
       "question": "Wie nennt man das Zehnfingerschreiben?",
@@ -770,7 +770,7 @@ export const LOCALIZED_FAQS: Record<string, Record<string, LocalizedFAQContent>>
     "test-typing-skills": {
       "question": "タイピングスキルをテストするにはどうすればよいですか？",
       "shortAnswer": "Typing Game Zoneの無料スピードテストベンチを使えば、WPM、正確率、安定性をリアルタイムで測定してスキルを診断できます。",
-      "answerHtml": "<p>Typing Game Zoneの無料の<a href=\"/speed-test\" class=\"text-link underline hover:opacity-80\">ライブスピードテストベンチ</a>を使って、リアルタイムでタイピングスキルを測定できます。スピードテストの主な機能は以下の通りです：</p><ul class=\"list-disc pl-5 my-2 space-y-1\"><li><strong>カスタマイズ可能なタイマー：</strong> 15秒、30秒、60秒、120秒の測定時間を選択可能。</li><li><strong>詳細な分析とグラフ：</strong> グロスWPM、ネットWPM、打鍵精度（%）、入力リズムの一貫性を瞬時に測定。</li><li><strong>17種類のMonkeytypeテーマ：</strong> Serika Dark、Dracula、Cyberpunk、Carbon、Matrixなど多彩なテーマから選択可能。</li><li><strong>プロシージャル・スイッチ音：</strong> キーストロークごとにリアルなCherry MX青軸、Panda Thock、タイプライター音を再生。</li></ul>"
+      "answerHtml": "<p>Typing Game Zoneの無料の<a href=\"/speed-test\" class=\"text-link underline hover:opacity-80\">ライブスピードテストベンチ</a>を使って、リアルタイムでタイピングスキルを測定できます。スピードテストの主な機能は以下の通りです：</p><ul class=\"list-disc pl-5 my-2 space-y-1\"><li><strong>カスタマイズ可能なタイマー：</strong> 15秒、30秒、60秒、120秒の測定時間を選択可能。</li><li><strong>詳細な分析とグラフ：</strong> グロスWPM、ネットWPM、打鍵精度（%）、入力リズムの一貫性を瞬時に測定。</li><li><strong>17種類のカスタムテーマ：</strong> Serika Dark、Dracula、Cyberpunk、Carbon、Matrixなど多彩なテーマから選択可能。</li><li><strong>プロシージャル・スイッチ音：</strong> キーストロークごとにリアルなCherry MX青軸、Panda Thock、タイプライター音を再生。</li></ul>"
     },
     "ghost-typing": {
       "question": "ゴーストタイピング（Ghost Typing）とは何ですか？",
@@ -825,7 +825,7 @@ export const LOCALIZED_FAQS: Record<string, Record<string, LocalizedFAQContent>>
     "top-1-percent-wpm": {
       "question": "タイピング速度の上位1%（WPM）はどれくらいですか？",
       "shortAnswer": "上位1%のタイピストは標準キーボードで120+ WPMを維持し、世界トップクラスでは150〜216+ WPMに達します。",
-      "answerHtml": "<p><strong>上位1%のタイピスト</strong>は、標準的なQWERTYキーボードで98%以上の正確率を保ちながら、<strong>120 WPM以上</strong>の速度を安定して維持します。MonkeytypeやTyping Game Zoneなどのプラットフォームで活躍するトップレベルの競技タイピストは、単語全体の視覚的認識、高密度な瞬間連打、ミリ秒単位の指の連携、特製メカニカルスイッチの活用により、<strong>150〜216+ WPM</strong>という驚異的なバースト速度に達します。</p>"
+      "answerHtml": "<p><strong>上位1%のタイピスト</strong>は、標準的なQWERTYキーボードで98%以上の正確率を保ちながら、<strong>120 WPM以上</strong>の速度を安定して維持します。競技タイピングプラットフォームやTyping Game Zoneで活躍するトップレベルの競技タイピストは、単語全体の視覚的認識、高密度な瞬間連打、ミリ秒単位の指の連携、特製メカニカルスイッチの活用により、<strong>150〜216+ WPM</strong>という驚異的なバースト速度に達します。</p>"
     },
     "ten-finger-typing-called": {
       "question": "10本指で打つタイピングは何と呼ばれますか？",
@@ -957,7 +957,7 @@ export const LOCALIZED_FAQS: Record<string, Record<string, LocalizedFAQContent>>
     "test-typing-skills": {
       "question": "Como posso testar minhas habilidades de digitação?",
       "shortAnswer": "Você pode testar suas habilidades de digitação instantaneamente usando a Bancada de Teste de Velocidade gratuita no Typing Game Zone para medir PPM, precisão e consistência.",
-      "answerHtml": "<p>Você pode avaliar suas habilidades de digitação em tempo real usando a nossa <a href=\"/speed-test\" class=\"text-link underline hover:opacity-80\">Bancada de Teste de Velocidade ao Vivo</a> gratuita no Typing Game Zone. O teste de velocidade oferece:</p><ul class=\"list-disc pl-5 my-2 space-y-1\"><li><strong>Cronômetros Personalizáveis:</strong> Escolha durações de teste de 15s, 30s, 60s ou 120s.</li><li><strong>Telemetria e Gráficos:</strong> Medição instantânea de PPM Bruto, PPM Líquido, Precisão de Teclas (%) e Consistência de Cadência.</li><li><strong>17 Temas estilo Monkeytype:</strong> Escolha entre Serika Dark, Dracula, Cyberpunk, Carbon, Matrix e muito mais.</li><li><strong>Áudio Procedural de Switches:</strong> Ouça sons realistas de Cherry MX Blue, Panda Thock ou Máquina de Escrever a cada toque de tecla.</li></ul>"
+      "answerHtml": "<p>Você pode avaliar suas habilidades de digitação em tempo real usando a nossa <a href=\"/speed-test\" class=\"text-link underline hover:opacity-80\">Bancada de Teste de Velocidade ao Vivo</a> gratuita no Typing Game Zone. O teste de velocidade oferece:</p><ul class=\"list-disc pl-5 my-2 space-y-1\"><li><strong>Cronômetros Personalizáveis:</strong> Escolha durações de teste de 15s, 30s, 60s ou 120s.</li><li><strong>Telemetria e Gráficos:</strong> Medição instantânea de PPM Bruto, PPM Líquido, Precisão de Teclas (%) e Consistência de Cadência.</li><li><strong>17 Temas personalizados:</strong> Escolha entre Serika Dark, Dracula, Cyberpunk, Carbon, Matrix e muito mais.</li><li><strong>Áudio Procedural de Switches:</strong> Ouça sons realistas de Cherry MX Blue, Panda Thock ou Máquina de Escrever a cada toque de tecla.</li></ul>"
     },
     "ghost-typing": {
       "question": "O que é ghost typing?",
@@ -1012,7 +1012,7 @@ export const LOCALIZED_FAQS: Record<string, Record<string, LocalizedFAQContent>>
     "top-1-percent-wpm": {
       "question": "Qual é a velocidade do 1% mais rápido em PPM?",
       "shortAnswer": "O 1% do topo dos digitadores atinge velocidades constantes acima de 120 PPM em teclados padrão, com campeões mundiais alcançando de 150 a mais de 216 PPM.",
-      "answerHtml": "<p>O <strong>1% do topo dos digitadores</strong> atinge velocidades sustentadas de digitação de <strong>120 PPM ou mais</strong> com mais de 98% de precisão em teclados QWERTY padrão. Digitadores competitivos de elite em plataformas como Monkeytype e Typing Game Zone alcançam velocidades de pico entre <strong>150 e 216+ PPM</strong> através do reconhecimento visual de palavras inteiras, alta cadência de disparo, transições de dedos em frações de milissegundo e switches mecânicos especializados.</p>"
+      "answerHtml": "<p>O <strong>1% do topo dos digitadores</strong> atinge velocidades sustentadas de digitação de <strong>120 PPM ou mais</strong> com mais de 98% de precisão em teclados QWERTY padrão. Digitadores competitivos de elite em plataformas competitivas e Typing Game Zone alcançam velocidades de pico entre <strong>150 e 216+ PPM</strong> através do reconhecimento visual de palavras inteiras, alta cadência de disparo, transições de dedos em frações de milissegundo e switches mecânicos especializados.</p>"
     },
     "ten-finger-typing-called": {
       "question": "Como se chama a digitação com 10 dedos?",
@@ -1144,7 +1144,7 @@ export const LOCALIZED_FAQS: Record<string, Record<string, LocalizedFAQContent>>
     "test-typing-skills": {
       "question": "Как проверить свои навыки печати?",
       "shortAnswer": "Вы можете мгновенно проверить свои навыки печати с помощью бесплатного теста скорости на Typing Game Zone, измерив WPM, точность и стабильность ритма.",
-      "answerHtml": "<p>Вы можете оценить свои навыки печати в реальном времени с помощью бесплатного <a href=\"/speed-test\" class=\"text-link underline hover:opacity-80\">теста скорости Live Speed Test Bench</a> на Typing Game Zone. Возможности теста скорости:</p><ul class=\"list-disc pl-5 my-2 space-y-1\"><li><strong>Настраиваемые таймеры:</strong> выбор длительности теста — 15, 30, 60 или 120 секунд.</li><li><strong>Телеметрия и графики:</strong> мгновенное измерение Gross WPM (валовая скорость), Net WPM (чистая скорость), точности нажатий (%) и стабильности ритма.</li><li><strong>17 тем в стиле Monkeytype:</strong> выбирайте между Serika Dark, Dracula, Cyberpunk, Carbon, Matrix и другими.</li><li><strong>Процедурный звук переключателей:</strong> реалистичный звук Cherry MX Blue, глухой звук Panda («thock») или щелчки печатной машинки при каждом нажатии клавиши.</li></ul>"
+      "answerHtml": "<p>Вы можете оценить свои навыки печати в реальном времени с помощью бесплатного <a href=\"/speed-test\" class=\"text-link underline hover:opacity-80\">теста скорости Live Speed Test Bench</a> на Typing Game Zone. Возможности теста скорости:</p><ul class=\"list-disc pl-5 my-2 space-y-1\"><li><strong>Настраиваемые таймеры:</strong> выбор длительности теста — 15, 30, 60 или 120 секунд.</li><li><strong>Телеметрия и графики:</strong> мгновенное измерение Gross WPM (валовая скорость), Net WPM (чистая скорость), точности нажатий (%) и стабильности ритма.</li><li><strong>17 тем оформления:</strong> выбирайте между Serika Dark, Dracula, Cyberpunk, Carbon, Matrix и другими.</li><li><strong>Процедурный звук переключателей:</strong> реалистичный звук Cherry MX Blue, глухой звук Panda («thock») или щелчки печатной машинки при каждом нажатии клавиши.</li></ul>"
     },
     "ghost-typing": {
       "question": "Что такое ghost typing?",
@@ -1199,7 +1199,7 @@ export const LOCALIZED_FAQS: Record<string, Record<string, LocalizedFAQContent>>
     "top-1-percent-wpm": {
       "question": "Какая скорость печати у топ-1% пользователей?",
       "shortAnswer": "Топ-1% пользователей стабильно печатают со скоростью 120+ WPM на стандартных клавиатурах, а рекордсмены мира достигают от 150 до 216+ WPM.",
-      "answerHtml": "<p><strong>Топ-1% самых быстрых наборщиков</strong> стабильно удерживают скорость печати <strong>120 WPM и выше</strong> с точностью 98%+ на стандартных QWERTY-клавиатурах. Элитные кибер-машинисты на таких платформах, как Monkeytype и Typing Game Zone, развивают пиковую скорость от <strong>150 до 216+ WPM</strong> за счет распознавания слов целиком, идеального ритма, сверхбыстрого переключения пальцев за доли миллисекунды и оптимизированных механических переключателей.</p>"
+      "answerHtml": "<p><strong>Топ-1% самых быстрых наборщиков</strong> стабильно удерживают скорость печати <strong>120 WPM и выше</strong> с точностью 98%+ на стандартных QWERTY-клавиатурах. Элитные кибер-машинисты на соревновательных платформах и Typing Game Zone, развивают пиковую скорость от <strong>150 до 216+ WPM</strong> за счет распознавания слов целиком, идеального ритма, сверхбыстрого переключения пальцев за доли миллисекунды и оптимизированных механических переключателей.</p>"
     },
     "ten-finger-typing-called": {
       "question": "Как называется метод печати десятью пальцами?",
@@ -1331,7 +1331,7 @@ export const LOCALIZED_FAQS: Record<string, Record<string, LocalizedFAQContent>>
     "test-typing-skills": {
       "question": "كيف يمكنني اختبار مهاراتي في الكتابة؟",
       "shortAnswer": "يمكنك اختبار مهاراتك في الكتابة على الفور باستخدام منصة اختبار السرعة المجانية على Typing Game Zone لقياس الكلمات في الدقيقة (WPM)، والدقة، والاتساق.",
-      "answerHtml": "<p>يمكنك قياس مهاراتك في الكتابة في الوقت الفعلي باستخدام <a href=\"/speed-test\" class=\"text-link underline hover:opacity-80\">منصة اختبار السرعة المباشر</a> المجانية على Typing Game Zone. يتميز اختبار السرعة بما يلي:</p><ul class=\"list-disc pl-5 my-2 space-y-1\"><li><strong>مؤقتات قابلة للتخصيص:</strong> اختر مدد القياس بين 15 أو 30 أو 60 أو 120 ثانية.</li><li><strong>قياسات ورسوم بيانية:</strong> قياس فوري للكلمات الإجمالية في الدقيقة (Gross WPM)، وصافي الكلمات في الدقيقة (Net WPM)، ودقة الضغط على المفاتيح (%)، واتساق وتيرة الكتابة.</li><li><strong>17 سمة مقتبسة من Monkeytype:</strong> اختر من بين Serika Dark وDracula وCyberpunk وCarbon وMatrix وغيرها الكثير.</li><li><strong>صوت مفاتيح إجرائي:</strong> استمع إلى أصوات Cherry MX Blue الواقعية أو Panda Thock أو صوت الآلة الكاتبة مع كل ضغطة مفتاح.</li></ul>"
+      "answerHtml": "<p>يمكنك قياس مهاراتك في الكتابة في الوقت الفعلي باستخدام <a href=\"/speed-test\" class=\"text-link underline hover:opacity-80\">منصة اختبار السرعة المباشر</a> المجانية على Typing Game Zone. يتميز اختبار السرعة بما يلي:</p><ul class=\"list-disc pl-5 my-2 space-y-1\"><li><strong>مؤقتات قابلة للتخصيص:</strong> اختر مدد القياس بين 15 أو 30 أو 60 أو 120 ثانية.</li><li><strong>قياسات ورسوم بيانية:</strong> قياس فوري للكلمات الإجمالية في الدقيقة (Gross WPM)، وصافي الكلمات في الدقيقة (Net WPM)، ودقة الضغط على المفاتيح (%)، واتساق وتيرة الكتابة.</li><li><strong>17 سمة مخصصة:</strong> اختر من بين Serika Dark وDracula وCyberpunk وCarbon وMatrix وغيرها الكثير.</li><li><strong>صوت مفاتيح إجرائي:</strong> استمع إلى أصوات Cherry MX Blue الواقعية أو Panda Thock أو صوت الآلة الكاتبة مع كل ضغطة مفتاح.</li></ul>"
     },
     "ghost-typing": {
       "question": "ما هي الكتابة الشبحية؟",
@@ -1386,7 +1386,7 @@ export const LOCALIZED_FAQS: Record<string, Record<string, LocalizedFAQContent>>
     "top-1-percent-wpm": {
       "question": "ما هي سرعة أعلى 1% من الكتّاب بالكلمات في الدقيقة (WPM)؟",
       "shortAnswer": "يحقق أعلى 1% من الكتّاب سرعات مستمرة تزيد عن 120 كلمة في الدقيقة على لوحات المفاتيح القياسية، بينما يصل أبطال العالم إلى 150 حتى أكثر من 216 كلمة في الدقيقة.",
-      "answerHtml": "<p>يحقق <strong>أعلى 1% من الكتّاب</strong> سرعات كتابة مستقرة تبلغ <strong>120 كلمة في الدقيقة أو أعلى</strong> بدقة تتجاوز 98% على لوحات مفاتيح QWERTY القياسية. كما يصل نخبة المتسابقين في سرعة الكتابة على منصات مثل Monkeytype وTyping Game Zone إلى سرعات اندفاعية تتراوح بين <strong>150 وأكثر من 216 كلمة في الدقيقة</strong> من خلال التعرف البصري الفوري على الكلمة بالكامل، وتناغم الاندفاع السريع، وانتقالات الأصابع الفائقة، واستخدام مفاتيح ميكانيكية مخصصة.</p>"
+      "answerHtml": "<p>يحقق <strong>أعلى 1% من الكتّاب</strong> سرعات كتابة مستقرة تبلغ <strong>120 كلمة في الدقيقة أو أعلى</strong> بدقة تتجاوز 98% على لوحات مفاتيح QWERTY القياسية. كما يصل نخبة المتسابقين في سرعة الكتابة على منصات الكتابة التنافسية وTyping Game Zone إلى سرعات اندفاعية تتراوح بين <strong>150 وأكثر من 216 كلمة في الدقيقة</strong> من خلال التعرف البصري الفوري على الكلمة بالكامل، وتناغم الاندفاع السريع، وانتقالات الأصابع الفائقة، واستخدام مفاتيح ميكانيكية مخصصة.</p>"
     },
     "ten-finger-typing-called": {
       "question": "ماذا تسمى الكتابة بعشرة أصابع؟",
@@ -1518,7 +1518,7 @@ export const LOCALIZED_FAQS: Record<string, Record<string, LocalizedFAQContent>>
     "test-typing-skills": {
       "question": "如何测试我的打字技能？",
       "shortAnswer": "您可以立即使用 Typing Game Zone 上的免费测速测试台测试您的打字技能，测量 WPM、准确率和敲击稳定性。",
-      "answerHtml": "<p>您可以使用 Typing Game Zone 上的免费<a href=\"/speed-test\" class=\"text-link underline hover:opacity-80\">实时打字测速平台</a>进行实时性能基准测试。该测速功能包括：</p><ul class=\"list-disc pl-5 my-2 space-y-1\"><li><strong>可自定义计时器：</strong>可选择 15秒、30秒、60秒或 120秒的基准测试时长。</li><li><strong>遥测与数据图表：</strong>即时测量毛 WPM、净 WPM、击键准确率（%）以及敲击节奏一致性。</li><li><strong>17 款 Monkeytype 精选主题：</strong>包含 Serika 暗色、Dracula 吸血鬼、赛博朋克、碳纤、黑客帝国 (Matrix) 等多种风格供您选择。</li><li><strong>程序化轴体音效：</strong>每次击键都能聆听到逼真的 Cherry MX 青轴、Panda 段落轴或复古打字机敲击声。</li></ul>"
+      "answerHtml": "<p>您可以使用 Typing Game Zone 上的免费<a href=\"/speed-test\" class=\"text-link underline hover:opacity-80\">实时打字测速平台</a>进行实时性能基准测试。该测速功能包括：</p><ul class=\"list-disc pl-5 my-2 space-y-1\"><li><strong>可自定义计时器：</strong>可选择 15秒、30秒、60秒或 120秒的基准测试时长。</li><li><strong>遥测与数据图表：</strong>即时测量毛 WPM、净 WPM、击键准确率（%）以及敲击节奏一致性。</li><li><strong>17 款精选视觉主题：</strong>包含 Serika 暗色、Dracula 吸血鬼、赛博朋克、碳纤、黑客帝国 (Matrix) 等多种风格供您选择。</li><li><strong>程序化轴体音效：</strong>每次击键都能聆听到逼真的 Cherry MX 青轴、Panda 段落轴或复古打字机敲击声。</li></ul>"
     },
     "ghost-typing": {
       "question": "什么是幽灵打字（Ghost Typing）？",
@@ -1573,7 +1573,7 @@ export const LOCALIZED_FAQS: Record<string, Record<string, LocalizedFAQContent>>
     "top-1-percent-wpm": {
       "question": "前 1% 的打字速度（WPM）是多少？",
       "shortAnswer": "前 1% 的顶尖打字员在标准键盘上的持续速度达 120+ WPM，世界冠军最高可达 150 到 216+ WPM。",
-      "answerHtml": "<p><strong>前 1% 的顶尖打字员</strong>在标准 QWERTY 键盘上的持续打字速度可达 <strong>120 WPM 或更高</strong>，且准确率维持在 98% 以上。在 Monkeytype 和 Typing Game Zone 等平台上的精英竞速打字选手，通过整词视觉识别、超高爆发节奏、亚毫秒级手指切换配合专业机械轴体，瞬间爆发速度可达 <strong>150 至 216+ WPM</strong>。</p>"
+      "answerHtml": "<p><strong>前 1% 的顶尖打字员</strong>在标准 QWERTY 键盘上的持续打字速度可达 <strong>120 WPM 或更高</strong>，且准确率维持在 98% 以上。在专业竞速打字平台和 Typing Game Zone 等平台上的精英竞速打字选手，通过整词视觉识别、超高爆发节奏、亚毫秒级手指切换配合专业机械轴体，瞬间爆发速度可达 <strong>150 至 216+ WPM</strong>。</p>"
     },
     "ten-finger-typing-called": {
       "question": "十指打字叫什么？",
@@ -1705,7 +1705,7 @@ export const LOCALIZED_FAQS: Record<string, Record<string, LocalizedFAQContent>>
     "test-typing-skills": {
       "question": "Come posso testare le mie abilità di digitazione?",
       "shortAnswer": "Puoi testare istantaneamente le tue abilità di digitazione utilizzando il banco di prova gratuito per i test di velocità su Typing Game Zone per misurare WPM, accuratezza e costanza.",
-      "answerHtml": "<p>Puoi valutare le tue abilità di digitazione in tempo reale utilizzando il <a href=\"/speed-test\" class=\"text-link underline hover:opacity-80\">banco di prova Live Speed Test</a> gratuito su Typing Game Zone. Il test di velocità offre:</p><ul class=\"list-disc pl-5 my-2 space-y-1\"><li><strong>Timer personalizzabili:</strong> scegli durate di valutazione di 15s, 30s, 60s o 120s.</li><li><strong>Telemetria e grafici:</strong> misurazione istantanea di WPM lordi, WPM netti, accuratezza delle battute (%) e costanza del ritmo.</li><li><strong>17 temi stile Monkeytype:</strong> scegli tra Serika Dark, Dracula, Cyberpunk, Carbon, Matrix e molti altri.</li><li><strong>Audio procedurale degli switch:</strong> ascolta suoni realistici di Cherry MX Blue, Panda Thock o macchina da scrivere a ogni pressione di tasto.</li></ul>"
+      "answerHtml": "<p>Puoi valutare le tue abilità di digitazione in tempo reale utilizzando il <a href=\"/speed-test\" class=\"text-link underline hover:opacity-80\">banco di prova Live Speed Test</a> gratuito su Typing Game Zone. Il test di velocità offre:</p><ul class=\"list-disc pl-5 my-2 space-y-1\"><li><strong>Timer personalizzabili:</strong> scegli durate di valutazione di 15s, 30s, 60s o 120s.</li><li><strong>Telemetria e grafici:</strong> misurazione istantanea di WPM lordi, WPM netti, accuratezza delle battute (%) e costanza del ritmo.</li><li><strong>17 temi personalizzati:</strong> scegli tra Serika Dark, Dracula, Cyberpunk, Carbon, Matrix e molti altri.</li><li><strong>Audio procedurale degli switch:</strong> ascolta suoni realistici di Cherry MX Blue, Panda Thock o macchina da scrivere a ogni pressione di tasto.</li></ul>"
     },
     "ghost-typing": {
       "question": "Che cos'è il ghost typing?",
@@ -1760,7 +1760,7 @@ export const LOCALIZED_FAQS: Record<string, Record<string, LocalizedFAQContent>>
     "top-1-percent-wpm": {
       "question": "Qual è la velocità del miglior 1% in WPM?",
       "shortAnswer": "Il miglior 1% dei dattilografi mantiene velocità costanti di oltre 120 WPM su tastiere standard, con i campioni del mondo che raggiungono da 150 a oltre 216 WPM.",
-      "answerHtml": "<p>Il <strong>top 1% dei dattilografi</strong> mantiene velocità di digitazione costanti di <strong>120 WPM o superiori</strong> con oltre il 98% di accuratezza su tastiere QWERTY standard. I dattilografi d'élite che competono su piattaforme come Monkeytype e Typing Game Zone raggiungono picchi di velocità compresi tra <strong>150 e oltre 216 WPM</strong> grazie al riconoscimento visivo dell'intera parola, cadenze di raffica elevate, transizioni tra le dita inferiori al millisecondo e switch meccanici dedicati.</p>"
+      "answerHtml": "<p>Il <strong>top 1% dei dattilografi</strong> mantiene velocità di digitazione costanti di <strong>120 WPM o superiori</strong> con oltre il 98% di accuratezza su tastiere QWERTY standard. I dattilografi d'élite che competono su piattaforme competitive e Typing Game Zone raggiungono picchi di velocità compresi tra <strong>150 e oltre 216 WPM</strong> grazie al riconoscimento visivo dell'intera parola, cadenze di raffica elevate, transizioni tra le dita inferiori al millisecondo e switch meccanici dedicati.</p>"
     },
     "ten-finger-typing-called": {
       "question": "Come si chiama la digitazione a 10 dita?",
@@ -1892,7 +1892,7 @@ export const LOCALIZED_FAQS: Record<string, Record<string, LocalizedFAQContent>>
     "test-typing-skills": {
       "question": "내 타자 실력은 어떻게 테스트할 수 있나요?",
       "shortAnswer": "타이핑 게임 존의 무료 타자 속도 측정기를 사용하면 WPM, 정확도, 일관성을 실시간으로 즉시 측정할 수 있습니다.",
-      "answerHtml": "<p>타이핑 게임 존의 무료 <a href=\"/speed-test\" class=\"text-link underline hover:opacity-80\">실시간 속도 측정기</a>를 통해 타자 실력을 실시간으로 측정할 수 있습니다. 속도 테스트의 주요 특징은 다음과 같습니다:</p><ul class=\"list-disc pl-5 my-2 space-y-1\"><li><strong>맞춤형 타이머:</strong> 15초, 30초, 60초, 120초 테스트 시간 선택 가능.</li><li><strong>측정 지표 및 그래프:</strong> 총 WPM(Gross WPM), 순 WPM(Net WPM), 키 입력 정확도(%), 타건 리듬의 일관성을 즉각 측정.</li><li><strong>17가지 몽키타입(Monkeytype) 스타일 테마:</strong> 세리카 다크(Serika Dark), 드라큘라(Dracula), 사이버펑크(Cyberpunk), 카본(Carbon), 매트릭스(Matrix) 등 지원.</li><li><strong>절차적 스위치 오디오:</strong> 키를 누를 때마다 사실적인 체리 MX 청축, 판다 떡음, 타자기 사운드 출력.</li></ul>"
+      "answerHtml": "<p>타이핑 게임 존의 무료 <a href=\"/speed-test\" class=\"text-link underline hover:opacity-80\">실시간 속도 측정기</a>를 통해 타자 실력을 실시간으로 측정할 수 있습니다. 속도 테스트의 주요 특징은 다음과 같습니다:</p><ul class=\"list-disc pl-5 my-2 space-y-1\"><li><strong>맞춤형 타이머:</strong> 15초, 30초, 60초, 120초 테스트 시간 선택 가능.</li><li><strong>측정 지표 및 그래프:</strong> 총 WPM(Gross WPM), 순 WPM(Net WPM), 키 입력 정확도(%), 타건 리듬의 일관성을 즉각 측정.</li><li><strong>17가지 세련된 스타일 테마:</strong> 세리카 다크(Serika Dark), 드라큘라(Dracula), 사이버펑크(Cyberpunk), 카본(Carbon), 매트릭스(Matrix) 등 지원.</li><li><strong>절차적 스위치 오디오:</strong> 키를 누를 때마다 사실적인 체리 MX 청축, 판다 떡음, 타자기 사운드 출력.</li></ul>"
     },
     "ghost-typing": {
       "question": "고스트 타이핑(Ghost typing)이란 무엇인가요?",
@@ -1947,7 +1947,7 @@ export const LOCALIZED_FAQS: Record<string, Record<string, LocalizedFAQContent>>
     "top-1-percent-wpm": {
       "question": "타자 속도 상위 1%의 WPM은 얼마인가요?",
       "shortAnswer": "상위 1%의 타이피스트는 표준 키보드에서 지속적으로 120+ WPM 이상을 기록하며, 세계 챔피언들은 150~216+ WPM에 도달합니다.",
-      "answerHtml": "<p><strong>상위 1%의 타이피스트</strong>는 표준 쿼티(QWERTY) 키보드에서 98% 이상의 정확도로 <strong>120 WPM 이상</strong>의 지속 속도를 기록합니다. 몽키타입(Monkeytype)이나 타이핑 게임 존과 같은 플랫폼의 최상위 속타 랭커들은 단어 단위 시각 인식, 폭발적인 타건 리듬, 밀리초 단위의 정밀한 운지 전환, 특수 기계식 스위치 등을 통해 <strong>150~216+ WPM</strong>에 달하는 최고 속도를 달성합니다.</p>"
+      "answerHtml": "<p><strong>상위 1%의 타이피스트</strong>는 표준 쿼티(QWERTY) 키보드에서 98% 이상의 정확도로 <strong>120 WPM 이상</strong>의 지속 속도를 기록합니다. 전문 타자 플랫폼이나 타이핑 게임 존과 같은 플랫폼의 최상위 속타 랭커들은 단어 단위 시각 인식, 폭발적인 타건 리듬, 밀리초 단위의 정밀한 운지 전환, 특수 기계식 스위치 등을 통해 <strong>150~216+ WPM</strong>에 달하는 최고 속도를 달성합니다.</p>"
     },
     "ten-finger-typing-called": {
       "question": "열 손가락으로 치는 타법을 무엇이라고 하나요?",
@@ -2079,7 +2079,7 @@ export const LOCALIZED_FAQS: Record<string, Record<string, LocalizedFAQContent>>
     "test-typing-skills": {
       "question": "Bagaimana cara menguji kemampuan mengetik saya?",
       "shortAnswer": "Anda dapat menguji kemampuan mengetik Anda secara instan menggunakan Speed Test Bench gratis di Typing Game Zone untuk mengukur WPM, akurasi, dan konsistensi.",
-      "answerHtml": "<p>Anda dapat mengukur tolok ukur kemampuan mengetik Anda secara waktu nyata menggunakan <a href=\"/speed-test\" class=\"text-link underline hover:opacity-80\">Live Speed Test Bench</a> gratis di Typing Game Zone. Tes kecepatan ini menghadirkan:</p><ul class=\"list-disc pl-5 my-2 space-y-1\"><li><strong>Timer yang Dapat Disesuaikan:</strong> Pilih durasi tolok ukur 15 dtk, 30 dtk, 60 dtk, atau 120 dtk.</li><li><strong>Telemetri & Grafik:</strong> Pengukuran instan untuk WPM Bruto, WPM Bersih, Akurasi Ketikan (%), dan Konsistensi Irama Ketikan.</li><li><strong>17 Tema Monkeytype:</strong> Pilih antara Serika Dark, Dracula, Cyberpunk, Carbon, Matrix, dan lainnya.</li><li><strong>Audio Switch Prosedural:</strong> Dengarkan suara Cherry MX Blue, Panda Thock, atau Mesin Tik yang realistis pada setiap penekanan tombol.</li></ul>"
+      "answerHtml": "<p>Anda dapat mengukur tolok ukur kemampuan mengetik Anda secara waktu nyata menggunakan <a href=\"/speed-test\" class=\"text-link underline hover:opacity-80\">Live Speed Test Bench</a> gratis di Typing Game Zone. Tes kecepatan ini menghadirkan:</p><ul class=\"list-disc pl-5 my-2 space-y-1\"><li><strong>Timer yang Dapat Disesuaikan:</strong> Pilih durasi tolok ukur 15 dtk, 30 dtk, 60 dtk, atau 120 dtk.</li><li><strong>Telemetri & Grafik:</strong> Pengukuran instan untuk WPM Bruto, WPM Bersih, Akurasi Ketikan (%), dan Konsistensi Irama Ketikan.</li><li><strong>17 Tema Kustom:</strong> Pilih antara Serika Dark, Dracula, Cyberpunk, Carbon, Matrix, dan lainnya.</li><li><strong>Audio Switch Prosedural:</strong> Dengarkan suara Cherry MX Blue, Panda Thock, atau Mesin Tik yang realistis pada setiap penekanan tombol.</li></ul>"
     },
     "ghost-typing": {
       "question": "Apa itu ghost typing?",
@@ -2134,7 +2134,7 @@ export const LOCALIZED_FAQS: Record<string, Record<string, LocalizedFAQContent>>
     "top-1-percent-wpm": {
       "question": "Berapa WPM untuk 1% juru ketik teratas?",
       "shortAnswer": "1% juru ketik teratas mencapai kecepatan berkelanjutan 120+ WPM pada keyboard standar, dengan juara dunia mencapai 150 hingga 216+ WPM.",
-      "answerHtml": "<p>Kelompok <strong>1% juru ketik teratas</strong> mencapai kecepatan mengetik berkelanjutan sebesar <strong>120 WPM atau lebih tinggi</strong> dengan akurasi 98%+ pada keyboard QWERTY standar. Juru ketik cepat kompetitif tingkat elite di platform seperti Monkeytype dan Typing Game Zone mencapai kecepatan lonjakan (burst) antara <strong>150 dan 216+ WPM</strong> melalui pengenalan visual kata utuh, irama lonjakan tinggi, transisi jari sub-milidetik, dan switch mekanikal khusus.</p>"
+      "answerHtml": "<p>Kelompok <strong>1% juru ketik teratas</strong> mencapai kecepatan mengetik berkelanjutan sebesar <strong>120 WPM atau lebih tinggi</strong> dengan akurasi 98%+ pada keyboard QWERTY standar. Juru ketik cepat kompetitif tingkat elite di platform kompetitif dan Typing Game Zone mencapai kecepatan lonjakan (burst) antara <strong>150 dan 216+ WPM</strong> melalui pengenalan visual kata utuh, irama lonjakan tinggi, transisi jari sub-milidetik, dan switch mekanikal khusus.</p>"
     },
     "ten-finger-typing-called": {
       "question": "Apa sebutan untuk mengetik 10 jari?",
@@ -2266,7 +2266,7 @@ export const LOCALIZED_FAQS: Record<string, Record<string, LocalizedFAQContent>>
     "test-typing-skills": {
       "question": "Yazma becerilerimi nasıl test edebilirim?",
       "shortAnswer": "Typing Game Zone'daki ücretsiz Hız Testi Tezgahını kullanarak WPM, doğruluk ve tutarlılığınızı ölçebilir, yazma becerilerinizi anında test edebilirsiniz.",
-      "answerHtml": "<p>Typing Game Zone'daki ücretsiz <a href=\"/speed-test\" class=\"text-link underline hover:opacity-80\">Canlı Hız Testi Tezgahı</a> ile klavye becerilerinizi gerçek zamanlı olarak ölçebilirsiniz. Hız testinin sunduğu özellikler:</p><ul class=\"list-disc pl-5 my-2 space-y-1\"><li><strong>Özelleştirilebilir Zamanlayıcılar:</strong> 15 sn, 30 sn, 60 sn veya 120 sn test sürelerini seçin.</li><li><strong>Telemetri ve Grafikler:</strong> Brüt WPM, Net WPM, Tuş Doğruluğu (%) ve Ritim Tutarlılığı anlık ölçümü.</li><li><strong>17 Monkeytype Teması:</strong> Serika Dark, Dracula, Cyberpunk, Carbon, Matrix ve daha fazlası arasından seçim yapın.</li><li><strong>Yordamsal Anahtar Sesleri:</strong> Her tuş vuruşunda gerçekçi Cherry MX Blue, Panda Thock veya Daktilo sesleri duyun.</li></ul>"
+      "answerHtml": "<p>Typing Game Zone'daki ücretsiz <a href=\"/speed-test\" class=\"text-link underline hover:opacity-80\">Canlı Hız Testi Tezgahı</a> ile klavye becerilerinizi gerçek zamanlı olarak ölçebilirsiniz. Hız testinin sunduğu özellikler:</p><ul class=\"list-disc pl-5 my-2 space-y-1\"><li><strong>Özelleştirilebilir Zamanlayıcılar:</strong> 15 sn, 30 sn, 60 sn veya 120 sn test sürelerini seçin.</li><li><strong>Telemetri ve Grafikler:</strong> Brüt WPM, Net WPM, Tuş Doğruluğu (%) ve Ritim Tutarlılığı anlık ölçümü.</li><li><strong>17 Özel Tema:</strong> Serika Dark, Dracula, Cyberpunk, Carbon, Matrix ve daha fazlası arasından seçim yapın.</li><li><strong>Yordamsal Anahtar Sesleri:</strong> Her tuş vuruşunda gerçekçi Cherry MX Blue, Panda Thock veya Daktilo sesleri duyun.</li></ul>"
     },
     "ghost-typing": {
       "question": "Ghost typing (hayalet yazma) nedir?",
@@ -2321,7 +2321,7 @@ export const LOCALIZED_FAQS: Record<string, Record<string, LocalizedFAQContent>>
     "top-1-percent-wpm": {
       "question": "En üst %1'lik WPM dilimi nedir?",
       "shortAnswer": "En üst %1'lik daktilo grubu standart klavyelerde 120+ WPM kesintisiz hıza ulaşırken, dünya şampiyonları 150 ila 216+ WPM seviyelerine çıkar.",
-      "answerHtml": "<p><strong>En üst %1'lik daktilograf grubu</strong>, standart QWERTY klavyelerde %98+ doğrulukla <strong>120 WPM veya üzeri</strong> sürekli yazma hızlarına ulaşır. Monkeytype ve Typing Game Zone gibi platformlardaki elit rekabetçi hız yazıcıları; kelimeleri bütünsel görsel tanıma, yüksek seri ritim, milisaniyenin altındaki parmak geçişleri ve özel mekanik anahtarlar sayesinde <strong>150 ila 216+ WPM</strong> arasında anlık hızlara ulaşabilmektedir.</p>"
+      "answerHtml": "<p><strong>En üst %1'lik daktilograf grubu</strong>, standart QWERTY klavyelerde %98+ doğrulukla <strong>120 WPM veya üzeri</strong> sürekli yazma hızlarına ulaşır. rekabetçi hız platformları ve Typing Game Zone gibi platformlardaki elit rekabetçi hız yazıcıları; kelimeleri bütünsel görsel tanıma, yüksek seri ritim, milisaniyenin altındaki parmak geçişleri ve özel mekanik anahtarlar sayesinde <strong>150 ila 216+ WPM</strong> arasında anlık hızlara ulaşabilmektedir.</p>"
     },
     "ten-finger-typing-called": {
       "question": "On parmakla yazmaya ne ad verilir?",
@@ -2453,7 +2453,7 @@ export const LOCALIZED_FAQS: Record<string, Record<string, LocalizedFAQContent>>
     "test-typing-skills": {
       "question": "Làm thế nào để kiểm tra kỹ năng gõ phím của tôi?",
       "shortAnswer": "Bạn có thể kiểm tra kỹ năng gõ phím của mình ngay lập tức bằng Công cụ Kiểm tra Tốc độ miễn phí trên Typing Game Zone để đo WPM, độ chính xác và tính ổn định.",
-      "answerHtml": "<p>Bạn có thể đánh giá kỹ năng gõ phím theo thời gian thực bằng <a href=\"/speed-test\" class=\"text-link underline hover:opacity-80\">Công cụ Kiểm tra Tốc độ Trực tiếp</a> miễn phí trên Typing Game Zone. Bài kiểm tra tốc độ có các tính năng:</p><ul class=\"list-disc pl-5 my-2 space-y-1\"><li><strong>Tùy chỉnh Thời gian:</strong> Lựa chọn các mốc thời gian kiểm chuẩn 15 giây, 30 giây, 60 giây hoặc 120 giây.</li><li><strong>Dữ liệu Đo lường & Biểu đồ:</strong> Đo lường ngay lập tức WPM thô (Gross WPM), WPM thực (Net WPM), Độ chính xác phím bấm (%) và Tính ổn định nhịp gõ (Consistency).</li><li><strong>17 Giao diện Kiểu Monkeytype:</strong> Lựa chọn giữa Serika Dark, Dracula, Cyberpunk, Carbon, Matrix và nhiều giao diện khác.</li><li><strong>Âm thanh Switch Cơ học:</strong> Lắng nghe âm thanh chân thực của Cherry MX Blue, Panda Thock hoặc Máy đánh chữ trên từng phím bấm.</li></ul>"
+      "answerHtml": "<p>Bạn có thể đánh giá kỹ năng gõ phím theo thời gian thực bằng <a href=\"/speed-test\" class=\"text-link underline hover:opacity-80\">Công cụ Kiểm tra Tốc độ Trực tiếp</a> miễn phí trên Typing Game Zone. Bài kiểm tra tốc độ có các tính năng:</p><ul class=\"list-disc pl-5 my-2 space-y-1\"><li><strong>Tùy chỉnh Thời gian:</strong> Lựa chọn các mốc thời gian kiểm chuẩn 15 giây, 30 giây, 60 giây hoặc 120 giây.</li><li><strong>Dữ liệu Đo lường & Biểu đồ:</strong> Đo lường ngay lập tức WPM thô (Gross WPM), WPM thực (Net WPM), Độ chính xác phím bấm (%) và Tính ổn định nhịp gõ (Consistency).</li><li><strong>17 Giao diện Tùy chỉnh:</strong> Lựa chọn giữa Serika Dark, Dracula, Cyberpunk, Carbon, Matrix và nhiều giao diện khác.</li><li><strong>Âm thanh Switch Cơ học:</strong> Lắng nghe âm thanh chân thực của Cherry MX Blue, Panda Thock hoặc Máy đánh chữ trên từng phím bấm.</li></ul>"
     },
     "ghost-typing": {
       "question": "Ghost typing là gì?",
@@ -2508,7 +2508,7 @@ export const LOCALIZED_FAQS: Record<string, Record<string, LocalizedFAQContent>>
     "top-1-percent-wpm": {
       "question": "Tốc độ WPM của top 1% là bao nhiêu?",
       "shortAnswer": "Top 1% người gõ phím duy trì tốc độ từ 120+ WPM trên bàn phím tiêu chuẩn, với các nhà vô địch thế giới đạt từ 150 đến 216+ WPM.",
-      "answerHtml": "<p><strong>Top 1% người gõ phím hàng đầu</strong> duy trì được tốc độ gõ ổn định từ <strong>120 WPM trở lên</strong> cùng độ chính xác trên 98% trên bàn phím QWERTY tiêu chuẩn. Các tuyển thủ gõ phím tốc độ cao trên các nền tảng như Monkeytype và Typing Game Zone có thể đạt vận tốc bộc phát từ <strong>150 đến 216+ WPM</strong> nhờ khả năng nhận diện nguyên từ qua thị giác, nhịp độ gõ bộc phát cao, chuyển động ngón tay nhanh dưới mili-giây và sử dụng switch cơ học chuyên dụng.</p>"
+      "answerHtml": "<p><strong>Top 1% người gõ phím hàng đầu</strong> duy trì được tốc độ gõ ổn định từ <strong>120 WPM trở lên</strong> cùng độ chính xác trên 98% trên bàn phím QWERTY tiêu chuẩn. Các tuyển thủ gõ phím tốc độ cao trên các nền tảng luyện gõ chuyên nghiệp và Typing Game Zone có thể đạt vận tốc bộc phát từ <strong>150 đến 216+ WPM</strong> nhờ khả năng nhận diện nguyên từ qua thị giác, nhịp độ gõ bộc phát cao, chuyển động ngón tay nhanh dưới mili-giây và sử dụng switch cơ học chuyên dụng.</p>"
     },
     "ten-finger-typing-called": {
       "question": "Gõ phím 10 ngón được gọi là gì?",
@@ -2695,7 +2695,7 @@ export const LOCALIZED_FAQS: Record<string, Record<string, LocalizedFAQContent>>
     "top-1-percent-wpm": {
       "question": "শীর্ষ ১% (Top 1%) টাইপিস্টদের WPM কত?",
       "shortAnswer": "শীর্ষ ১% টাইপিস্ট স্ট্যান্ডার্ড কিবোর্ডে ১২০+ WPM গতিতে একটানা টাইপ করতে পারেন, যেখানে বিশ্ব চ্যাম্পিয়নরা ১৫০ থেকে ২১৬+ WPM গতি অর্জন করেন।",
-      "answerHtml": "<p>স্ট্যান্ডার্ড QWERTY কিবোর্ডে ৯৮%+ নির্ভুলতাসহ <strong>শীর্ষ ১% টাইপিস্ট</strong> <strong>১২০ WPM বা তার বেশি</strong> ধারাবাহিক গতি অর্জন করেন। Monkeytype এবং Typing Game Zone-এর মতো প্ল্যাটফর্মগুলোতে শীর্ষ প্রতিযোগিতামূলক টাইপিস্টরা পুরো শব্দ একবারে চিনে ফেলা (whole-word visual recognition), দ্রুত টাইপিং ছন্দ, সাব-মিলিমিটার আঙুলের স্থানান্তর এবং বিশেষ মেকানিক্যাল সুইচের মাধ্যমে <strong>১৫০ থেকে ২১৬+ WPM</strong> পর্যন্ত গতি ছুঁয়ে ফেলেন।</p>"
+      "answerHtml": "<p>স্ট্যান্ডার্ড QWERTY কিবোর্ডে ৯৮%+ নির্ভুলতাসহ <strong>শীর্ষ ১% টাইপিস্ট</strong> <strong>১২০ WPM বা তার বেশি</strong> ধারাবাহিক গতি অর্জন করেন। প্রতিযোগিতামূলক টাইপিং প্ল্যাটফর্ম এবং Typing Game Zone-এর মতো প্ল্যাটফর্মগুলোতে শীর্ষ প্রতিযোগিতামূলক টাইপিস্টরা পুরো শব্দ একবারে চিনে ফেলা (whole-word visual recognition), দ্রুত টাইপিং ছন্দ, সাব-মিলিমিটার আঙুলের স্থানান্তর এবং বিশেষ মেকানিক্যাল সুইচের মাধ্যমে <strong>১৫০ থেকে ২১৬+ WPM</strong> পর্যন্ত গতি ছুঁয়ে ফেলেন।</p>"
     },
     "ten-finger-typing-called": {
       "question": "১০ আঙুলের টাইপিংকে কী বলা হয়?",

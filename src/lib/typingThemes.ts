@@ -1,7 +1,7 @@
-// Authentic Monkeytype Themes and Color Palettes
-// Matches the exact color tokens used on monkeytype.com
+// Authentic Pro Typing Themes and Color Palettes
+// Premium curated color tokens for keyboard enthusiasts
 
-export interface MonkeytypeTheme {
+export interface TypingTheme {
   id: string;
   name: string;
   category: 'dark' | 'light' | 'colorful';
@@ -15,7 +15,7 @@ export interface MonkeytypeTheme {
   errorExtra: string;
 }
 
-export const MONKEYTYPE_THEMES: MonkeytypeTheme[] = [
+export const TYPING_THEMES: TypingTheme[] = [
   {
     id: 'serika_dark',
     name: 'Serika Dark',
@@ -239,11 +239,11 @@ export const MONKEYTYPE_THEMES: MonkeytypeTheme[] = [
   }
 ];
 
-export function getThemeById(id: string): MonkeytypeTheme {
-  return MONKEYTYPE_THEMES.find(t => t.id === id) || MONKEYTYPE_THEMES[0];
+export function getThemeById(id: string): TypingTheme {
+  return TYPING_THEMES.find(t => t.id === id) || TYPING_THEMES[0];
 }
 
-export function applyThemeToElement(el: HTMLElement, theme: MonkeytypeTheme) {
+export function applyThemeToElement(el: HTMLElement, theme: TypingTheme) {
   el.style.setProperty('--mt-bg', theme.bg);
   el.style.setProperty('--mt-main', theme.main);
   el.style.setProperty('--mt-caret', theme.caret);
@@ -255,11 +255,11 @@ export function applyThemeToElement(el: HTMLElement, theme: MonkeytypeTheme) {
 }
 
 /**
- * Applies the given Monkeytype theme globally across the ENTIRE website.
+ * Applies the given typing theme globally across the ENTIRE website.
  * Sets all CSS variables on document.documentElement, updates html classes,
  * meta theme-color, persists to localStorage, and broadcasts an event.
  */
-export function applyThemeGlobal(theme: MonkeytypeTheme) {
+export function applyThemeGlobal(theme: TypingTheme) {
   if (typeof document === 'undefined') return;
 
   const root = document.documentElement;
@@ -272,7 +272,7 @@ export function applyThemeGlobal(theme: MonkeytypeTheme) {
     root.classList.add('dark');
   }
 
-  // 1. Set Monkeytype-specific CSS variables
+  // 1. Set theme-specific CSS variables
   root.style.setProperty('--mt-bg', theme.bg);
   root.style.setProperty('--mt-main', theme.main);
   root.style.setProperty('--mt-caret', theme.caret);
@@ -337,11 +337,11 @@ export function applyThemeGlobal(theme: MonkeytypeTheme) {
 
   // 4. Persist to localStorage
   try {
-    localStorage.setItem('monkeytype_theme', theme.id);
+    localStorage.setItem('typing_theme', theme.id);
   } catch {}
 
   // 5. Broadcast custom event
-  window.dispatchEvent(new CustomEvent('monkeytype:theme-change', { detail: theme }));
+  window.dispatchEvent(new CustomEvent('typing:theme-change', { detail: theme }));
 }
 
 /**
@@ -349,7 +349,7 @@ export function applyThemeGlobal(theme: MonkeytypeTheme) {
  */
 export function initGlobalTheme() {
   if (typeof window === 'undefined') return;
-  const savedId = localStorage.getItem('monkeytype_theme') || 'serika_dark';
+  const savedId = localStorage.getItem('typing_theme') || 'serika_dark';
   const theme = getThemeById(savedId);
   applyThemeGlobal(theme);
 }

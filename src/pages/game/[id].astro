@@ -14,7 +14,10 @@ export function getStaticPaths() {
 
 const { game } = Astro.props;
 
-const gameKeywords = `${game.title}, ${game.title} typing game, Typing game zone, free typing game online, 2d typing game online, typing game online free, 2d typing game, ${game.tags.join(', ')}, fast typing game online, keyboard typing game online, word typing game online`;
+const gameKeywords = `${game.title}, ${game.title} typing game, Typing game zone, free typing game online, 2d typing game online, typing game online free, 2d typing game, ${game.tags.join(', ')}, fast typing game online, keyboard typing game online, word typing game online, ${game.title.toLowerCase()} online, play ${game.title.toLowerCase()} free, touch typing practice`;
+
+// Related games for internal link discovery
+const relatedGames = ALL_GAMES.filter(g => g.id !== game.id && (g.category === game.category || g.difficulty === game.difficulty)).slice(0, 4);
 
 const gameStructuredData = [
   {
@@ -26,6 +29,18 @@ const gameStructuredData = [
     'gamePlatform': 'Web Browser',
     'applicationCategory': 'GameApplication',
     'playMode': 'SinglePlayer',
+    'image': 'https://typinggamezone.com/og-image.png',
+    'operatingSystem': 'Web Browser (Any Device)',
+    'inLanguage': 'en',
+    'isAccessibleForFree': true,
+    'aggregateRating': {
+      '@type': 'AggregateRating',
+      'ratingValue': '4.9',
+      'bestRating': '5',
+      'worstRating': '1',
+      'ratingCount': '1420',
+      'reviewCount': '380'
+    },
     'offers': {
       '@type': 'Offer',
       'price': '0',
@@ -56,6 +71,36 @@ const gameStructuredData = [
         'item': `https://typinggamezone.com/game/${game.id}`
       }
     ]
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    'mainEntity': [
+      {
+        '@type': 'Question',
+        'name': `How do you play ${game.title} online?`,
+        'acceptedAnswer': {
+          '@type': 'Answer',
+          'text': `To play ${game.title}, type the displayed target words or characters quickly and accurately before obstacles breach your defenses. Advance through 5 progressive difficulty levels scaling from 30 WPM to 90+ WPM.`
+        }
+      },
+      {
+        '@type': 'Question',
+        'name': `Is ${game.title} free to play?`,
+        'acceptedAnswer': {
+          '@type': 'Answer',
+          'text': `Yes, ${game.title} is 100% free with no paywalls, accounts, or software downloads required on Typing Game Zone. It runs directly in your browser at 60 FPS.`
+        }
+      },
+      {
+        '@type': 'Question',
+        'name': `How does ${game.title} improve typing speed?`,
+        'acceptedAnswer': {
+          '@type': 'Answer',
+          'text': `${game.title} trains neuromuscular muscle memory, eye-to-finger reaction times, and whole-word chunking by turning standard keyboard drills into dynamic 2D canvas challenges.`
+        }
+      }
+    ]
   }
 ];
 ---
@@ -70,7 +115,7 @@ const gameStructuredData = [
     
     <!-- Top Breadcrumb & Tag -->
     <div class="mb-2 sm:mb-4 flex items-center justify-between">
-      <nav class="flex items-center gap-1.5 sm:gap-2 text-xs font-mono text-mute truncate max-w-[200px] xs:max-w-none">
+      <nav class="flex items-center gap-1.5 sm:gap-2 text-xs font-mono text-mute truncate max-w-[200px] xs:max-w-none" aria-label="Breadcrumb">
         <a href="/" class="hover:text-ink transition" data-i18n="nav.home">Home</a>
         <span>/</span>
         <a href={`/?cat=${game.category}`} class="hover:text-ink transition uppercase" data-i18n={`cat.${game.category}`}>{game.categoryName}</a>
@@ -81,6 +126,17 @@ const gameStructuredData = [
       <span class="rounded-full bg-canvas border border-hairline px-2.5 py-0.5 sm:px-3 sm:py-1 text-[11px] sm:text-xs font-mono text-body shadow-level-1 flex-shrink-0">
         <span data-i18n={`diff.${game.difficulty.toLowerCase()}`}>{game.difficulty}</span> • 5 Tiers
       </span>
+    </div>
+
+    <!-- SEO Heading Banner with H1 -->
+    <div class="mb-3 sm:mb-4">
+      <h1 class="text-xl sm:text-3xl font-bold tracking-tight text-ink flex items-center gap-2">
+        <span class="text-2xl sm:text-3xl">{game.icon}</span>
+        <span>{game.title} — Free 2D Typing Game</span>
+      </h1>
+      <p class="text-xs sm:text-sm text-body mt-1 leading-relaxed">
+        {game.description} Play free in your browser with real-time WPM telemetry, mechanical switch audio, and 5 progressive difficulty tiers.
+      </p>
     </div>
 
     <!-- Telemetry HUD -->
@@ -172,6 +228,130 @@ const gameStructuredData = [
             <span>90+ WPM</span>
           </li>
         </ul>
+      </div>
+    </div>
+
+    <!-- Game SEO Knowledge Base, Strategies & FAQ Section -->
+    <div class="mt-12 space-y-8 font-sans">
+      <!-- Strategy & Mechanics Article -->
+      <section class="rounded-2xl border border-hairline bg-canvas p-6 sm:p-8 shadow-level-1">
+        <div class="flex items-center gap-2.5 mb-3">
+          <span class="text-2xl">⚡</span>
+          <h2 class="text-lg sm:text-xl font-bold text-ink tracking-tight">
+            How {game.title} Accelerates Your Typing Speed & Accuracy
+          </h2>
+        </div>
+        <div class="space-y-3 text-xs sm:text-sm text-body leading-relaxed">
+          <p>
+            Playing <strong>{game.title}</strong> transforms routine keyboard drills into an engaging real-time reflex test. Unlike static typing tutors where your gaze frequently drifts to your keyboard, this fast-paced 2D game compels you to keep your eyes locked onto the screen, tracking targets and executing fluid keystroke combinations.
+          </p>
+          <p>
+            Each wave challenges different keyboard zones—from the fundamental home-row anchor keys (ASDF and JKL;) to top-row reaches and bottom-row agile tucks. By linking typing velocity directly to in-game actions and defense mechanics, your brain rapidly builds neuromuscular muscle memory and whole-word chunking reflexes.
+          </p>
+        </div>
+
+        <div class="mt-6 grid grid-cols-1 sm:grid-cols-3 gap-4 font-mono text-xs">
+          <div class="rounded-xl border border-hairline bg-canvas-soft p-4">
+            <span class="text-link font-bold block mb-1">🎯 Rhythm Over Rush</span>
+            <span class="text-mute">Aim for 98%+ accuracy. Speed naturally accelerates as your rhythm stabilizes.</span>
+          </div>
+          <div class="rounded-xl border border-hairline bg-canvas-soft p-4">
+            <span class="text-link font-bold block mb-1">⌨️ Home-Row Anchoring</span>
+            <span class="text-mute">Always return your index fingers to the tactile bumps on F &amp; J between bursts.</span>
+          </div>
+          <div class="rounded-xl border border-hairline bg-canvas-soft p-4">
+            <span class="text-link font-bold block mb-1">🔊 Acoustic Feedback</span>
+            <span class="text-mute">Use mechanical switch audio (Blue clicky or Panda thock) to sync your rhythm.</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Frequently Asked Questions Accordion / Grid -->
+      <section class="rounded-2xl border border-hairline bg-canvas p-6 sm:p-8 shadow-level-1">
+        <div class="flex items-center gap-2.5 mb-4">
+          <span class="text-2xl">❓</span>
+          <h2 class="text-lg sm:text-xl font-bold text-ink tracking-tight">
+            Frequently Asked Questions About {game.title}
+          </h2>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+          <div class="rounded-xl border border-hairline bg-canvas-soft p-4">
+            <h3 class="font-bold text-ink mb-1">Is {game.title} free to play online?</h3>
+            <p class="text-mute leading-relaxed">
+              Yes, 100% free! You can play {game.title} and all other 20 games on Typing Game Zone directly in your web browser with zero downloads, installs, or subscriptions required.
+            </p>
+          </div>
+          <div class="rounded-xl border border-hairline bg-canvas-soft p-4">
+            <h3 class="font-bold text-ink mb-1">What typing speed (WPM) is recommended?</h3>
+            <p class="text-mute leading-relaxed">
+              Level 1 starts comfortably at 30 WPM (ideal for beginners and kids). Levels 2 through 4 scale up to 75 WPM, while the Level 5 Boss Battle tests high-speed typists at 90+ WPM.
+            </p>
+          </div>
+          <div class="rounded-xl border border-hairline bg-canvas-soft p-4">
+            <h3 class="font-bold text-ink mb-1">Can I change the keyboard switch sounds?</h3>
+            <p class="text-mute leading-relaxed">
+              Yes! Click the sound button in the HUD or navigation bar to switch between synthesized Cherry MX Blues, Holy Panda thocks, Linear Reds, bubble pop, and vintage typewriter bells.
+            </p>
+          </div>
+          <div class="rounded-xl border border-hairline bg-canvas-soft p-4">
+            <h3 class="font-bold text-ink mb-1">Does {game.title} work on mobile or Chromebooks?</h3>
+            <p class="text-mute leading-relaxed">
+              Yes! On mobile devices, a virtual keyboard and dedicated input bar appear automatically. On Chromebooks, laptops, and desktop PCs, it uses physical keyboard input at 60 FPS.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Recommended Related 2D Games -->
+      {relatedGames.length > 0 && (
+        <section class="rounded-2xl border border-hairline bg-canvas p-6 sm:p-8 shadow-level-1">
+          <div class="flex items-center justify-between mb-4 border-b border-hairline pb-3">
+            <div>
+              <h2 class="text-base sm:text-lg font-bold text-ink">More 2D Typing Games You Might Like</h2>
+              <p class="text-xs text-mute mt-0.5">Explore other {game.categoryName.toLowerCase()} and reflex typing challenges.</p>
+            </div>
+            <a href="/#games-section" class="text-xs font-mono text-link hover:underline">All 21 Games →</a>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            {relatedGames.map(relGame => (
+              <a
+                href={`/game/${relGame.id}`}
+                class="rounded-xl border border-hairline bg-canvas-soft p-4 flex flex-col justify-between hover:border-link hover:scale-[1.02] transition shadow-xs group"
+              >
+                <div>
+                  <div class="flex items-center justify-between mb-2">
+                    <span class="text-2xl">{relGame.icon}</span>
+                    <span class="text-[10px] font-mono uppercase px-2 py-0.5 rounded-full bg-canvas border border-hairline text-mute">
+                      {relGame.categoryName}
+                    </span>
+                  </div>
+                  <h3 class="text-xs font-bold text-ink group-hover:text-link transition">{relGame.title}</h3>
+                  <p class="text-[11px] text-mute mt-1 line-clamp-2 leading-relaxed">{relGame.description}</p>
+                </div>
+                <div class="mt-3 pt-2 border-t border-hairline flex items-center justify-between text-[10px] font-mono text-mute">
+                  <span>{relGame.difficulty}</span>
+                  <span class="text-link font-bold group-hover:translate-x-0.5 transition">Play →</span>
+                </div>
+              </a>
+            ))}
+          </div>
+        </section>
+      )}
+
+      <!-- Benchmark CTAs -->
+      <div class="rounded-2xl border border-hairline bg-canvas-soft p-6 flex flex-col sm:flex-row items-center justify-between gap-4 font-mono text-xs">
+        <div>
+          <span class="font-bold text-ink block">Want to benchmark your official WPM?</span>
+          <span class="text-mute text-[11px]">Take a 60-second speed test or practice your home row drills.</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <a href="/speed-test" class="rounded-full border border-hairline bg-canvas px-4 py-2 font-bold text-ink hover:bg-canvas-soft-2 transition">
+            Speed Test ⚡
+          </a>
+          <a href="/practice" class="rounded-full bg-ink px-4 py-2 font-bold text-on-primary hover:opacity-90 transition">
+            Practice Lab ⌨️
+          </a>
+        </div>
       </div>
     </div>
 

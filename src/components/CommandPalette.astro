@@ -1,5 +1,5 @@
 ---
-// Global Monkeytype Command Palette & Quick Switcher
+// Global Command Palette & Quick Switcher
 // Accessible from any page on typinggamezone.com via Esc, Ctrl+Shift+P, or Cmd+K
 ---
 
@@ -61,7 +61,7 @@
 </div>
 
 <script>
-  import { MONKEYTYPE_THEMES, applyThemeGlobal } from '../lib/monkeytypeThemes';
+  import { TYPING_THEMES, applyThemeGlobal } from '../lib/typingThemes';
   import { ALL_GAMES } from '../lib/games/gameRegistry';
   import { soundEngine } from '../lib/soundEngine';
   import { SUPPORTED_LANGUAGES, setLanguage } from '../lib/i18n';
@@ -95,7 +95,7 @@
     // Build all available commands
     const allCommands: PaletteCommand[] = [
       // 17 Themes
-      ...MONKEYTYPE_THEMES.map(t => ({
+      ...TYPING_THEMES.map(t => ({
         id: `theme-${t.id}`,
         label: `Theme: ${t.name}`,
         category: 'themes' as const,
@@ -149,7 +149,7 @@
 
     function renderList(query = '') {
       const q = query.toLowerCase().trim();
-      const currentThemeId = localStorage.getItem('monkeytype_theme') || 'serika_dark';
+      const currentThemeId = localStorage.getItem('typing_theme') || 'serika_dark';
 
       filteredList = allCommands.filter(c => {
         const matchesCategory = activeFilter === 'all' || c.category === activeFilter;

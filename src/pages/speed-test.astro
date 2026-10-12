@@ -2,26 +2,105 @@
 import Layout from '../layouts/Layout.astro';
 import SpeedTestWidget from '../components/SpeedTestWidget.astro';
 
-const speedTestKeywords = 'fast typing game online, typing master word typing game online, word typing game online, Typing game online, Typing game zone, typing speed test, WPM test online, free typing game online, typing benchmark';
+const speedTestKeywords = 'fast typing game online, typing master word typing game online, word typing game online, Typing game online, Typing game zone, typing speed test, WPM test online, free typing game online, typing benchmark, typing test 1 minute, typing test 60 seconds, words per minute test, keyboard speed test online, net wpm test, mechanical keyboard typing test';
 
-const speedTestStructuredData = {
-  '@context': 'https://schema.org',
-  '@type': 'BreadcrumbList',
-  'itemListElement': [
-    {
-      '@type': 'ListItem',
-      'position': 1,
-      'name': 'Home',
-      'item': 'https://typinggamezone.com/'
+const speedTestStructuredData = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    'itemListElement': [
+      {
+        '@type': 'ListItem',
+        'position': 1,
+        'name': 'Home',
+        'item': 'https://typinggamezone.com/'
+      },
+      {
+        '@type': 'ListItem',
+        'position': 2,
+        'name': 'Speed Test',
+        'item': 'https://typinggamezone.com/speed-test'
+      }
+    ]
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebApplication',
+    'name': 'Live Typing Speed Test Bench',
+    'url': 'https://typinggamezone.com/speed-test',
+    'applicationCategory': 'UtilityApplication, EducationalApplication',
+    'operatingSystem': 'Any (Web Browser)',
+    'browserRequirements': 'Requires HTML5 Canvas and Web Audio API support',
+    'offers': {
+      '@type': 'Offer',
+      'price': '0',
+      'priceCurrency': 'USD'
     },
-    {
-      '@type': 'ListItem',
-      'position': 2,
-      'name': 'Speed Test',
-      'item': 'https://typinggamezone.com/speed-test'
-    }
-  ]
-};
+    'description': 'Measure Words Per Minute (WPM), net typing speed, keystroke precision, and cadence consistency with 7 mechanical switch audio profiles and 17 aesthetic themes.'
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'HowTo',
+    'name': 'How to Benchmark Typing Speed and WPM Online',
+    'description': 'Step-by-step guide to measuring your Words Per Minute (WPM) typing speed and keystroke precision.',
+    'step': [
+      {
+        '@type': 'HowToStep',
+        'position': 1,
+        'name': 'Select Test Duration & Mode',
+        'text': 'Choose your preferred duration (15s, 30s, 60s, or 120s) or switch to custom word count or famous quote benchmark modes.'
+      },
+      {
+        '@type': 'HowToStep',
+        'position': 2,
+        'name': 'Position Fingers on Home Row',
+        'text': 'Rest your index fingers on the tactile bumps of the F and J keys, keeping wrists elevated in a relaxed neutral posture.'
+      },
+      {
+        '@type': 'HowToStep',
+        'position': 3,
+        'name': 'Type Accurately with Metronomic Rhythm',
+        'text': 'Type the words as they appear on screen. Maintain steady cadence and strive for 98%+ accuracy rather than rushing.'
+      },
+      {
+        '@type': 'HowToStep',
+        'position': 4,
+        'name': 'Analyze WPM Telemetry and Velocity Curve',
+        'text': 'Review your final Net WPM, Gross WPM, accuracy percentage, error breakdown, and velocity trajectory chart.'
+      }
+    ]
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    'mainEntity': [
+      {
+        '@type': 'Question',
+        'name': 'What is considered a good typing speed in WPM?',
+        'acceptedAnswer': {
+          '@type': 'Answer',
+          'text': 'The global average typing speed is 40–45 WPM. A speed of 60–75 WPM is considered professional and above average, while speeds exceeding 85–100+ WPM rank in the top 1% of competitive typists.'
+        }
+      },
+      {
+        '@type': 'Question',
+        'name': 'How is Net WPM calculated compared to Gross WPM?',
+        'acceptedAnswer': {
+          '@type': 'Answer',
+          'text': 'Gross WPM measures total keystrokes divided by 5 per minute. Net WPM subtracts uncorrected errors from gross characters to reflect true error-free typing velocity: (Correct Characters / 5) / Minutes.'
+        }
+      },
+      {
+        '@type': 'Question',
+        'name': 'How can I practice to type faster?',
+        'acceptedAnswer': {
+          '@type': 'Answer',
+          'text': 'Focus on touch typing without looking down at the keyboard, keep wrists elevated, maintain 98%+ accuracy, and practice daily with 2D arcade typing games and home-row drills on Typing Game Zone.'
+        }
+      }
+    ]
+  }
+];
 ---
 
 <Layout
@@ -36,6 +115,13 @@ const speedTestStructuredData = {
 
     <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 relative z-10">
       
+      <!-- Breadcrumb Navigation -->
+      <nav class="flex items-center gap-2 text-xs font-mono text-mute mb-6" aria-label="Breadcrumb">
+        <a href="/" class="hover:text-ink transition" data-i18n="nav.home">Home</a>
+        <span>/</span>
+        <span class="text-ink font-semibold" data-i18n="nav.speedTest">Speed Test</span>
+      </nav>
+
       <!-- Speed Test Suite Banner -->
       <div class="text-center max-w-3xl mx-auto mb-8">
         <div class="inline-flex items-center gap-2 rounded-full border border-hairline bg-canvas px-3.5 py-1 text-xs font-mono text-body shadow-level-1 backdrop-blur mb-3">
@@ -153,14 +239,87 @@ const speedTestStructuredData = {
           <p class="text-xs text-mute mb-3">International standard formula:</p>
           <div class="rounded-xl bg-canvas-soft p-3 border border-hairline font-mono text-[11px] text-body leading-relaxed mb-3">
             <div class="text-link font-bold">Net WPM:</div>
-            <div>((Correct Chars - Errors) / 5) / Minutes</div>
+            <div>(Correct Characters / 5) / Minutes</div>
+            <div class="text-mute font-bold mt-1">Raw WPM:</div>
+            <div>(Total Keystrokes / 5) / Minutes</div>
           </div>
           <p class="text-xs text-body leading-relaxed">
-            1 Word = 5 keystrokes including spaces. Errors strictly deduct from gross word velocity to guarantee honest telemetry.
+            1 Word = 5 keystrokes including spaces. Uncorrected errors reduce net character count to calculate accurate typing speed.
           </p>
         </div>
 
       </div>
+
+      <!-- Comprehensive SEO Guide & Speed Test FAQ -->
+      <section class="mt-12 rounded-3xl border border-hairline bg-canvas p-6 sm:p-10 shadow-level-2 max-w-5xl mx-auto font-sans" id="speed-test-guide">
+        <div class="mb-8">
+          <div class="inline-flex items-center gap-2 rounded-full border border-hairline bg-canvas-soft px-3 py-1 text-xs font-mono text-link mb-3">
+            <span>📖 KEYBOARD SPEED MASTERY</span>
+          </div>
+          <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-ink">
+            How to Improve Typing Speed and WPM Accuracy
+          </h2>
+          <p class="text-xs sm:text-sm text-body mt-2 leading-relaxed">
+            Everything you need to know about benchmarking words per minute, touch-typing techniques, and breaking speed plateaus.
+          </p>
+        </div>
+
+        <div class="space-y-6 text-xs sm:text-sm text-body leading-relaxed">
+          <div class="rounded-2xl border border-hairline bg-canvas-soft p-5 sm:p-6">
+            <h3 class="font-bold text-base text-ink mb-2">1. Why Touch Typing Unlocks 80+ WPM Velocity</h3>
+            <p>
+              When typing with the "hunt and peck" two-finger method, your eyes must constantly dart between the screen and the keyboard, introducing latency and mental fatigue. Touch typing establishes tactile muscle memory: your index fingers rest on the tactile bumps of the <strong>F and J keys</strong>, with each finger responsible for a designated vertical quadrant. Once finger mapping is memorized, your visual cortex focuses solely on upcoming words, enabling continuous keystroke streaming.
+            </p>
+          </div>
+
+          <div class="rounded-2xl border border-hairline bg-canvas-soft p-5 sm:p-6">
+            <h3 class="font-bold text-base text-ink mb-2">2. The 98% Accuracy Golden Rule</h3>
+            <p>
+              The most common mistake when attempting to type faster is rushing keystrokes. A single mistake costs three actions: striking the wrong key, reaching for Backspace, and re-typing the correct character. Maintaining 98%+ accuracy produces much higher Net WPM than typing rapidly with frequent backspace pauses. Slow down slightly to stabilize rhythm, and raw speed will naturally follow.
+            </p>
+          </div>
+
+          <div class="rounded-2xl border border-hairline bg-canvas-soft p-5 sm:p-6">
+            <h3 class="font-bold text-base text-ink mb-2">3. Acoustic Feedback with Procedural Switch Audio</h3>
+            <p>
+              Auditory feedback reinforces keystroke timing. Typing Game Zone's Web Audio synthesizer generates authentic acoustic signatures of Cherry MX Blue clicky switches, Holy Panda tactile thocks, Linear Reds, and vintage typewriter bells in real time. Matching your keystrokes to a steady acoustic beat creates a rhythm cadence that reduces hesitation on difficult bigrams and punctuation.
+            </p>
+          </div>
+        </div>
+
+        <!-- FAQ Section -->
+        <div class="mt-8 pt-8 border-t border-hairline">
+          <h3 class="text-lg font-bold text-ink mb-4 flex items-center gap-2">
+            <span>❓</span> Frequently Asked Questions About Typing Tests
+          </h3>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+            <div class="rounded-2xl border border-hairline bg-canvas-soft p-4">
+              <h4 class="font-bold text-ink mb-1">What is an average typing speed in WPM?</h4>
+              <p class="text-mute leading-relaxed">
+                The global average is 40–45 WPM. Speeds of 60–75 WPM are considered professional and fluent, while speeds exceeding 85–100+ WPM place typists in the top 1% worldwide.
+              </p>
+            </div>
+            <div class="rounded-2xl border border-hairline bg-canvas-soft p-4">
+              <h4 class="font-bold text-ink mb-1">What duration is best for testing WPM?</h4>
+              <p class="text-mute leading-relaxed">
+                A 60-second test provides the most accurate balance between burst velocity and sustained typing stamina. 15-second and 30-second tests are ideal for quick warmups and peak speed sprints.
+              </p>
+            </div>
+            <div class="rounded-2xl border border-hairline bg-canvas-soft p-4">
+              <h4 class="font-bold text-ink mb-1">Is this speed test completely free?</h4>
+              <p class="text-mute leading-relaxed">
+                Yes, 100% free with no ads, accounts, or software downloads. You can benchmark your speed across 17 color themes and all switch audio profiles directly in your browser.
+              </p>
+            </div>
+            <div class="rounded-2xl border border-hairline bg-canvas-soft p-4">
+              <h4 class="font-bold text-ink mb-1">How can I practice my weakest keys?</h4>
+              <p class="text-mute leading-relaxed">
+                Visit our <a href="/practice" class="text-link underline">Touch Typing Practice Lab</a>, which features client-side AI diagnostics that identify your most error-prone keys and generate custom corrective drills.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
 
       <!-- Quick Action Navigation Footer -->
       <div class="mt-12 rounded-2xl border border-hairline bg-canvas p-8 shadow-level-2 flex flex-col sm:flex-row items-center justify-between gap-6 max-w-5xl mx-auto">
