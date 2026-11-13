@@ -185,13 +185,13 @@ export const GAME_REGISTRY: Record<string, GameMetadata> = {
   },
   'street-fighter': {
     id: 'street-fighter',
-    title: 'Street Fighter Typer',
+    title: 'Street Combat Typer',
     category: 'fighting',
     categoryName: 'Fighting',
-    description: '2D martial arts arena combat. Execute punches, kicks, and fiery Hadoken super combos!',
+    description: '2D martial arts arena combat. Execute punches, kicks, and fiery dragon super combos!',
     icon: '🥊',
     difficulty: 'Advanced',
-    tags: ['Martial Arts', 'Combos', 'Hadoken'],
+    tags: ['Martial Arts', 'Combos', 'Fighting'],
     bannerGradient: 'from-red-600 to-amber-500',
     factory: (canvas) => new StreetFighterGame(canvas)
   },
@@ -209,7 +209,7 @@ export const GAME_REGISTRY: Record<string, GameMetadata> = {
   },
   'samurai-showdown': {
     id: 'samurai-showdown',
-    title: 'Samurai Showdown',
+    title: 'Samurai Standoff',
     category: 'fighting',
     categoryName: 'Fighting',
     description: 'Cinematic sunset quickdraw standoff. Wait for the signal and strike with sub-second precision.',
@@ -233,13 +233,13 @@ export const GAME_REGISTRY: Record<string, GameMetadata> = {
   },
   'word-tetris': {
     id: 'word-tetris',
-    title: 'Word Tetris',
+    title: 'Word Block Collapse',
     category: 'puzzle',
     categoryName: 'Puzzle',
-    description: 'Type falling word tetrominoes to dissolve blocks and clear lines before reaching the danger ceiling.',
+    description: 'Type falling word blocks to dissolve bricks and clear lines before reaching the danger ceiling.',
     icon: '🧩',
     difficulty: 'Intermediate',
-    tags: ['Blocks', 'Tetris', 'Puzzle'],
+    tags: ['Blocks', 'Falling Bricks', 'Puzzle'],
     bannerGradient: 'from-indigo-600 to-pink-500',
     factory: (canvas) => new WordTetrisGame(canvas)
   },
