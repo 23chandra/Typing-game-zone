@@ -9,9 +9,6 @@ Disallow: /505
 User-agent: Googlebot
 Allow: /
 
-User-agent: Mediapartners-Google
-Allow: /
-
 User-agent: Bingbot
 Allow: /
 
