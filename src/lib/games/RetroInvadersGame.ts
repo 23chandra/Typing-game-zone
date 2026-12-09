@@ -19,14 +19,46 @@ export class RetroInvadersGame extends BaseGame {
   private invaders: PixelInvader[] = [];
   private currentTarget: PixelInvader | null = null;
   private marchDir: number = 1;
-  private stepTimer: number = 0;
+  private stepTimer: number = 0.6;
   private stepInterval: number = 0.6;
-  private dropDistance: number = 18;
   private nextId: number = 1;
   private wordsKilled: number = 0;
+  private wordsRemaining: number = 0;
   private ufo: { x: number; y: number; word: string; typedIndex: number; active: boolean } | null = null;
   private ufoTimer: number = 8;
   private idleTime: number = 0;
+
+  private getLayoutMetrics() {
+    const compact = this.height < 320 || this.isMobile;
+    const floorY = this.height - (compact ? 22 : 35);
+    const bunkerY = floorY - (compact ? 16 : 25);
+    const breachY = bunkerY - (compact ? 8 : 14);
+    const ufoY = compact ? 18 : 34;
+    const marginX = Math.min(Math.round(this.width * 0.2), this.isMobile ? 38 : 70);
+    const startY = compact ? 52 : 84;
+    const maxCols = this.width < 450 ? 2 : this.width < 700 ? 3 : 4;
+    const maxRows = this.height < 320 ? 2 : 3;
+    const rowSpacing = Math.max(36, Math.min(60, Math.floor((breachY - startY) * (maxRows === 2 ? 0.30 : 0.25))));
+    const dropDistance = Math.max(8, Math.min(18, Math.round(this.height * 0.045)));
+    const stepX = Math.max(8, Math.min(18, Math.round(this.width * 0.024)));
+    const pxSize = compact ? 2 : 3;
+
+    return {
+      compact,
+      floorY,
+      bunkerY,
+      breachY,
+      ufoY,
+      marginX,
+      startY,
+      maxCols,
+      maxRows,
+      rowSpacing,
+      dropDistance,
+      stepX,
+      pxSize
+    };
+  }
 
   public getLevels(): GameLevelDef[] {
     return [
@@ -41,37 +73,71 @@ export class RetroInvadersGame extends BaseGame {
   public initLevel(levelNumber: number): void {
     const lvl = this.getLevels()[levelNumber - 1] || this.getLevels()[0];
     this.wordsKilled = 0;
-    this.stepInterval = Math.max(0.25, 0.65 - levelNumber * 0.08);
+    this.wordsRemaining = lvl.wordCount;
+    this.marchDir = 1;
+    this.stepInterval = Math.max(0.28, (0.68 - levelNumber * 0.075) * (this.isMobile ? 1.35 : 1.0));
+    this.stepTimer = this.stepInterval;
     this.invaders = [];
     this.currentTarget = null;
     this.ufo = null;
     this.ufoTimer = 8;
     this.idleTime = 0;
 
-    const numCols = this.width < 450 ? 2 : 3;
-    const rows = Math.min(4, Math.ceil(lvl.wordCount / numCols));
-    const padX = this.width < 450 ? 45 : 90;
-    const spacingX = (this.width - padX * 2) / Math.max(1, numCols - 1);
-    const rowSpacing = this.height < 320 ? 45 : 62;
-    const startY = this.height < 320 ? 45 : 70;
+    this.spawnWave();
+  }
 
+  private spawnWave(): void {
+    if (this.wordsRemaining <= 0) return;
+
+    const m = this.getLayoutMetrics();
+    const waveCount = Math.min(this.wordsRemaining, m.maxCols * m.maxRows);
+    const numCols = Math.min(m.maxCols, waveCount);
+    const rows = Math.ceil(waveCount / numCols);
+    const usableW = Math.max(80, this.width - m.marginX * 2 - (this.isMobile ? 44 : 84));
+    const colStep = numCols > 1 ? Math.min(this.isMobile ? 150 : 160, usableW / (numCols - 1)) : 0;
+    const formationW = colStep * (numCols - 1);
+    const startX = (this.width - formationW) / 2;
+    const cat = this.currentLevel === 1 ? 'easy' : this.currentLevel <= 3 ? 'medium' : 'space';
+
+    let spawned = 0;
     for (let r = 0; r < rows; r++) {
       for (let c = 0; c < numCols; c++) {
-        if (this.invaders.length >= lvl.wordCount) break;
-        const cat = levelNumber === 1 ? 'easy' : levelNumber <= 3 ? 'medium' : 'space';
-        const word = getRandomWord(cat);
+        if (spawned >= waveCount) break;
+        const word = getRandomWord(cat, this.lang);
         this.invaders.push({
           id: this.nextId++,
           row: r,
           col: c,
-          x: padX + c * spacingX,
-          y: startY + r * rowSpacing,
+          x: startX + c * colStep,
+          y: m.startY + r * m.rowSpacing,
           word,
           typedIndex: 0,
           spriteFrame: 0,
           color: r === 0 ? '#ff0080' : r === 1 ? '#00dfd8' : '#f9cb28'
         });
+        spawned++;
       }
+    }
+    this.wordsRemaining -= spawned;
+  }
+
+  public override handleResize(): void {
+    const prevW = this.width;
+    const prevH = this.height;
+    super.handleResize();
+
+    if (prevW <= 0 || prevH <= 0 || !this.invaders) return;
+    const m = this.getLayoutMetrics();
+    const ratioX = this.width / prevW;
+    const ratioY = this.height / prevH;
+
+    for (const inv of this.invaders) {
+      inv.x = Math.max(m.marginX, Math.min(this.width - m.marginX, inv.x * ratioX));
+      inv.y = Math.max(m.startY, Math.min(m.breachY - 16, inv.y * ratioY));
+    }
+    if (this.ufo && this.ufo.active) {
+      this.ufo.x = this.ufo.x * ratioX;
+      this.ufo.y = m.ufoY;
     }
   }
 
@@ -193,10 +259,37 @@ export class RetroInvadersGame extends BaseGame {
     this.wordsKilled++;
     this.wordsCompletedInLevel++;
     this.score += 60;
-    this.stepInterval = Math.max(0.12, this.stepInterval * 0.94); // Speed up as enemies die!
+    this.stepInterval = Math.max(0.14, this.stepInterval * 0.94); // Speed up as enemies die!
 
+    this.advanceOrClearLevel();
+  }
+
+  private handleInvaderBreach(invader: PixelInvader): void {
+    const idx = this.invaders.indexOf(invader);
+    if (idx !== -1) this.invaders.splice(idx, 1);
+    if (this.currentTarget === invader) {
+      this.currentTarget = null;
+    }
+
+    this.spawnExplosion(invader.x, invader.y, '#ee0000', 22);
+    this.addFloatingText(invader.x, Math.max(30, invader.y - 16), 'INVADER BREACH! -25 HP', '#ee0000', 18);
+    this.takeDamage(25);
+
+    if (this.state !== 'PLAYING') return;
+    this.advanceOrClearLevel();
+  }
+
+  private advanceOrClearLevel(): void {
+    if (this.state !== 'PLAYING') return;
     if (this.invaders.length === 0) {
-      this.triggerLevelClear();
+      if (this.wordsRemaining > 0) {
+        this.marchDir = 1;
+        this.stepTimer = this.stepInterval;
+        this.spawnWave();
+        this.addFloatingText(this.width / 2, this.height * 0.3, '👾 NEXT WAVE INCOMING!', '#00dfd8', 18);
+      } else {
+        this.triggerLevelClear();
+      }
     }
   }
 
@@ -206,7 +299,7 @@ export class RetroInvadersGame extends BaseGame {
       soundEngine.playVictory();
       this.spawnExplosion(this.ufo.x, this.ufo.y, '#f9cb28', 35);
       this.triggerFlash(0.15, 'rgba(249, 203, 40, 0.4)');
-      this.addFloatingText(this.ufo.x, this.ufo.y - 25, '🛸 MYSTERY UFO! +250 BONUS', '#f9cb28', 24);
+      this.addFloatingText(this.ufo.x, this.ufo.y + 18, '🛸 MYSTERY UFO! +250 BONUS', '#f9cb28', 22);
       this.score += 250;
       this.ufo.active = false;
       this.currentTarget = null;
@@ -215,14 +308,15 @@ export class RetroInvadersGame extends BaseGame {
 
   public updateGame(dt: number): void {
     this.idleTime += dt;
+    const m = this.getLayoutMetrics();
 
     // UFO Flyby Cycle
     this.ufoTimer -= dt;
     if (this.ufoTimer <= 0 && (!this.ufo || !this.ufo.active)) {
       this.ufo = {
-        x: -60,
-        y: 42,
-        word: getRandomWord('space'),
+        x: -40,
+        y: m.ufoY,
+        word: getRandomWord('space', this.lang),
         typedIndex: 0,
         active: true
       };
@@ -230,12 +324,19 @@ export class RetroInvadersGame extends BaseGame {
     }
 
     if (this.ufo && this.ufo.active) {
-      this.ufo.x += 80 * dt;
+      this.ufo.y = m.ufoY;
+      this.ufo.x += 80 * this.speedScale * dt;
+      if (this.currentTarget?.id === -99) {
+        this.currentTarget.x = this.ufo.x;
+        this.currentTarget.y = this.ufo.y;
+      }
       if (this.ufo.x > this.width + 60) {
         this.ufo.active = false;
         if (this.currentTarget?.id === -99) this.currentTarget = null;
       }
     }
+
+    if (this.invaders.length === 0) return;
 
     // Formation March Steps
     this.stepTimer -= dt;
@@ -243,30 +344,32 @@ export class RetroInvadersGame extends BaseGame {
       this.stepTimer = this.stepInterval;
       soundEngine.playKey();
 
-      let hitWall = false;
-      for (const inv of this.invaders) {
-        inv.x += this.marchDir * 18;
-        inv.spriteFrame = inv.spriteFrame === 0 ? 1 : 0;
-        if (inv.x > this.width - 70 || inv.x < 70) {
-          hitWall = true;
-        }
-      }
+      const hitRight = this.marchDir > 0 && this.invaders.some(inv => inv.x + m.stepX >= this.width - m.marginX);
+      const hitLeft = this.marchDir < 0 && this.invaders.some(inv => inv.x - m.stepX <= m.marginX);
 
-      if (hitWall) {
+      if (hitRight || hitLeft) {
         this.marchDir *= -1;
         for (let i = this.invaders.length - 1; i >= 0; i--) {
           const inv = this.invaders[i];
-          inv.y += this.dropDistance;
-          if (inv.y >= this.height - 75) {
-            this.takeDamage(30);
-            this.destroyInvader(inv);
+          inv.y += m.dropDistance;
+          inv.spriteFrame = inv.spriteFrame === 0 ? 1 : 0;
+          if (inv.y >= m.breachY) {
+            this.handleInvaderBreach(inv);
+            if (this.state !== 'PLAYING') return;
           }
+        }
+      } else {
+        for (const inv of this.invaders) {
+          inv.x += this.marchDir * m.stepX;
+          inv.spriteFrame = inv.spriteFrame === 0 ? 1 : 0;
         }
       }
     }
   }
 
   public renderGame(ctx: CanvasRenderingContext2D): void {
+    const m = this.getLayoutMetrics();
+
     // 1. Retro CRT Arcade Screen Background
     ctx.fillStyle = '#040608';
     ctx.fillRect(0, 0, this.width, this.height);
@@ -279,24 +382,29 @@ export class RetroInvadersGame extends BaseGame {
 
     // Laser Defense Base Floor Line
     ctx.fillStyle = '#50e3c2';
-    ctx.fillRect(0, this.height - 35, this.width, 3);
+    ctx.fillRect(0, m.floorY, this.width, 3);
 
     // Green Defense Bunker Shields at bottom (Responsive count and spacing)
     const bunkerCount = this.width < 450 ? 3 : 5;
+    const bunkerW = m.compact ? 26 : 40;
+    const bunkerH = m.compact ? 14 : 22;
+    const notchW = m.compact ? 10 : 16;
+    const notchH = m.compact ? 7 : 12;
     for (let b = 0; b < bunkerCount; b++) {
       const bx = (this.width / (bunkerCount + 1)) * (b + 1);
-      const bw = this.width < 450 ? 30 : 40;
       ctx.fillStyle = '#48bb78';
-      ctx.fillRect(bx - bw / 2, this.height - 60, bw, 22);
+      ctx.fillRect(bx - bunkerW / 2, m.bunkerY, bunkerW, bunkerH);
       ctx.fillStyle = '#040608';
-      ctx.fillRect(bx - 8, this.height - 48, 16, 12);
+      ctx.fillRect(bx - notchW / 2, m.bunkerY + bunkerH - notchH, notchW, notchH);
     }
 
     // 2. Render Mystery Flying Saucer UFO
     if (this.ufo && this.ufo.active) {
       ctx.save();
       const isUfoTarget = this.currentTarget?.id === -99;
+      const ufoScale = m.compact ? 0.72 : 1.0;
       ctx.translate(this.ufo.x, this.ufo.y);
+      ctx.scale(ufoScale, ufoScale);
 
       // UFO Saucer Hull (Red & Amber)
       ctx.fillStyle = '#ff0080';
@@ -315,16 +423,16 @@ export class RetroInvadersGame extends BaseGame {
       ctx.restore();
 
       // UFO Word Badge
-      this.drawWordBadge(ctx, this.ufo.word, this.ufo.typedIndex, this.ufo.x, this.ufo.y + 24, isUfoTarget, '#f9cb28', 13);
+      this.drawWordBadge(ctx, this.ufo.word, this.ufo.typedIndex, this.ufo.x, this.ufo.y + (m.compact ? 16 : 24), isUfoTarget, '#f9cb28', 13);
     }
 
     // 3. Render 8-Bit Pixel Invaders
     for (const inv of this.invaders) {
-      this.renderPixelInvader(ctx, inv);
+      this.renderPixelInvader(ctx, inv, m.pxSize, m.compact);
     }
   }
 
-  private renderPixelInvader(ctx: CanvasRenderingContext2D, inv: PixelInvader): void {
+  private renderPixelInvader(ctx: CanvasRenderingContext2D, inv: PixelInvader, pxSize: number, compact: boolean): void {
     ctx.save();
     const isTarget = this.currentTarget === inv;
     ctx.fillStyle = inv.color;
@@ -344,9 +452,9 @@ export class RetroInvadersGame extends BaseGame {
     ];
 
     const pixels = inv.spriteFrame === 0 ? frame0 : frame1;
-    const pxSize = 3;
-    const startX = inv.x - 12;
-    const startY = inv.y - 12;
+    const halfSprite = pxSize * 4;
+    const startX = inv.x - halfSprite;
+    const startY = inv.y - halfSprite;
 
     for (const [px, py] of pixels) {
       ctx.fillRect(startX + px * pxSize, startY + py * pxSize, pxSize, pxSize);
@@ -355,6 +463,6 @@ export class RetroInvadersGame extends BaseGame {
     ctx.restore();
 
     // Word Badge
-    this.drawWordBadge(ctx, inv.word, inv.typedIndex, inv.x, inv.y + 24, isTarget, '#50e3c2', 13);
+    this.drawWordBadge(ctx, inv.word, inv.typedIndex, inv.x, inv.y + (compact ? 17 : 24), isTarget, '#50e3c2', 13);
   }
 }

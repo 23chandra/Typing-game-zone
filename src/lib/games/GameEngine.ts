@@ -692,6 +692,7 @@ export abstract class BaseGame {
   }
 
   public takeDamage(amount: number): void {
+    if (this.state !== 'PLAYING') return;
     this.health = Math.max(0, this.health - amount);
     this.triggerScreenShake(0.25, 10);
     this.triggerFlash(0.15, 'rgba(238, 0, 0, 0.35)');
@@ -703,6 +704,7 @@ export abstract class BaseGame {
   }
 
   public triggerLevelClear(): void {
+    if (this.state !== 'PLAYING') return;
     if (this.currentLevel >= this.maxLevels) {
       this.triggerVictory();
       return;
@@ -714,12 +716,14 @@ export abstract class BaseGame {
   }
 
   public triggerGameOver(): void {
+    if (this.state !== 'PLAYING') return;
     soundEngine.playGameOver();
     this.state = 'GAME_OVER';
     this.notifyStateChange();
   }
 
   public triggerVictory(): void {
+    if (this.state !== 'PLAYING' && this.state !== 'LEVEL_CLEARED') return;
     soundEngine.playVictory();
     this.addFloatingText(this.width / 2, this.height * 0.45, '👑 CHAMPION VICTORY! 👑', '#f9cb28', 32);
     this.state = 'VICTORY';

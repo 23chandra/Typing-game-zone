@@ -4,3 +4,17 @@
 /privacy-policy /privacy 301
 /terms-and-conditions /terms 301
 /sitemap.xml /sitemap-index.xml 301
+
+# Legacy Footer Game Slug Redirects
+/game/type-invaders /game/retro-invaders 301
+/game/typing-hero /game/rhythm-beat 301
+/game/typing-racer /game/space-racer 301
+/game/type-attack /game/laser-turret 301
+/game/word-slicer /game/neon-ninja 301
+/game/type-fighter /game/street-fighter 301
+/game/nitro-typer /game/speed-typer-pro 301
+/game/ghost-typer /game/ghost-buster 301
+/game/typing-royale /game/gladiator-arena 301
+/game/meteor-type /game/meteor-strike 301
+/game/space-type /game/type-defender 301
+/game/matrix-type /game/cyber-hacker 301

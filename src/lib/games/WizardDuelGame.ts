@@ -29,11 +29,11 @@ export class WizardDuelGame extends BaseGame {
   private arcaneMotes: { x: number; y: number; angle: number; dist: number; speed: number; color: string }[] = [];
 
   private duelOpponents: WizardOpponent[] = [
-    { name: 'Pyromancer Ignis', title: 'Infernal Flame Scholar', hp: 100, castRate: 4.5, robeColor: '#c53030', staffColor: '#ff4d4d', element: 'fire' },
-    { name: 'Frost Witch Glacia', title: 'Arch-Sorceress of the Glacial Peak', hp: 140, castRate: 3.9, robeColor: '#2b6cb0', staffColor: '#00dfd8', element: 'frost' },
-    { name: 'Stormcaller Zephyr', title: 'High Cleric of the Tempest', hp: 180, castRate: 3.3, robeColor: '#d69e2e', staffColor: '#f9cb28', element: 'thunder' },
-    { name: 'Necromancer Malakor', title: 'Warlock of the Shadow Crypt', hp: 230, castRate: 2.8, robeColor: '#553c9a', staffColor: '#7928ca', element: 'dark' },
-    { name: 'Grand Archmage Aurelius', title: 'Keeper of the Ancient Celestial Dragon', hp: 300, castRate: 2.3, robeColor: '#97266d', staffColor: '#ff0080', element: 'cosmic' }
+    { name: 'Pyromancer Ignis', title: 'Infernal Flame Scholar', hp: 100, castRate: 5.5, robeColor: '#c53030', staffColor: '#ff4d4d', element: 'fire' },
+    { name: 'Frost Witch Glacia', title: 'Arch-Sorceress of the Glacial Peak', hp: 140, castRate: 4.8, robeColor: '#2b6cb0', staffColor: '#00dfd8', element: 'frost' },
+    { name: 'Stormcaller Zephyr', title: 'High Cleric of the Tempest', hp: 180, castRate: 4.2, robeColor: '#d69e2e', staffColor: '#f9cb28', element: 'thunder' },
+    { name: 'Necromancer Malakor', title: 'Warlock of the Shadow Crypt', hp: 230, castRate: 3.6, robeColor: '#553c9a', staffColor: '#7928ca', element: 'dark' },
+    { name: 'Grand Archmage Aurelius', title: 'Keeper of the Ancient Celestial Dragon', hp: 300, castRate: 3.0, robeColor: '#97266d', staffColor: '#ff0080', element: 'cosmic' }
   ];
 
   public getLevels(): GameLevelDef[] {
@@ -52,8 +52,8 @@ export class WizardDuelGame extends BaseGame {
     this.wizardMaxHp = opp.hp;
     this.wizardLagHp = opp.hp;
     this.playerLagHp = this.health;
-    this.castInterval = opp.castRate;
-    this.castTimer = opp.castRate;
+    this.castInterval = this.getEffectiveCastInterval(opp);
+    this.castTimer = this.castInterval + 1.5;
     this.spellBeams = [];
     this.idleTime = 0;
 
@@ -89,7 +89,10 @@ export class WizardDuelGame extends BaseGame {
       this.typedIndex++;
       this.recordKeystroke(true);
       soundEngine.playMagic();
-      this.spawnSparks(this.playerX + 25, this.height - 145, this.getSpellColor(), 4);
+      this.spawnSparks(this.playerX + this.beamOffsetX, this.spellY, this.getSpellColor(), 4);
+      if (this.castTimer < this.castInterval) {
+        this.castTimer = Math.min(this.castInterval, this.castTimer + 0.12);
+      }
 
       if (this.typedIndex >= this.currentIncantation.length) {
         this.lastWordCompletedTime = Date.now();
@@ -114,33 +117,38 @@ export class WizardDuelGame extends BaseGame {
     return this.spellType === 'fire' ? '#ff4d4d' : this.spellType === 'frost' ? '#00dfd8' : '#f9cb28';
   }
 
+  private launchBeam(fromX: number, toX: number, color: string): void {
+    this.spellBeams.push({
+      x: fromX,
+      y: this.spellY,
+      tx: toX,
+      ty: this.spellY,
+      color,
+      life: 0.38,
+      maxLife: 0.38
+    });
+  }
+
   private castSpell(): void {
     soundEngine.playMagic();
     const color = this.getSpellColor();
     const damage = 35;
 
-    this.spellBeams.push({
-      x: this.playerX + 25,
-      y: this.height - 145,
-      tx: this.oppX - 25,
-      ty: this.height - 145,
-      color,
-      life: 0.38,
-      maxLife: 0.38
-    });
+    this.launchBeam(this.playerX + this.beamOffsetX, this.oppX - this.beamOffsetX, color);
 
-    this.spawnExplosion(this.oppX, this.height - 145, color, 30);
+    this.spawnExplosion(this.oppX, this.spellY, color, 30);
     this.triggerScreenShake(0.22, 9);
     this.triggerFlash(0.12, color);
     this.wizardHp -= damage;
 
     this.wordsCompletedInLevel++;
     this.score += 70;
-    this.addFloatingText(this.oppX, this.height - 190, `✨ ${this.spellType.toUpperCase()} BURST! -${damage} HP`, color, 22);
+    const textSize = this.width < 450 ? 15 : 22;
+    this.addFloatingText(this.oppX, this.floatingTextY, `✨ ${this.spellType.toUpperCase()} BURST! -${damage} HP`, color, textSize);
 
     if (this.wizardHp <= 0) {
       this.wizardHp = 0;
-      this.addFloatingText(this.width / 2, this.height * 0.35, '🌟 SPELL DUEL WON! 🌟', '#f9cb28', 30);
+      this.addFloatingText(this.width / 2, Math.max(55, this.height * 0.35), '🌟 SPELL DUEL WON! 🌟', '#f9cb28', this.width < 450 ? 20 : 30);
       this.triggerLevelClear();
       return;
     }
@@ -149,12 +157,56 @@ export class WizardDuelGame extends BaseGame {
     this.nextIncantation();
   }
 
+  private get floorHeight(): number {
+    return Math.max(38, Math.min(85, Math.round(this.height * 0.18)));
+  }
+
+  private get floorY(): number {
+    return this.height - this.floorHeight;
+  }
+
+  private get mageScale(): number {
+    return Math.max(0.52, Math.min(1.0, (this.floorY - 46) / 130, this.width / 480));
+  }
+
+  private get spellY(): number {
+    return this.floorY - Math.round(60 * this.mageScale);
+  }
+
+  private get beamOffsetX(): number {
+    return Math.round(25 * this.mageScale);
+  }
+
+  private get floatingTextY(): number {
+    const minY = this.height < 320 ? 48 : 66;
+    return Math.max(minY, this.floorY - Math.round(105 * this.mageScale));
+  }
+
+  private getEffectiveCastInterval(opp: WizardOpponent): number {
+    return opp.castRate * (this.isMobile ? 1.35 : 1.0);
+  }
+
+  public override handleResize(): void {
+    const prevInterval = this.castInterval;
+    super.handleResize();
+    if (!this.duelOpponents || !prevInterval) return;
+    const opp = this.duelOpponents[this.currentLevel - 1] || this.duelOpponents[0];
+    const nextInterval = this.getEffectiveCastInterval(opp);
+    if (Math.abs(nextInterval - prevInterval) > 0.01) {
+      const ratio = this.castTimer / prevInterval;
+      this.castInterval = nextInterval;
+      this.castTimer = ratio * nextInterval;
+    }
+  }
+
   private get playerX(): number {
-    return Math.max(65, this.width * 0.22);
+    const margin = Math.max(38, Math.round(65 * this.mageScale));
+    return Math.max(margin, Math.round(this.width * 0.2));
   }
 
   private get oppX(): number {
-    return Math.min(this.width - 65, this.width * 0.78);
+    const margin = Math.max(38, Math.round(65 * this.mageScale));
+    return Math.min(this.width - margin, Math.round(this.width * 0.8));
   }
 
   public updateGame(dt: number): void {
@@ -189,17 +241,9 @@ export class WizardDuelGame extends BaseGame {
         this.castTimer = this.castInterval;
         this.takeDamage(25);
         const opp = this.duelOpponents[this.currentLevel - 1] || this.duelOpponents[0];
-        this.spellBeams.push({
-          x: this.oppX - 25,
-          y: this.height - 145,
-          tx: this.playerX + 25,
-          ty: this.height - 145,
-          color: opp.staffColor,
-          life: 0.38,
-          maxLife: 0.38
-        });
-        this.spawnExplosion(this.playerX, this.height - 145, opp.staffColor, 25);
-        this.addFloatingText(this.playerX, this.height - 190, `CURSE STRIKE! -25 HP`, '#ee0000', 20);
+        this.launchBeam(this.oppX - this.beamOffsetX, this.playerX + this.beamOffsetX, opp.staffColor);
+        this.spawnExplosion(this.playerX, this.spellY, opp.staffColor, 25);
+        this.addFloatingText(this.playerX, this.floatingTextY, `CURSE STRIKE! -25 HP`, '#ee0000', this.width < 450 ? 14 : 20);
       }
     }
   }
@@ -228,30 +272,36 @@ export class WizardDuelGame extends BaseGame {
 
     // Astral Dragon Silhouette (Level 5 Boss)
     if (opp.element === 'cosmic') {
+      const ds = this.mageScale;
+      const dx = Math.min(this.oppX, this.width - 65 * ds);
+      const dy = Math.max(this.height * 0.28, this.floorY - 135 * ds);
       ctx.save();
+      ctx.translate(dx, dy);
+      ctx.scale(ds, ds);
       ctx.fillStyle = 'rgba(255, 0, 128, 0.2)';
       ctx.shadowColor = '#ff0080';
-      ctx.shadowBlur = 30;
+      ctx.shadowBlur = 30 * ds;
       ctx.beginPath();
-      ctx.arc(this.width - 190, this.height * 0.3, 50, 0, Math.PI * 2);
+      ctx.arc(0, 0, 50, 0, Math.PI * 2);
       ctx.fill();
       // Glowing Dragon Horns
       ctx.fillStyle = '#ff0080';
       ctx.beginPath();
-      ctx.moveTo(this.width - 230, this.height * 0.25);
-      ctx.lineTo(this.width - 270, this.height * 0.15);
-      ctx.lineTo(this.width - 220, this.height * 0.22);
-      ctx.moveTo(this.width - 150, this.height * 0.25);
-      ctx.lineTo(this.width - 110, this.height * 0.15);
-      ctx.lineTo(this.width - 160, this.height * 0.22);
+      ctx.moveTo(-40, -15);
+      ctx.lineTo(-80, -65);
+      ctx.lineTo(-30, -30);
+      ctx.moveTo(40, -15);
+      ctx.lineTo(80, -65);
+      ctx.lineTo(30, -30);
       ctx.fill();
       ctx.restore();
     }
 
     // Arcane Platform Stone Floor
-    const floorY = this.height - 85;
+    const floorH = this.floorHeight;
+    const floorY = this.floorY;
     ctx.fillStyle = '#1c152e';
-    ctx.fillRect(0, floorY, this.width, 85);
+    ctx.fillRect(0, floorY, this.width, floorH);
     ctx.fillStyle = '#7928ca';
     ctx.fillRect(0, floorY, this.width, 3);
 
@@ -296,7 +346,7 @@ export class WizardDuelGame extends BaseGame {
     ctx.textAlign = 'left';
 
     // Opponent Cast Timer Bar
-    const castPct = Math.max(0, this.castTimer / this.castInterval);
+    const castPct = Math.min(1, Math.max(0, this.castTimer / this.castInterval));
     ctx.fillStyle = castPct < 0.35 ? '#ff0080' : '#f9cb28';
     ctx.fillRect(oppLeftX, topY + barH + 4, barWidth * castPct, 4);
 
@@ -343,14 +393,17 @@ export class WizardDuelGame extends BaseGame {
       ctx.restore();
     }
 
-    // 6. Word Combat Prompt (Center Screen)
-    this.drawWordBadge(ctx, this.currentIncantation, this.typedIndex, this.width / 2, this.height * 0.44, true, this.getSpellColor(), this.width < 450 ? 15 : 24);
+    // 6. Word Combat Prompt (Center Screen, clear of top HUD & mages)
+    const promptY = Math.max(topY + barH + 26, Math.round(this.height * 0.36));
+    const promptSize = this.width < 360 ? 13 : this.width < 450 ? 15 : 24;
+    this.drawWordBadge(ctx, this.currentIncantation, this.typedIndex, this.width / 2, promptY, true, this.getSpellColor(), promptSize);
   }
 
   private drawRunicCircle(ctx: CanvasRenderingContext2D, x: number, y: number, color: string, angle: number): void {
+    const s = this.mageScale;
     ctx.save();
-    ctx.translate(x, y - 5);
-    ctx.scale(1, 0.35); // Perspective oval
+    ctx.translate(x, y - 4 * s);
+    ctx.scale(s, 0.35 * s); // Perspective oval
 
     ctx.strokeStyle = color;
     ctx.lineWidth = 2;
@@ -372,11 +425,13 @@ export class WizardDuelGame extends BaseGame {
   }
 
   private renderPlayerMage(ctx: CanvasRenderingContext2D, x: number, floorY: number): void {
+    const s = this.mageScale;
     ctx.save();
-    const levitate = Math.sin(this.idleTime * 3) * 6;
-    const py = floorY - 20 + levitate;
+    const levitate = Math.sin(this.idleTime * 3) * 6 * s;
+    const py = floorY - Math.round(20 * s) + levitate;
 
     ctx.translate(x, py);
+    ctx.scale(s, s);
 
     // Flowing Robes (Indigo & Cyan Trim)
     ctx.fillStyle = '#2b6cb0';
@@ -439,11 +494,13 @@ export class WizardDuelGame extends BaseGame {
   }
 
   private renderOpponentMage(ctx: CanvasRenderingContext2D, x: number, floorY: number, opp: WizardOpponent): void {
+    const s = this.mageScale;
     ctx.save();
-    const levitate = Math.sin(this.idleTime * 3 + 1.5) * 6;
-    const py = floorY - 20 + levitate;
+    const levitate = Math.sin(this.idleTime * 3 + 1.5) * 6 * s;
+    const py = floorY - Math.round(20 * s) + levitate;
 
     ctx.translate(x, py);
+    ctx.scale(s, s);
 
     // Opponent Robes
     ctx.fillStyle = opp.robeColor;

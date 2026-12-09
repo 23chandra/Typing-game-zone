@@ -2,6 +2,7 @@
 // Footer following DESIGN.md 4-column specification with Curated Themes & Language bar
 import { TYPING_THEMES } from '../lib/typingThemes';
 import { SUPPORTED_LANGUAGES } from '../lib/i18n';
+import { ALL_GAMES } from '../lib/games/gameRegistry';
 import SiteLogo from './SiteLogo.astro';
 
 const popularThemes = TYPING_THEMES.slice(0, 8);
@@ -150,33 +151,18 @@ const popularThemes = TYPING_THEMES.slice(0, 8);
         <a href="/arcade" class="text-[11px] text-link hover:underline font-mono">Explore All 21 Games →</a>
       </div>
       <div class="flex flex-wrap gap-x-3 gap-y-1.5 text-xs text-body font-mono">
-        <a href="/game/type-defender" class="hover:text-ink transition hover:underline">Type Defender</a>
-        <span class="text-mute opacity-50">•</span>
-        <a href="/game/type-invaders" class="hover:text-ink transition hover:underline">Type Invaders</a>
-        <span class="text-mute opacity-50">•</span>
-        <a href="/game/typing-hero" class="hover:text-ink transition hover:underline">Typing Hero</a>
-        <span class="text-mute opacity-50">•</span>
-        <a href="/game/typing-racer" class="hover:text-ink transition hover:underline">Typing Racer</a>
-        <span class="text-mute opacity-50">•</span>
-        <a href="/game/key-master" class="hover:text-ink transition hover:underline">Key Master 3D</a>
-        <span class="text-mute opacity-50">•</span>
-        <a href="/game/type-attack" class="hover:text-ink transition hover:underline">Type Attack</a>
-        <span class="text-mute opacity-50">•</span>
-        <a href="/game/word-slicer" class="hover:text-ink transition hover:underline">Word Slicer</a>
-        <span class="text-mute opacity-50">•</span>
-        <a href="/game/type-fighter" class="hover:text-ink transition hover:underline">Type Fighter</a>
-        <span class="text-mute opacity-50">•</span>
-        <a href="/game/nitro-typer" class="hover:text-ink transition hover:underline">Nitro Typer</a>
-        <span class="text-mute opacity-50">•</span>
-        <a href="/game/ghost-typer" class="hover:text-ink transition hover:underline">Ghost Typer</a>
-        <span class="text-mute opacity-50">•</span>
-        <a href="/game/typing-royale" class="hover:text-ink transition hover:underline">Typing Royale</a>
-        <span class="text-mute opacity-50">•</span>
-        <a href="/game/meteor-type" class="hover:text-ink transition hover:underline">Meteor Type</a>
-        <span class="text-mute opacity-50">•</span>
-        <a href="/game/space-type" class="hover:text-ink transition hover:underline">Space Type</a>
-        <span class="text-mute opacity-50">•</span>
-        <a href="/game/matrix-type" class="hover:text-ink transition hover:underline">Matrix Type</a>
+        {ALL_GAMES.map((game, index) => (
+          <>
+            {index > 0 && <span class="text-mute opacity-50">•</span>}
+            <a
+              href={`/game/${game.id}`}
+              class="hover:text-ink transition hover:underline"
+              data-i18n={`game.${game.id}.title`}
+            >
+              {game.title}
+            </a>
+          </>
+        ))}
       </div>
     </div>
 
