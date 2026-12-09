@@ -6,7 +6,7 @@
 <div
   id="speedtest-root"
   class="speedtest-widget-root w-full max-w-5xl mx-auto rounded-3xl p-4 sm:p-8 font-mono transition-colors duration-300 relative select-none"
-  style="--mt-bg: #323437; --mt-main: #e2b714; --mt-caret: #e2b714; --mt-sub: #646669; --mt-sub-alt: #2c2e31; --mt-text: #d1d0c5; --mt-error: #ca4754; --mt-error-extra: #7e2a33; background-color: var(--mt-bg); color: var(--mt-text);"
+  style="--mt-bg: #282a36; --mt-main: #bd93f9; --mt-caret: #bd93f9; --mt-sub: #6272a4; --mt-sub-alt: #21222c; --mt-text: #f8f8f2; --mt-error: #ff5555; --mt-error-extra: #8b0000; background-color: var(--mt-bg); color: var(--mt-text);"
 >
   <!-- Ambient backdrop soft glow based on main theme color -->
   <div class="absolute -top-32 left-1/2 -translate-x-1/2 w-96 h-96 rounded-full opacity-10 blur-3xl pointer-events-none transition-all duration-500" style="background-color: var(--mt-main);"></div>
@@ -288,7 +288,7 @@
           id="mt-ghost-caret"
           class="absolute top-0 left-0 transition-all duration-100 ease-linear pointer-events-none z-10 hidden flex-col items-center"
         >
-          <div class="h-7 w-0.5 rounded-full" style="background-color: var(--site-primary, #e2b714); box-shadow: 0 0 10px var(--site-primary, #e2b714);"></div>
+          <div class="h-7 w-0.5 rounded-full" style="background-color: var(--site-primary, #bd93f9); box-shadow: 0 0 10px var(--site-primary, #bd93f9);"></div>
           <span id="mt-ghost-tag" class="text-[9px] font-mono font-bold px-1.5 py-0.5 rounded-full absolute -top-4 whitespace-nowrap shadow-md" style="background-color: var(--mt-sub-alt); color: var(--mt-main);">👻 60</span>
         </div>
         <!-- Words injected dynamically via JavaScript -->
@@ -892,7 +892,7 @@
     if (!wordsViewport || !wordsWrapper || !inputEl) return;
 
     // 3. State Management
-    let currentTheme: TypingTheme = getThemeById(localStorage.getItem('typing_theme') || 'serika_dark');
+    let currentTheme: TypingTheme = getThemeById(localStorage.getItem('typing_theme') || 'dracula');
     let mode: 'time' | 'words' | 'quote' | 'zen' | 'custom' = 'time';
     let subOption: number = 30; // default 30s
     let quoteLength: 'all' | 'short' | 'medium' | 'long' | 'thicc' = 'all';

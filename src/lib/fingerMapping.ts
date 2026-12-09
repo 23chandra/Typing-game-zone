@@ -23,33 +23,33 @@ export interface FingerQuadrantInfo {
 // Unified Quadrant Design System Colors (Dynamically synchronizes with active website theme)
 export const QUADRANT_COLORS = {
   pinky: {
-    primary: 'color-mix(in srgb, var(--mt-main, #e2b714) 35%, var(--mt-text, #d1d0c5) 65%)',
-    tint: 'color-mix(in srgb, var(--mt-main, #e2b714) 14%, transparent)',
-    border: 'color-mix(in srgb, var(--mt-main, #e2b714) 40%, transparent)',
+    primary: 'color-mix(in srgb, var(--mt-main, #bd93f9) 35%, var(--mt-text, #f8f8f2) 65%)',
+    tint: 'color-mix(in srgb, var(--mt-main, #bd93f9) 14%, transparent)',
+    border: 'color-mix(in srgb, var(--mt-main, #bd93f9) 40%, transparent)',
     name: 'Pinky Quadrant'
   },
   ring: {
-    primary: 'color-mix(in srgb, var(--mt-main, #e2b714) 45%, var(--mt-sub, #646669))',
-    tint: 'color-mix(in srgb, var(--mt-main, #e2b714) 14%, transparent)',
-    border: 'color-mix(in srgb, var(--mt-main, #e2b714) 40%, transparent)',
+    primary: 'color-mix(in srgb, var(--mt-main, #bd93f9) 45%, var(--mt-sub, #6272a4))',
+    tint: 'color-mix(in srgb, var(--mt-main, #bd93f9) 14%, transparent)',
+    border: 'color-mix(in srgb, var(--mt-main, #bd93f9) 40%, transparent)',
     name: 'Ring Quadrant'
   },
   middle: {
-    primary: 'color-mix(in srgb, var(--mt-main, #e2b714) 75%, var(--mt-text, #d1d0c5))',
-    tint: 'color-mix(in srgb, var(--mt-main, #e2b714) 18%, transparent)',
-    border: 'color-mix(in srgb, var(--mt-main, #e2b714) 45%, transparent)',
+    primary: 'color-mix(in srgb, var(--mt-main, #bd93f9) 75%, var(--mt-text, #f8f8f2))',
+    tint: 'color-mix(in srgb, var(--mt-main, #bd93f9) 18%, transparent)',
+    border: 'color-mix(in srgb, var(--mt-main, #bd93f9) 45%, transparent)',
     name: 'Middle Quadrant'
   },
   index: {
-    primary: 'var(--mt-main, #e2b714)',
-    tint: 'color-mix(in srgb, var(--mt-main, #e2b714) 22%, transparent)',
-    border: 'color-mix(in srgb, var(--mt-main, #e2b714) 55%, transparent)',
+    primary: 'var(--mt-main, #bd93f9)',
+    tint: 'color-mix(in srgb, var(--mt-main, #bd93f9) 22%, transparent)',
+    border: 'color-mix(in srgb, var(--mt-main, #bd93f9) 55%, transparent)',
     name: 'Index Quadrant'
   },
   thumb: {
-    primary: 'var(--mt-caret, var(--mt-main, #e2b714))',
-    tint: 'color-mix(in srgb, var(--mt-main, #e2b714) 14%, transparent)',
-    border: 'color-mix(in srgb, var(--mt-main, #e2b714) 40%, transparent)',
+    primary: 'var(--mt-caret, var(--mt-main, #bd93f9))',
+    tint: 'color-mix(in srgb, var(--mt-main, #bd93f9) 14%, transparent)',
+    border: 'color-mix(in srgb, var(--mt-main, #bd93f9) 40%, transparent)',
     name: 'Thumb Zone'
   }
 } as const;

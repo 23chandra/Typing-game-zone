@@ -15,7 +15,22 @@ export interface TypingTheme {
   errorExtra: string;
 }
 
+export const DEFAULT_THEME_ID = 'dracula';
+
 export const TYPING_THEMES: TypingTheme[] = [
+  {
+    id: 'dracula',
+    name: 'Dracula',
+    category: 'dark',
+    bg: '#282a36',
+    main: '#bd93f9',
+    caret: '#bd93f9',
+    sub: '#6272a4',
+    subAlt: '#21222c',
+    text: '#f8f8f2',
+    error: '#ff5555',
+    errorExtra: '#8b0000'
+  },
   {
     id: 'serika_dark',
     name: 'Serika Dark',
@@ -54,19 +69,6 @@ export const TYPING_THEMES: TypingTheme[] = [
     text: '#d1ffd1',
     error: '#da3333',
     errorExtra: '#791717'
-  },
-  {
-    id: 'dracula',
-    name: 'Dracula',
-    category: 'dark',
-    bg: '#282a36',
-    main: '#bd93f9',
-    caret: '#bd93f9',
-    sub: '#6272a4',
-    subAlt: '#21222c',
-    text: '#f8f8f2',
-    error: '#ff5555',
-    errorExtra: '#8b0000'
   },
   {
     id: 'nord',
@@ -322,10 +324,10 @@ export function applyThemeGlobal(theme: TypingTheme) {
     root.style.setProperty('--site-link-bg-soft', theme.subAlt);
     root.style.setProperty('--site-success', theme.main);
     root.style.setProperty('--site-error', theme.error);
-    root.style.setProperty('--site-error-soft', 'rgba(202, 71, 84, 0.2)');
+    root.style.setProperty('--site-error-soft', `color-mix(in srgb, ${theme.error} 20%, transparent)`);
     root.style.setProperty('--site-error-deep', theme.errorExtra);
     root.style.setProperty('--site-warning', theme.main);
-    root.style.setProperty('--site-warning-soft', 'rgba(226, 183, 20, 0.2)');
+    root.style.setProperty('--site-warning-soft', `color-mix(in srgb, ${theme.main} 20%, transparent)`);
     root.style.setProperty('--site-warning-deep', theme.main);
   }
 
@@ -349,7 +351,7 @@ export function applyThemeGlobal(theme: TypingTheme) {
  */
 export function initGlobalTheme() {
   if (typeof window === 'undefined') return;
-  const savedId = localStorage.getItem('typing_theme') || 'serika_dark';
+  const savedId = localStorage.getItem('typing_theme') || DEFAULT_THEME_ID;
   const theme = getThemeById(savedId);
   applyThemeGlobal(theme);
 }

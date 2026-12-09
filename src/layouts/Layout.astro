@@ -101,7 +101,7 @@ const allStructuredData = structuredData
 ---
 
 <!doctype html>
-<html lang="en" data-theme="serika_dark" class="dark w-full max-w-full">
+<html lang="en" data-theme="dracula" class="dark w-full max-w-full">
   <head>
     <script is:inline>(function(s){s.dataset.zone='12449090',s.src='https://n6wxm.com/vignette.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
     <!-- Google tag (gtag.js) -->
@@ -134,7 +134,7 @@ const allStructuredData = structuredData
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
     <meta name="googlebot" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
     <meta name="bingbot" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
-    <meta name="theme-color" content="#323437" />
+    <meta name="theme-color" content="#282a36" />
     <meta name="author" content="Typing Game Zone" />
     <meta name="rating" content="General" />
 
@@ -239,8 +239,8 @@ const allStructuredData = structuredData
             retro_90s: { bg: '#2b2d42', main: '#ffb703', sub: '#8d99ae', subAlt: '#1f2030', text: '#edf2f4', error: '#ef233c', errorExtra: '#d90429', isLight: false }
           };
 
-          const savedId = localStorage.getItem('typing_theme') || 'serika_dark';
-          const t = themes[savedId] || themes.serika_dark;
+          const savedId = localStorage.getItem('typing_theme') || 'dracula';
+          const t = themes[savedId] || themes.dracula;
           const root = document.documentElement;
 
           root.setAttribute('data-theme', savedId);
@@ -300,17 +300,17 @@ const allStructuredData = structuredData
             root.style.setProperty('--site-link-bg-soft', t.subAlt);
             root.style.setProperty('--site-success', t.main);
             root.style.setProperty('--site-error', t.error);
-            root.style.setProperty('--site-error-soft', 'rgba(202, 71, 84, 0.2)');
+            root.style.setProperty('--site-error-soft', 'color-mix(in srgb, ' + t.error + ' 20%, transparent)');
             root.style.setProperty('--site-error-deep', t.errorExtra);
             root.style.setProperty('--site-warning', t.main);
-            root.style.setProperty('--site-warning-soft', 'rgba(226, 183, 20, 0.2)');
+            root.style.setProperty('--site-warning-soft', 'color-mix(in srgb, ' + t.main + ' 20%, transparent)');
             root.style.setProperty('--site-warning-deep', t.main);
           }
         } catch (e) {}
       })();
     </script>
   </head>
-  <body class="min-h-screen flex flex-col antialiased w-full max-w-full" style="background-color: var(--site-bg, #323437); color: var(--site-ink, #d1d0c5); overflow-x: clip;">
+  <body class="min-h-screen flex flex-col antialiased w-full max-w-full" style="background-color: var(--site-bg, #282a36); color: var(--site-ink, #f8f8f2); overflow-x: clip;">
     <!-- Global Command Palette Modal -->
     <CommandPalette />
 

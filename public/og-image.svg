@@ -6,12 +6,12 @@
       <stop offset="100%" stop-color="#12101a" />
     </linearGradient>
     <linearGradient id="accent-grad" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#e2b714" />
-      <stop offset="50%" stop-color="#f66e0d" />
-      <stop offset="100%" stop-color="#f44c7f" />
+      <stop offset="0%" stop-color="#bd93f9" />
+      <stop offset="50%" stop-color="#ff79c6" />
+      <stop offset="100%" stop-color="#8be9fd" />
     </linearGradient>
     <radialGradient id="glow" cx="50%" cy="30%" r="60%">
-      <stop offset="0%" stop-color="#e2b714" stop-opacity="0.18" />
+      <stop offset="0%" stop-color="#bd93f9" stop-opacity="0.18" />
       <stop offset="100%" stop-color="#000000" stop-opacity="0" />
     </radialGradient>
     <filter id="shadow" x="-10%" y="-10%" width="120%" height="120%">
@@ -44,7 +44,7 @@
   <g transform="translate(100, 110)">
     <rect width="360" height="42" rx="21" fill="#2d293f" stroke="#4e486b" stroke-width="1.5" />
     <circle cx="24" cy="21" r="7" fill="#10b981" />
-    <text x="44" y="27" font-family="'JetBrains Mono', 'Geist Mono', monospace, sans-serif" font-size="14" font-weight="700" fill="#e2b714" letter-spacing="1.5">
+    <text x="44" y="27" font-family="'JetBrains Mono', 'Geist Mono', monospace, sans-serif" font-size="14" font-weight="700" fill="#bd93f9" letter-spacing="1.5">
       21 FREE 2D TYPING GAMES • SPEED TEST
     </text>
   </g>
@@ -83,6 +83,6 @@
 
     <!-- Pill 4 -->
     <rect x="705" y="0" width="235" height="50" rx="14" fill="#29253b" stroke="#484260" stroke-width="1" />
-    <text x="725" y="31" font-family="'Inter', sans-serif" font-size="15" font-weight="600" fill="#e2b714">🌐 100% Free to Play</text>
+    <text x="725" y="31" font-family="'Inter', sans-serif" font-size="15" font-weight="600" fill="#bd93f9">🌐 100% Free to Play</text>
   </g>
 </svg>

@@ -6,17 +6,17 @@
 <div
   id="practice-lab-root"
   class="w-full max-w-5xl mx-auto rounded-3xl p-4 sm:p-8 font-mono transition-colors duration-300 relative select-none border border-hairline shadow-level-3"
-  style="background-color: var(--mt-bg, var(--site-canvas-soft, #323437)); color: var(--mt-text, var(--site-ink, #d1d0c5));"
+  style="background-color: var(--mt-bg, var(--site-canvas-soft, #282a36)); color: var(--mt-text, var(--site-ink, #f8f8f2));"
 >
   <!-- Top Drill Selector & Controls Bar -->
   <div
     id="prac-top-controls"
     class="flex flex-wrap items-center justify-between gap-3 rounded-2xl p-2 sm:p-2.5 text-xs font-semibold select-none border border-hairline shadow-sm mb-6 transition-colors"
-    style="background-color: var(--mt-sub-alt, var(--site-canvas, #2c2e31)); color: var(--mt-sub, var(--site-mute, #646669));"
+    style="background-color: var(--mt-sub-alt, var(--site-canvas, #21222c)); color: var(--mt-sub, var(--site-mute, #6272a4));"
   >
     <!-- Left: Drill Categories (Scrollable on mobile) -->
     <div class="flex items-center gap-1 overflow-x-auto no-scrollbar max-w-full pb-1 py-0.5 flex-1 min-w-0" id="prac-categories-bar">
-      <button type="button" data-drill="homeRow" class="prac-cat-btn active flex items-center gap-1 rounded-xl px-2.5 py-1.5 font-bold transition cursor-pointer whitespace-nowrap flex-shrink-0" style="background-color: var(--mt-main, var(--site-primary, #e2b714)); color: var(--site-on-primary, var(--mt-bg, #323437));">
+      <button type="button" data-drill="homeRow" class="prac-cat-btn active flex items-center gap-1 rounded-xl px-2.5 py-1.5 font-bold transition cursor-pointer whitespace-nowrap flex-shrink-0" style="background-color: var(--mt-main, var(--site-primary, #bd93f9)); color: var(--site-on-primary, var(--mt-bg, #282a36));">
         <span>🏠</span>
         <span>Home Row</span>
       </button>
@@ -44,23 +44,23 @@
         <span>⚡</span>
         <span>N-Grams</span>
       </button>
-      <button type="button" data-drill="pinkyDrills" class="prac-cat-btn flex items-center gap-1 rounded-xl px-2.5 py-1.5 font-bold transition cursor-pointer hover:text-ink opacity-75 hover:opacity-100 whitespace-nowrap flex-shrink-0" style="color: color-mix(in srgb, var(--mt-main, #e2b714) 35%, var(--mt-text, #d1d0c5) 65%);">
+      <button type="button" data-drill="pinkyDrills" class="prac-cat-btn flex items-center gap-1 rounded-xl px-2.5 py-1.5 font-bold transition cursor-pointer hover:text-ink opacity-75 hover:opacity-100 whitespace-nowrap flex-shrink-0" style="color: color-mix(in srgb, var(--mt-main, #bd93f9) 35%, var(--mt-text, #f8f8f2) 65%);">
         <span>🌸</span>
         <span>Pinky</span>
       </button>
-      <button type="button" data-drill="ringDrills" class="prac-cat-btn flex items-center gap-1 rounded-xl px-2.5 py-1.5 font-bold transition cursor-pointer hover:text-ink opacity-75 hover:opacity-100 whitespace-nowrap flex-shrink-0" style="color: color-mix(in srgb, var(--mt-main, #e2b714) 45%, var(--mt-sub, #646669));">
+      <button type="button" data-drill="ringDrills" class="prac-cat-btn flex items-center gap-1 rounded-xl px-2.5 py-1.5 font-bold transition cursor-pointer hover:text-ink opacity-75 hover:opacity-100 whitespace-nowrap flex-shrink-0" style="color: color-mix(in srgb, var(--mt-main, #bd93f9) 45%, var(--mt-sub, #6272a4));">
         <span>🔮</span>
         <span>Ring</span>
       </button>
-      <button type="button" data-drill="middleDrills" class="prac-cat-btn flex items-center gap-1 rounded-xl px-2.5 py-1.5 font-bold transition cursor-pointer hover:text-ink opacity-75 hover:opacity-100 whitespace-nowrap flex-shrink-0" style="color: color-mix(in srgb, var(--mt-main, #e2b714) 75%, var(--mt-text, #d1d0c5));">
+      <button type="button" data-drill="middleDrills" class="prac-cat-btn flex items-center gap-1 rounded-xl px-2.5 py-1.5 font-bold transition cursor-pointer hover:text-ink opacity-75 hover:opacity-100 whitespace-nowrap flex-shrink-0" style="color: color-mix(in srgb, var(--mt-main, #bd93f9) 75%, var(--mt-text, #f8f8f2));">
         <span>💎</span>
         <span>Middle</span>
       </button>
-      <button type="button" data-drill="indexDrills" class="prac-cat-btn flex items-center gap-1 rounded-xl px-2.5 py-1.5 font-bold transition cursor-pointer hover:text-ink opacity-75 hover:opacity-100 whitespace-nowrap flex-shrink-0" style="color: var(--mt-main, #10b981);">
+      <button type="button" data-drill="indexDrills" class="prac-cat-btn flex items-center gap-1 rounded-xl px-2.5 py-1.5 font-bold transition cursor-pointer hover:text-ink opacity-75 hover:opacity-100 whitespace-nowrap flex-shrink-0" style="color: var(--mt-main, #bd93f9);">
         <span>🌿</span>
         <span>Index</span>
       </button>
-      <button type="button" data-drill="thumbDrills" class="prac-cat-btn flex items-center gap-1 rounded-xl px-2.5 py-1.5 font-bold transition cursor-pointer hover:text-ink opacity-75 hover:opacity-100 whitespace-nowrap flex-shrink-0" style="color: var(--mt-caret, var(--mt-main, #e2b714));">
+      <button type="button" data-drill="thumbDrills" class="prac-cat-btn flex items-center gap-1 rounded-xl px-2.5 py-1.5 font-bold transition cursor-pointer hover:text-ink opacity-75 hover:opacity-100 whitespace-nowrap flex-shrink-0" style="color: var(--mt-caret, var(--mt-main, #bd93f9));">
         <span>⚡</span>
         <span>Thumbs</span>
       </button>
@@ -74,9 +74,9 @@
     <div class="flex items-center gap-2 flex-shrink-0">
 
       <!-- Drill Length Toggle -->
-      <div class="flex items-center gap-1 rounded-xl p-0.5 border border-hairline" style="background-color: var(--mt-bg, var(--site-canvas, #2c2e31));">
+      <div class="flex items-center gap-1 rounded-xl p-0.5 border border-hairline" style="background-color: var(--mt-bg, var(--site-canvas, #21222c));">
         <button type="button" data-count="10" class="prac-count-btn px-2 py-1 rounded-lg transition cursor-pointer text-[11px] opacity-75 hover:opacity-100">10w</button>
-        <button type="button" data-count="20" class="prac-count-btn active px-2 py-1 rounded-lg font-bold transition cursor-pointer text-[11px]" style="background-color: var(--mt-main, var(--site-primary, #e2b714)); color: var(--site-on-primary, var(--mt-bg, #323437));">20w</button>
+        <button type="button" data-count="20" class="prac-count-btn active px-2 py-1 rounded-lg font-bold transition cursor-pointer text-[11px]" style="background-color: var(--mt-main, var(--site-primary, #bd93f9)); color: var(--site-on-primary, var(--mt-bg, #282a36));">20w</button>
         <button type="button" data-count="40" class="prac-count-btn px-2 py-1 rounded-lg transition cursor-pointer text-[11px] opacity-75 hover:opacity-100">40w</button>
       </div>
 
@@ -86,7 +86,7 @@
           type="button"
           id="prac-lang-btn"
           class="flex items-center gap-1 rounded-xl border border-hairline px-2.5 py-1.5 text-xs font-mono font-medium transition cursor-pointer hover:bg-canvas"
-          style="background-color: var(--mt-bg, var(--site-canvas, #2c2e31)); color: var(--mt-text, var(--site-ink, #d1d0c5));"
+          style="background-color: var(--mt-bg, var(--site-canvas, #21222c)); color: var(--mt-text, var(--site-ink, #f8f8f2));"
           title="Select Practice Language & Script"
         >
           <span id="prac-lang-flag">🌐</span>
@@ -99,7 +99,7 @@
         <div
           id="prac-lang-menu"
           class="absolute right-0 top-full mt-1 hidden min-w-48 rounded-xl border border-hairline p-1.5 shadow-2xl z-50 text-xs font-mono max-h-72 overflow-y-auto"
-          style="background-color: var(--mt-bg, var(--site-canvas, #2c2e31));"
+          style="background-color: var(--mt-bg, var(--site-canvas, #21222c));"
         >
           <button type="button" data-prac-lang="en" class="prac-lang-opt flex w-full items-center justify-between rounded-lg px-2.5 py-1.5 text-left transition hover:text-[var(--mt-main)] active font-bold">
             <span>🇺🇸 English (ANSI)</span>
@@ -169,12 +169,12 @@
       </div>
 
       <!-- Script Mode Toggle (Native Script vs Latin / Romaji) -->
-      <div id="prac-script-toggle-wrapper" class="flex items-center gap-1 rounded-xl p-0.5 border border-hairline hidden" style="background-color: var(--mt-bg, var(--site-canvas, #2c2e31));">
+      <div id="prac-script-toggle-wrapper" class="flex items-center gap-1 rounded-xl p-0.5 border border-hairline hidden" style="background-color: var(--mt-bg, var(--site-canvas, #21222c));">
         <button
           type="button"
           id="prac-script-native-btn"
           class="px-2 py-0.5 rounded-lg text-[11px] font-bold transition-all cursor-pointer"
-          style="background-color: var(--mt-main, #e2b714); color: var(--mt-bg, #323437);"
+          style="background-color: var(--mt-main, #bd93f9); color: var(--mt-bg, #282a36);"
           title="Practice in Native Script with Phonetic Engine"
         >
           <span>🔤 Native</span>
@@ -195,7 +195,7 @@
           type="button"
           id="prac-metronome-btn"
           class="flex items-center gap-1 rounded-xl border border-hairline px-2.5 py-1.5 text-xs font-mono font-medium transition cursor-pointer hover:bg-canvas"
-          style="background-color: var(--mt-bg, var(--site-canvas, #2c2e31)); color: var(--mt-text, var(--site-ink, #d1d0c5));"
+          style="background-color: var(--mt-bg, var(--site-canvas, #21222c)); color: var(--mt-text, var(--site-ink, #f8f8f2));"
           title="Metronome Typing Cadence Guide"
         >
           <span>⏱️</span>
@@ -205,7 +205,7 @@
         <div
           id="prac-metronome-menu"
           class="absolute right-0 mt-1 hidden min-w-32 rounded-xl border border-hairline p-1 shadow-xl z-50 text-xs font-mono"
-          style="background-color: var(--mt-bg, var(--site-canvas, #2c2e31));"
+          style="background-color: var(--mt-bg, var(--site-canvas, #21222c));"
         >
           <button type="button" data-bpm="0" class="prac-bpm-opt flex w-full items-center justify-between rounded-lg px-2.5 py-1.5 text-left transition hover:bg-canvas-soft active font-bold">
             <span>OFF</span>
@@ -239,20 +239,20 @@
     <div class="flex items-center justify-between mb-3 px-1 text-xs select-none">
       <div class="flex items-center gap-4">
         <div>
-          <span class="text-mute uppercase text-[10px] block" style="color: var(--mt-sub, #646669);">Progress</span>
-          <span id="prac-live-progress" class="font-bold text-sm" style="color: var(--mt-text, #d1d0c5);">0 / 20</span>
+          <span class="text-mute uppercase text-[10px] block" style="color: var(--mt-sub, #6272a4);">Progress</span>
+          <span id="prac-live-progress" class="font-bold text-sm" style="color: var(--mt-text, #f8f8f2);">0 / 20</span>
         </div>
         <div>
-          <span class="text-mute uppercase text-[10px] block" style="color: var(--mt-sub, #646669);">Live WPM</span>
-          <span id="prac-live-wpm" class="font-bold text-sm" style="color: var(--mt-main, var(--site-primary, #e2b714));">0</span>
+          <span class="text-mute uppercase text-[10px] block" style="color: var(--mt-sub, #6272a4);">Live WPM</span>
+          <span id="prac-live-wpm" class="font-bold text-sm" style="color: var(--mt-main, var(--site-primary, #bd93f9));">0</span>
         </div>
         <div>
-          <span class="text-mute uppercase text-[10px] block" style="color: var(--mt-sub, #646669);">Accuracy</span>
-          <span id="prac-live-acc" class="font-bold text-sm" style="color: var(--mt-text, #d1d0c5);">100%</span>
+          <span class="text-mute uppercase text-[10px] block" style="color: var(--mt-sub, #6272a4);">Accuracy</span>
+          <span id="prac-live-acc" class="font-bold text-sm" style="color: var(--mt-text, #f8f8f2);">100%</span>
         </div>
         <div>
-          <span class="text-mute uppercase text-[10px] block" style="color: var(--mt-sub, #646669);">Streak</span>
-          <span class="font-bold text-sm flex items-center gap-0.5" style="color: var(--mt-main, #e2b714);">
+          <span class="text-mute uppercase text-[10px] block" style="color: var(--mt-sub, #6272a4);">Streak</span>
+          <span class="font-bold text-sm flex items-center gap-0.5" style="color: var(--mt-main, #bd93f9);">
             <span>🔥</span>
             <span id="prac-live-streak">0</span>
           </span>
@@ -261,7 +261,7 @@
 
       <div class="flex items-center gap-2">
         <!-- Phonetic Badge -->
-        <div id="prac-phonetic-badge" class="hidden items-center gap-1 px-2.5 py-1 rounded-full text-xs font-mono border border-hairline" style="background-color: var(--mt-sub-alt, #2c2e31); color: var(--mt-main, #e2b714);">
+        <div id="prac-phonetic-badge" class="hidden items-center gap-1 px-2.5 py-1 rounded-full text-xs font-mono border border-hairline" style="background-color: var(--mt-sub-alt, #21222c); color: var(--mt-main, #bd93f9);">
           <span>✨ Phonetic Typing: Active</span>
         </div>
 
@@ -270,7 +270,7 @@
           type="button"
           id="prac-restart-btn"
           class="flex items-center gap-1.5 rounded-xl border border-hairline px-3 py-1.5 text-xs font-bold transition hover:opacity-100 opacity-80 cursor-pointer"
-          style="background-color: var(--mt-sub-alt, #2c2e31); color: var(--mt-text, #d1d0c5);"
+          style="background-color: var(--mt-sub-alt, #21222c); color: var(--mt-text, #f8f8f2);"
           title="Restart Drill (Tab)"
         >
           <span>⟲</span>
@@ -283,7 +283,7 @@
     <div
       id="prac-words-viewport"
       class="relative h-32 sm:h-36 overflow-hidden rounded-2xl p-4 sm:p-6 text-xl sm:text-2xl leading-[1.8] tracking-wide cursor-text select-none border border-hairline transition-all shadow-inner"
-      style="background-color: var(--mt-sub-alt, #2c2e31); border-color: var(--site-hairline); -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; text-rendering: optimizeLegibility;"
+      style="background-color: var(--mt-sub-alt, #21222c); border-color: var(--site-hairline); -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; text-rendering: optimizeLegibility;"
     >
       <div
         id="prac-words-wrapper"
@@ -294,7 +294,7 @@
         <div
           id="prac-caret"
           class="absolute top-0 left-0 transition-all duration-75 ease-out pointer-events-none z-20 opacity-0"
-          style="background-color: var(--mt-caret, var(--mt-main, #e2b714)); width: 3px; border-radius: 9999px; will-change: transform; transform: translate3d(0, 0, 0);"
+          style="background-color: var(--mt-caret, var(--mt-main, #bd93f9)); width: 3px; border-radius: 9999px; will-change: transform; transform: translate3d(0, 0, 0);"
         ></div>
       </div>
 
@@ -317,7 +317,7 @@
         class="absolute inset-0 flex items-center justify-center backdrop-blur-xs transition-opacity duration-200 cursor-pointer z-30 hidden"
         style="background-color: rgba(0, 0, 0, 0.45);"
       >
-        <div class="flex items-center gap-2 rounded-full px-5 py-2 shadow-2xl border border-hairline text-xs font-semibold animate-pulse" style="background-color: var(--mt-bg, #323437); color: var(--mt-text, #d1d0c5);">
+        <div class="flex items-center gap-2 rounded-full px-5 py-2 shadow-2xl border border-hairline text-xs font-semibold animate-pulse" style="background-color: var(--mt-bg, #282a36); color: var(--mt-text, #f8f8f2);">
           <span>🔒 Click or press any key to focus practice</span>
         </div>
       </div>
@@ -328,21 +328,21 @@
   <div
     id="prac-instructor-ribbon"
     class="rounded-2xl p-3.5 mb-6 border border-hairline flex flex-col sm:flex-row items-center justify-between gap-3 font-mono text-xs shadow-sm transition-all"
-    style="background-color: var(--mt-sub-alt, #2c2e31);"
+    style="background-color: var(--mt-sub-alt, #21222c);"
   >
     <div class="flex items-center gap-3">
-      <div id="prac-finger-dot" class="h-4 w-4 rounded-full border border-black/30 shadow-md animate-pulse" style="background-color: var(--mt-main, #e2b714);"></div>
+      <div id="prac-finger-dot" class="h-4 w-4 rounded-full border border-black/30 shadow-md animate-pulse" style="background-color: var(--mt-main, #bd93f9);"></div>
       <div class="flex flex-col">
-        <span class="text-[10px] text-mute uppercase tracking-wider font-semibold" style="color: var(--mt-sub, #646669);">Live Finger Guidance:</span>
-        <span id="prac-finger-instruction" class="font-bold text-sm" style="color: var(--mt-text, #d1d0c5);">👉 Rest Index Fingers on [F] & [J] Tactile Bumps</span>
+        <span class="text-[10px] text-mute uppercase tracking-wider font-semibold" style="color: var(--mt-sub, #6272a4);">Live Finger Guidance:</span>
+        <span id="prac-finger-instruction" class="font-bold text-sm" style="color: var(--mt-text, #f8f8f2);">👉 Rest Index Fingers on [F] & [J] Tactile Bumps</span>
       </div>
     </div>
 
     <!-- Hand & Quadrant Zone Badge -->
-    <div id="prac-hand-badge" class="flex items-center gap-2 px-3.5 py-1 rounded-full text-xs font-bold border border-hairline shadow-sm" style="background-color: var(--mt-bg, #323437);">
-      <span id="prac-hand-side" style="color: var(--mt-text, #d1d0c5);">Left Hand</span>
+    <div id="prac-hand-badge" class="flex items-center gap-2 px-3.5 py-1 rounded-full text-xs font-bold border border-hairline shadow-sm" style="background-color: var(--mt-bg, #282a36);">
+      <span id="prac-hand-side" style="color: var(--mt-text, #f8f8f2);">Left Hand</span>
       <span>•</span>
-      <span id="prac-hand-finger" style="color: var(--mt-main, #e2b714);">Index Quadrant</span>
+      <span id="prac-hand-finger" style="color: var(--mt-main, #bd93f9);">Index Quadrant</span>
     </div>
   </div>
 
@@ -350,7 +350,7 @@
   <div
     id="prac-keyboard-card"
     class="rounded-3xl border border-hairline p-3 sm:p-6 shadow-level-2 select-none overflow-x-auto smooth-scroll-x transition-colors"
-    style="background-color: var(--mt-sub-alt, #2c2e31);"
+    style="background-color: var(--mt-sub-alt, #21222c);"
   >
     
     <!-- Top Legend & Appearance Controls Bar -->
@@ -358,64 +358,64 @@
       
       <!-- Top Left: Title & 5 Quadrant Filter Chips (100% Theme Dynamic) -->
       <div class="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-3 w-full sm:w-auto">
-        <span class="font-bold uppercase tracking-wider text-xs whitespace-nowrap" style="color: var(--mt-text, #d1d0c5);">⌨️ Focus:</span>
+        <span class="font-bold uppercase tracking-wider text-xs whitespace-nowrap" style="color: var(--mt-text, #f8f8f2);">⌨️ Focus:</span>
 
         <div class="flex items-center gap-1.5 sm:gap-2 overflow-x-auto no-scrollbar max-w-full pb-0.5" id="prac-quad-filters-wrapper">
           <button
             type="button"
             data-filter-quadrant="pinkyDrills"
             class="prac-quad-filter flex items-center gap-1.5 px-2.5 py-1 rounded-xl border transition hover:scale-105 cursor-pointer font-bold text-[10px] sm:text-[11px] shadow-sm whitespace-nowrap flex-shrink-0"
-            style="background-color: var(--mt-bg, #323437); border-color: var(--site-hairline); border-left: 3.5px solid color-mix(in srgb, var(--mt-main, #e2b714) 35%, var(--mt-text, #d1d0c5) 65%); color: color-mix(in srgb, var(--mt-main, #e2b714) 35%, var(--mt-text, #d1d0c5) 65%);"
+            style="background-color: var(--mt-bg, #282a36); border-color: var(--site-hairline); border-left: 3.5px solid color-mix(in srgb, var(--mt-main, #bd93f9) 35%, var(--mt-text, #f8f8f2) 65%); color: color-mix(in srgb, var(--mt-main, #bd93f9) 35%, var(--mt-text, #f8f8f2) 65%);"
           >
-            <span class="h-2 w-2 rounded-full dot-indicator" style="background-color: color-mix(in srgb, var(--mt-main, #e2b714) 35%, var(--mt-text, #d1d0c5) 65%);"></span>
+            <span class="h-2 w-2 rounded-full dot-indicator" style="background-color: color-mix(in srgb, var(--mt-main, #bd93f9) 35%, var(--mt-text, #f8f8f2) 65%);"></span>
             <span>Pinky</span>
           </button>
           <button
             type="button"
             data-filter-quadrant="ringDrills"
             class="prac-quad-filter flex items-center gap-1.5 px-2.5 py-1 rounded-xl border transition hover:scale-105 cursor-pointer font-bold text-[10px] sm:text-[11px] shadow-sm whitespace-nowrap flex-shrink-0"
-            style="background-color: var(--mt-bg, #323437); border-color: var(--site-hairline); border-left: 3.5px solid color-mix(in srgb, var(--mt-main, #e2b714) 55%, var(--mt-sub, #646669) 45%); color: color-mix(in srgb, var(--mt-main, #e2b714) 55%, var(--mt-sub, #646669) 45%);"
+            style="background-color: var(--mt-bg, #282a36); border-color: var(--site-hairline); border-left: 3.5px solid color-mix(in srgb, var(--mt-main, #bd93f9) 55%, var(--mt-sub, #6272a4) 45%); color: color-mix(in srgb, var(--mt-main, #bd93f9) 55%, var(--mt-sub, #6272a4) 45%);"
           >
-            <span class="h-2 w-2 rounded-full dot-indicator" style="background-color: color-mix(in srgb, var(--mt-main, #e2b714) 55%, var(--mt-sub, #646669) 45%);"></span>
+            <span class="h-2 w-2 rounded-full dot-indicator" style="background-color: color-mix(in srgb, var(--mt-main, #bd93f9) 55%, var(--mt-sub, #6272a4) 45%);"></span>
             <span>Ring</span>
           </button>
           <button
             type="button"
             data-filter-quadrant="middleDrills"
             class="prac-quad-filter flex items-center gap-1.5 px-2.5 py-1 rounded-xl border transition hover:scale-105 cursor-pointer font-bold text-[10px] sm:text-[11px] shadow-sm whitespace-nowrap flex-shrink-0"
-            style="background-color: var(--mt-bg, #323437); border-color: var(--site-hairline); border-left: 3.5px solid color-mix(in srgb, var(--mt-main, #e2b714) 80%, var(--mt-text, #d1d0c5) 20%); color: color-mix(in srgb, var(--mt-main, #e2b714) 80%, var(--mt-text, #d1d0c5) 20%);"
+            style="background-color: var(--mt-bg, #282a36); border-color: var(--site-hairline); border-left: 3.5px solid color-mix(in srgb, var(--mt-main, #bd93f9) 80%, var(--mt-text, #f8f8f2) 20%); color: color-mix(in srgb, var(--mt-main, #bd93f9) 80%, var(--mt-text, #f8f8f2) 20%);"
           >
-            <span class="h-2 w-2 rounded-full dot-indicator" style="background-color: color-mix(in srgb, var(--mt-main, #e2b714) 80%, var(--mt-text, #d1d0c5) 20%);"></span>
+            <span class="h-2 w-2 rounded-full dot-indicator" style="background-color: color-mix(in srgb, var(--mt-main, #bd93f9) 80%, var(--mt-text, #f8f8f2) 20%);"></span>
             <span>Middle</span>
           </button>
           <button
             type="button"
             data-filter-quadrant="indexDrills"
             class="prac-quad-filter flex items-center gap-1.5 px-2.5 py-1 rounded-xl border transition hover:scale-105 cursor-pointer font-bold text-[10px] sm:text-[11px] shadow-sm whitespace-nowrap flex-shrink-0"
-            style="background-color: var(--mt-bg, #323437); border-color: var(--site-hairline); border-left: 3.5px solid var(--mt-main, #e2b714); color: var(--mt-main, #e2b714);"
+            style="background-color: var(--mt-bg, #282a36); border-color: var(--site-hairline); border-left: 3.5px solid var(--mt-main, #bd93f9); color: var(--mt-main, #bd93f9);"
           >
-            <span class="h-2 w-2 rounded-full dot-indicator" style="background-color: var(--mt-main, #e2b714);"></span>
+            <span class="h-2 w-2 rounded-full dot-indicator" style="background-color: var(--mt-main, #bd93f9);"></span>
             <span>Index</span>
           </button>
           <button
             type="button"
             data-filter-quadrant="thumbDrills"
             class="prac-quad-filter flex items-center gap-1.5 px-2.5 py-1 rounded-xl border transition hover:scale-105 cursor-pointer font-bold text-[10px] sm:text-[11px] shadow-sm whitespace-nowrap flex-shrink-0"
-            style="background-color: var(--mt-bg, #323437); border-color: var(--site-hairline); border-left: 3.5px solid var(--mt-caret, var(--mt-main, #e2b714)); color: var(--mt-caret, var(--mt-main, #e2b714));"
+            style="background-color: var(--mt-bg, #282a36); border-color: var(--site-hairline); border-left: 3.5px solid var(--mt-caret, var(--mt-main, #bd93f9)); color: var(--mt-caret, var(--mt-main, #bd93f9));"
           >
-            <span class="h-2 w-2 rounded-full dot-indicator" style="background-color: var(--mt-caret, var(--mt-main, #e2b714));"></span>
+            <span class="h-2 w-2 rounded-full dot-indicator" style="background-color: var(--mt-caret, var(--mt-main, #bd93f9));"></span>
             <span>Thumbs</span>
           </button>
         </div>
       </div>
       
       <!-- Top Right: Appearance Mode Switcher Pill -->
-      <div class="flex items-center gap-1 rounded-xl p-0.5 border border-hairline flex-shrink-0" style="background-color: var(--mt-bg, #323437); border-color: var(--site-hairline);">
+      <div class="flex items-center gap-1 rounded-xl p-0.5 border border-hairline flex-shrink-0" style="background-color: var(--mt-bg, #282a36); border-color: var(--site-hairline);">
         <button
           type="button"
           id="prac-mode-theme-btn"
           class="prac-style-toggle active px-2.5 py-1 rounded-lg text-[10px] font-bold transition cursor-pointer"
-          style="background-color: var(--mt-main, #e2b714); color: var(--site-on-primary, var(--mt-bg, #323437));"
+          style="background-color: var(--mt-main, #bd93f9); color: var(--site-on-primary, var(--mt-bg, #282a36));"
           title="Keys 100% styled to match website theme"
         >
           🎨 Theme Match
@@ -424,7 +424,7 @@
           type="button"
           id="prac-mode-quad-btn"
           class="prac-style-toggle px-2.5 py-1 rounded-lg text-[10px] font-bold transition cursor-pointer opacity-70 hover:opacity-100"
-          style="color: var(--mt-text, #d1d0c5);"
+          style="color: var(--mt-text, #f8f8f2);"
           title="Keys show color-coded finger quadrants"
         >
           🌈 Quadrants
@@ -444,14 +444,14 @@
   <div
     id="prac-result-view"
     class="hidden my-4 rounded-3xl p-6 sm:p-8 border border-hairline shadow-2xl font-mono text-xs animate-in fade-in zoom-in-95 duration-200"
-    style="background-color: var(--mt-sub-alt, #2c2e31);"
+    style="background-color: var(--mt-sub-alt, #21222c);"
   >
     <div class="flex items-center justify-between pb-4 border-b border-hairline mb-6">
       <div class="flex items-center gap-2.5">
         <span id="prac-scorecard-icon" class="text-3xl">🎉</span>
         <div>
-          <h3 id="prac-scorecard-title" class="text-lg font-bold" style="color: var(--mt-text, #d1d0c5);">Drill Completed!</h3>
-          <p class="text-[11px]" style="color: var(--mt-sub, #646669);">Touch-typing muscle memory reinforced.</p>
+          <h3 id="prac-scorecard-title" class="text-lg font-bold" style="color: var(--mt-text, #f8f8f2);">Drill Completed!</h3>
+          <p class="text-[11px]" style="color: var(--mt-sub, #6272a4);">Touch-typing muscle memory reinforced.</p>
         </div>
       </div>
 
@@ -462,20 +462,20 @@
 
     <!-- Metrics Hero -->
     <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 mb-6">
-      <div class="rounded-2xl border border-hairline p-4" style="background-color: var(--mt-bg, #323437);">
-        <span class="text-[10px] uppercase" style="color: var(--mt-sub, #646669);">Net WPM</span>
-        <div id="prac-res-wpm" class="text-3xl font-bold mt-1" style="color: var(--mt-main, #e2b714);">0</div>
+      <div class="rounded-2xl border border-hairline p-4" style="background-color: var(--mt-bg, #282a36);">
+        <span class="text-[10px] uppercase" style="color: var(--mt-sub, #6272a4);">Net WPM</span>
+        <div id="prac-res-wpm" class="text-3xl font-bold mt-1" style="color: var(--mt-main, #bd93f9);">0</div>
       </div>
-      <div class="rounded-2xl border border-hairline p-4" style="background-color: var(--mt-bg, #323437);">
-        <span class="text-[10px] uppercase" style="color: var(--mt-sub, #646669);">Accuracy</span>
-        <div id="prac-res-acc" class="text-3xl font-bold mt-1" style="color: var(--mt-text, #d1d0c5);">100%</div>
+      <div class="rounded-2xl border border-hairline p-4" style="background-color: var(--mt-bg, #282a36);">
+        <span class="text-[10px] uppercase" style="color: var(--mt-sub, #6272a4);">Accuracy</span>
+        <div id="prac-res-acc" class="text-3xl font-bold mt-1" style="color: var(--mt-text, #f8f8f2);">100%</div>
       </div>
-      <div class="rounded-2xl border border-hairline p-4" style="background-color: var(--mt-bg, #323437);">
-        <span class="text-[10px] uppercase" style="color: var(--mt-sub, #646669);">Max Streak</span>
+      <div class="rounded-2xl border border-hairline p-4" style="background-color: var(--mt-bg, #282a36);">
+        <span class="text-[10px] uppercase" style="color: var(--mt-sub, #6272a4);">Max Streak</span>
         <div id="prac-res-streak" class="text-3xl font-bold mt-1 text-warning">0x</div>
       </div>
-      <div class="rounded-2xl border border-hairline p-4" style="background-color: var(--mt-bg, #323437);">
-        <span class="text-[10px] uppercase" style="color: var(--mt-sub, #646669);">Errors</span>
+      <div class="rounded-2xl border border-hairline p-4" style="background-color: var(--mt-bg, #282a36);">
+        <span class="text-[10px] uppercase" style="color: var(--mt-sub, #6272a4);">Errors</span>
         <div id="prac-res-errors" class="text-3xl font-bold mt-1 text-error">0</div>
       </div>
     </div>
@@ -487,7 +487,7 @@
           type="button"
           id="prac-next-drill-btn"
           class="flex items-center gap-2 rounded-xl px-5 py-2.5 text-xs font-bold shadow-lg transition hover:scale-105 active:scale-95 cursor-pointer"
-          style="background-color: var(--mt-main, var(--site-primary, #e2b714)); color: var(--site-on-primary, var(--mt-bg, #323437));"
+          style="background-color: var(--mt-main, var(--site-primary, #bd93f9)); color: var(--site-on-primary, var(--mt-bg, #282a36));"
         >
           <span>Next Drill →</span>
         </button>
@@ -516,27 +516,27 @@
   >
     <div
       class="w-full max-w-lg rounded-3xl p-6 border border-hairline shadow-2xl font-mono relative"
-      style="background-color: var(--mt-bg, #323437); color: var(--mt-text, #d1d0c5);"
+      style="background-color: var(--mt-bg, #282a36); color: var(--mt-text, #f8f8f2);"
     >
       <div class="flex items-center justify-between pb-3 border-b border-hairline mb-4">
-        <h3 class="text-sm font-bold" style="color: var(--mt-main, #e2b714);">Custom Practice Text</h3>
+        <h3 class="text-sm font-bold" style="color: var(--mt-main, #bd93f9);">Custom Practice Text</h3>
         <button type="button" id="prac-custom-close" class="text-base px-2 hover:opacity-75 cursor-pointer">✕</button>
       </div>
 
       <div class="mb-4">
-        <label class="block text-xs mb-2" style="color: var(--mt-sub, #646669);">Paste any custom passage or programming drill:</label>
+        <label class="block text-xs mb-2" style="color: var(--mt-sub, #6272a4);">Paste any custom passage or programming drill:</label>
         <textarea
           id="prac-custom-textarea"
           rows="5"
           placeholder="Paste articles, code snippets, vocabulary lists, or numbers here..."
           class="w-full rounded-xl p-3 text-xs leading-relaxed border border-hairline focus:outline-none font-mono"
-          style="background-color: var(--mt-sub-alt, #2c2e31); color: var(--mt-text, #d1d0c5);"
+          style="background-color: var(--mt-sub-alt, #21222c); color: var(--mt-text, #f8f8f2);"
         ></textarea>
       </div>
 
       <div class="flex items-center justify-end gap-2 text-xs">
         <button type="button" id="prac-custom-cancel" class="rounded-xl px-4 py-2 font-bold cursor-pointer hover:bg-canvas-soft">Cancel</button>
-        <button type="button" id="prac-custom-apply" class="rounded-xl px-5 py-2 font-bold shadow-md cursor-pointer" style="background-color: var(--mt-main, #e2b714); color: var(--site-on-primary, var(--mt-bg, #323437));">Set & Practice</button>
+        <button type="button" id="prac-custom-apply" class="rounded-xl px-5 py-2 font-bold shadow-md cursor-pointer" style="background-color: var(--mt-main, #bd93f9); color: var(--site-on-primary, var(--mt-bg, #282a36));">Set & Practice</button>
       </div>
     </div>
   </div>
@@ -713,7 +713,7 @@
           btn.className = 'prac-keycap relative flex flex-col items-center justify-center rounded-xl font-bold cursor-pointer';
           
           // Apply Dynamic Theme Styling
-          const topAccentColor = keyboardColorMode === 'theme' ? 'var(--mt-sub, #646669)' : fData.color;
+          const topAccentColor = keyboardColorMode === 'theme' ? 'var(--mt-sub, #6272a4)' : fData.color;
           const borderColor = keyboardColorMode === 'theme' ? 'var(--site-hairline, rgba(255, 255, 255, 0.08))' : fData.borderTint;
 
           btn.style.cssText = `
@@ -721,8 +721,8 @@
             height: var(--key-height);
             flex-shrink: 0;
             flex-grow: 0;
-            background-color: var(--mt-bg, var(--site-canvas, #2c2e31));
-            color: var(--mt-text, var(--site-ink, #d1d0c5));
+            background-color: var(--mt-bg, var(--site-canvas, #21222c));
+            color: var(--mt-text, var(--site-ink, #f8f8f2));
             border: 1px solid ${borderColor};
             border-top: 3px solid ${topAccentColor};
             box-shadow: 0 3px 0 0 rgba(0, 0, 0, 0.4), 0 4px 6px -1px rgba(0, 0, 0, 0.25);
@@ -733,30 +733,30 @@
           btn.setAttribute('data-quadrant-color', fData.color);
 
           // Labels with clean theme typography
-          const subTextColor = keyboardColorMode === 'theme' ? 'var(--mt-sub, #646669)' : fData.color;
+          const subTextColor = keyboardColorMode === 'theme' ? 'var(--mt-sub, #6272a4)' : fData.color;
 
           if (keyDef.s) {
             btn.innerHTML = `
               <span class="text-[9px] sm:text-[10px] leading-none opacity-80" style="color: ${subTextColor};">${keyDef.s}</span>
-              <span class="text-xs sm:text-sm font-bold leading-none mt-1" style="color: var(--mt-text, #d1d0c5);">${keyDef.display}</span>
+              <span class="text-xs sm:text-sm font-bold leading-none mt-1" style="color: var(--mt-text, #f8f8f2);">${keyDef.display}</span>
             `;
           } else if (keyDef.k === ' ') {
             btn.innerHTML = `
               <span class="text-[10px] sm:text-[11px] uppercase tracking-widest font-bold opacity-80" style="color: ${subTextColor};">SPACEBAR</span>
             `;
           } else if (keyDef.isAnchor) {
-            const anchorBumpColor = keyboardColorMode === 'theme' ? 'var(--mt-main, #e2b714)' : fData.color;
+            const anchorBumpColor = keyboardColorMode === 'theme' ? 'var(--mt-main, #bd93f9)' : fData.color;
             btn.innerHTML = `
-              <span class="text-xs sm:text-sm font-bold leading-none" style="color: var(--mt-text, #d1d0c5);">${keyDef.display}</span>
+              <span class="text-xs sm:text-sm font-bold leading-none" style="color: var(--mt-text, #f8f8f2);">${keyDef.display}</span>
               <span class="w-3.5 sm:w-4 h-1 rounded-full mt-1.5 shadow-sm" style="background-color: ${anchorBumpColor};"></span>
             `;
           } else if (keyDef.w > 1.0) {
             btn.innerHTML = `
-              <span class="text-[9px] sm:text-[10px] uppercase font-bold tracking-wider opacity-85" style="color: var(--mt-sub, #646669);">${keyDef.display}</span>
+              <span class="text-[9px] sm:text-[10px] uppercase font-bold tracking-wider opacity-85" style="color: var(--mt-sub, #6272a4);">${keyDef.display}</span>
             `;
           } else {
             btn.innerHTML = `
-              <span class="text-xs sm:text-sm font-bold leading-none" style="color: var(--mt-text, #d1d0c5);">${keyDef.display}</span>
+              <span class="text-xs sm:text-sm font-bold leading-none" style="color: var(--mt-text, #f8f8f2);">${keyDef.display}</span>
             `;
           }
 
@@ -862,7 +862,7 @@
           letterSpan.textContent = ch;
           letterSpan.className = 'prac-letter transition-colors';
           letterSpan.setAttribute('data-char-idx', `${cIdx}`);
-          letterSpan.style.color = 'var(--mt-sub, #646669)';
+          letterSpan.style.color = 'var(--mt-sub, #6272a4)';
           wordDiv.appendChild(letterSpan);
         });
 
@@ -923,7 +923,7 @@
       if (!targetChar) return;
 
       const fData = getFingerQuadrantData(targetChar);
-      const highlightColor = keyboardColorMode === 'theme' ? 'var(--mt-main, var(--site-primary, #e2b714))' : fData.color;
+      const highlightColor = keyboardColorMode === 'theme' ? 'var(--mt-main, var(--site-primary, #bd93f9))' : fData.color;
 
       // Update Ribbon
       if (fingerDot) fingerDot.style.backgroundColor = highlightColor;
@@ -944,12 +944,12 @@
         const el = kc as HTMLElement;
         const defaultBorder = el.getAttribute('data-default-border') || 'var(--site-hairline)';
         const quadColor = el.getAttribute('data-quadrant-color') || '#ffffff';
-        const topColor = keyboardColorMode === 'theme' ? 'var(--mt-sub, #646669)' : quadColor;
+        const topColor = keyboardColorMode === 'theme' ? 'var(--mt-sub, #6272a4)' : quadColor;
 
         el.style.boxShadow = '0 3px 0 0 rgba(0, 0, 0, 0.4), 0 4px 6px -1px rgba(0, 0, 0, 0.25)';
         el.style.transform = 'translateY(0px) scale(1)';
-        el.style.backgroundColor = 'var(--mt-bg, var(--site-canvas, #2c2e31))';
-        el.style.color = 'var(--mt-text, var(--site-ink, #d1d0c5))';
+        el.style.backgroundColor = 'var(--mt-bg, var(--site-canvas, #21222c))';
+        el.style.color = 'var(--mt-text, var(--site-ink, #f8f8f2))';
         el.style.borderColor = defaultBorder;
         el.style.borderTop = `3px solid ${topColor}`;
         el.classList.remove('ring-2', 'ring-offset-1');
@@ -965,7 +965,7 @@
         matchedKeycap.style.boxShadow = `0 0 24px 4px ${highlightColor}, 0 3px 0 0 rgba(0, 0, 0, 0.5)`;
         matchedKeycap.style.transform = 'translateY(-3px) scale(1.05)';
         matchedKeycap.style.backgroundColor = highlightColor;
-        matchedKeycap.style.color = 'var(--site-on-primary, var(--mt-bg, #323437))';
+        matchedKeycap.style.color = 'var(--site-on-primary, var(--mt-bg, #282a36))';
         matchedKeycap.style.borderColor = highlightColor;
         matchedKeycap.style.borderTop = `3px solid ${highlightColor}`;
         matchedKeycap.classList.add('ring-2');
@@ -1015,7 +1015,7 @@
           if (letters && currentCharIndex < letters.length) {
             // Penalize untyped characters
             for (let i = currentCharIndex; i < letters.length; i++) {
-              letters[i].style.color = 'var(--mt-error, #ca4754)';
+              letters[i].style.color = 'var(--mt-error, #ff5555)';
               letters[i].style.opacity = '0.5';
               errorChars++;
               if (wordCharStates[currentWordIndex]) wordCharStates[currentWordIndex][i] = false;
@@ -1058,7 +1058,7 @@
 
           if (wordCharStates[currentWordIndex]) wordCharStates[currentWordIndex][currentCharIndex] = null;
           if (letters && letters[currentCharIndex]) {
-            letters[currentCharIndex].style.color = 'var(--mt-sub, #646669)';
+            letters[currentCharIndex].style.color = 'var(--mt-sub, #6272a4)';
             letters[currentCharIndex].style.opacity = '1';
           }
           positionCaret();
@@ -1112,14 +1112,14 @@
             maxStreak = Math.max(maxStreak, currentStreak);
             if (wordCharStates[currentWordIndex]) wordCharStates[currentWordIndex][currentCharIndex] = true;
             soundEngine.playKey();
-            letterEl.style.color = 'var(--mt-text, #d1d0c5)';
+            letterEl.style.color = 'var(--mt-text, #f8f8f2)';
             letterEl.style.fontWeight = 'bold';
           } else {
             errorChars++;
             currentStreak = 0;
             if (wordCharStates[currentWordIndex]) wordCharStates[currentWordIndex][currentCharIndex] = false;
             soundEngine.playError();
-            letterEl.style.color = 'var(--mt-error, #ca4754)';
+            letterEl.style.color = 'var(--mt-error, #ff5555)';
             letterEl.style.fontWeight = 'bold';
           }
         }
@@ -1322,14 +1322,14 @@
       keyboardColorMode = 'theme';
       localStorage.setItem('prac_keyboard_mode', 'theme');
       modeThemeBtn.classList.add('active');
-      modeThemeBtn.style.backgroundColor = 'var(--mt-main, #e2b714)';
-      modeThemeBtn.style.color = 'var(--site-on-primary, var(--mt-bg, #323437))';
+      modeThemeBtn.style.backgroundColor = 'var(--mt-main, #bd93f9)';
+      modeThemeBtn.style.color = 'var(--site-on-primary, var(--mt-bg, #282a36))';
       modeThemeBtn.classList.remove('opacity-70');
       
       modeQuadBtn?.classList.remove('active');
       if (modeQuadBtn) {
         modeQuadBtn.style.backgroundColor = 'transparent';
-        modeQuadBtn.style.color = 'var(--mt-text, #d1d0c5)';
+        modeQuadBtn.style.color = 'var(--mt-text, #f8f8f2)';
         modeQuadBtn.classList.add('opacity-70');
       }
       renderVirtualKeyboardDOM();
@@ -1339,14 +1339,14 @@
       keyboardColorMode = 'quadrant';
       localStorage.setItem('prac_keyboard_mode', 'quadrant');
       modeQuadBtn.classList.add('active');
-      modeQuadBtn.style.backgroundColor = 'var(--mt-main, #e2b714)';
-      modeQuadBtn.style.color = 'var(--site-on-primary, var(--mt-bg, #323437))';
+      modeQuadBtn.style.backgroundColor = 'var(--mt-main, #bd93f9)';
+      modeQuadBtn.style.color = 'var(--site-on-primary, var(--mt-bg, #282a36))';
       modeQuadBtn.classList.remove('opacity-70');
 
       modeThemeBtn?.classList.remove('active');
       if (modeThemeBtn) {
         modeThemeBtn.style.backgroundColor = 'transparent';
-        modeThemeBtn.style.color = 'var(--mt-text, #d1d0c5)';
+        modeThemeBtn.style.color = 'var(--mt-text, #f8f8f2)';
         modeThemeBtn.classList.add('opacity-70');
       }
       renderVirtualKeyboardDOM();
@@ -1449,19 +1449,19 @@
     const updatePracScriptUI = () => {
       if (scriptNativeBtn && scriptLatinBtn) {
         if (scriptMode === 'native') {
-          scriptNativeBtn.style.backgroundColor = 'var(--mt-main, #e2b714)';
-          scriptNativeBtn.style.color = 'var(--mt-bg, #323437)';
+          scriptNativeBtn.style.backgroundColor = 'var(--mt-main, #bd93f9)';
+          scriptNativeBtn.style.color = 'var(--mt-bg, #282a36)';
           scriptNativeBtn.classList.remove('opacity-70');
           scriptLatinBtn.style.backgroundColor = 'transparent';
-          scriptLatinBtn.style.color = 'var(--mt-text, #d1d0c5)';
+          scriptLatinBtn.style.color = 'var(--mt-text, #f8f8f2)';
           scriptLatinBtn.classList.add('opacity-70');
           if (phoneticBadge) phoneticBadge.classList.remove('hidden');
         } else {
-          scriptLatinBtn.style.backgroundColor = 'var(--mt-main, #e2b714)';
-          scriptLatinBtn.style.color = 'var(--mt-bg, #323437)';
+          scriptLatinBtn.style.backgroundColor = 'var(--mt-main, #bd93f9)';
+          scriptLatinBtn.style.color = 'var(--mt-bg, #282a36)';
           scriptLatinBtn.classList.remove('opacity-70');
           scriptNativeBtn.style.backgroundColor = 'transparent';
-          scriptNativeBtn.style.color = 'var(--mt-text, #d1d0c5)';
+          scriptNativeBtn.style.color = 'var(--mt-text, #f8f8f2)';
           scriptNativeBtn.classList.add('opacity-70');
           if (phoneticBadge) phoneticBadge.classList.add('hidden');
         }
@@ -1488,14 +1488,14 @@
       catBtns.forEach(b => {
         b.classList.remove('active');
         (b as HTMLElement).style.backgroundColor = 'transparent';
-        (b as HTMLElement).style.color = 'var(--mt-text, var(--site-ink, #d1d0c5))';
+        (b as HTMLElement).style.color = 'var(--mt-text, var(--site-ink, #f8f8f2))';
         b.classList.add('opacity-75');
       });
       const matchBtn = root?.querySelector(`[data-drill="${drillName}"]`) as HTMLElement | null;
       if (matchBtn) {
         matchBtn.classList.add('active');
-        matchBtn.style.backgroundColor = 'var(--mt-main, var(--site-primary, #e2b714))';
-        matchBtn.style.color = 'var(--site-on-primary, var(--mt-bg, #323437))';
+        matchBtn.style.backgroundColor = 'var(--mt-main, var(--site-primary, #bd93f9))';
+        matchBtn.style.color = 'var(--site-on-primary, var(--mt-bg, #282a36))';
         matchBtn.classList.remove('opacity-75');
       }
 
@@ -1507,37 +1507,37 @@
         const dot = qEl.querySelector('.dot-indicator') as HTMLElement | null;
 
         if (isMatch) {
-          qEl.style.backgroundColor = 'var(--mt-main, var(--site-primary, #e2b714))';
-          qEl.style.color = 'var(--site-on-primary, var(--mt-bg, #323437))';
-          qEl.style.borderColor = 'var(--mt-main, var(--site-primary, #e2b714))';
-          qEl.style.boxShadow = '0 0 14px 2px var(--mt-main, #e2b714)';
-          if (dot) dot.style.backgroundColor = 'var(--site-on-primary, var(--mt-bg, #323437))';
+          qEl.style.backgroundColor = 'var(--mt-main, var(--site-primary, #bd93f9))';
+          qEl.style.color = 'var(--site-on-primary, var(--mt-bg, #282a36))';
+          qEl.style.borderColor = 'var(--mt-main, var(--site-primary, #bd93f9))';
+          qEl.style.boxShadow = '0 0 14px 2px var(--mt-main, #bd93f9)';
+          if (dot) dot.style.backgroundColor = 'var(--site-on-primary, var(--mt-bg, #282a36))';
         } else {
-          qEl.style.backgroundColor = 'var(--mt-bg, #323437)';
-          qEl.style.color = 'var(--mt-text, #d1d0c5)';
+          qEl.style.backgroundColor = 'var(--mt-bg, #282a36)';
+          qEl.style.color = 'var(--mt-text, #f8f8f2)';
           qEl.style.borderColor = 'var(--site-hairline)';
           qEl.style.boxShadow = 'none';
 
           if (qDrill === 'pinkyDrills') {
-            qEl.style.borderLeft = '3.5px solid color-mix(in srgb, var(--mt-main, #e2b714) 35%, var(--mt-text, #d1d0c5) 65%)';
-            qEl.style.color = 'color-mix(in srgb, var(--mt-main, #e2b714) 35%, var(--mt-text, #d1d0c5) 65%)';
-            if (dot) dot.style.backgroundColor = 'color-mix(in srgb, var(--mt-main, #e2b714) 35%, var(--mt-text, #d1d0c5) 65%)';
+            qEl.style.borderLeft = '3.5px solid color-mix(in srgb, var(--mt-main, #bd93f9) 35%, var(--mt-text, #f8f8f2) 65%)';
+            qEl.style.color = 'color-mix(in srgb, var(--mt-main, #bd93f9) 35%, var(--mt-text, #f8f8f2) 65%)';
+            if (dot) dot.style.backgroundColor = 'color-mix(in srgb, var(--mt-main, #bd93f9) 35%, var(--mt-text, #f8f8f2) 65%)';
           } else if (qDrill === 'ringDrills') {
-            qEl.style.borderLeft = '3.5px solid color-mix(in srgb, var(--mt-main, #e2b714) 55%, var(--mt-sub, #646669) 45%)';
-            qEl.style.color = 'color-mix(in srgb, var(--mt-main, #e2b714) 55%, var(--mt-sub, #646669) 45%)';
-            if (dot) dot.style.backgroundColor = 'color-mix(in srgb, var(--mt-main, #e2b714) 55%, var(--mt-sub, #646669) 45%)';
+            qEl.style.borderLeft = '3.5px solid color-mix(in srgb, var(--mt-main, #bd93f9) 55%, var(--mt-sub, #6272a4) 45%)';
+            qEl.style.color = 'color-mix(in srgb, var(--mt-main, #bd93f9) 55%, var(--mt-sub, #6272a4) 45%)';
+            if (dot) dot.style.backgroundColor = 'color-mix(in srgb, var(--mt-main, #bd93f9) 55%, var(--mt-sub, #6272a4) 45%)';
           } else if (qDrill === 'middleDrills') {
-            qEl.style.borderLeft = '3.5px solid color-mix(in srgb, var(--mt-main, #e2b714) 80%, var(--mt-text, #d1d0c5) 20%)';
-            qEl.style.color = 'color-mix(in srgb, var(--mt-main, #e2b714) 80%, var(--mt-text, #d1d0c5) 20%)';
-            if (dot) dot.style.backgroundColor = 'color-mix(in srgb, var(--mt-main, #e2b714) 80%, var(--mt-text, #d1d0c5) 20%)';
+            qEl.style.borderLeft = '3.5px solid color-mix(in srgb, var(--mt-main, #bd93f9) 80%, var(--mt-text, #f8f8f2) 20%)';
+            qEl.style.color = 'color-mix(in srgb, var(--mt-main, #bd93f9) 80%, var(--mt-text, #f8f8f2) 20%)';
+            if (dot) dot.style.backgroundColor = 'color-mix(in srgb, var(--mt-main, #bd93f9) 80%, var(--mt-text, #f8f8f2) 20%)';
           } else if (qDrill === 'indexDrills') {
-            qEl.style.borderLeft = '3.5px solid var(--mt-main, #e2b714)';
-            qEl.style.color = 'var(--mt-main, #e2b714)';
-            if (dot) dot.style.backgroundColor = 'var(--mt-main, #e2b714)';
+            qEl.style.borderLeft = '3.5px solid var(--mt-main, #bd93f9)';
+            qEl.style.color = 'var(--mt-main, #bd93f9)';
+            if (dot) dot.style.backgroundColor = 'var(--mt-main, #bd93f9)';
           } else if (qDrill === 'thumbDrills') {
-            qEl.style.borderLeft = '3.5px solid var(--mt-caret, var(--mt-main, #e2b714))';
-            qEl.style.color = 'var(--mt-caret, var(--mt-main, #e2b714))';
-            if (dot) dot.style.backgroundColor = 'var(--mt-caret, var(--mt-main, #e2b714))';
+            qEl.style.borderLeft = '3.5px solid var(--mt-caret, var(--mt-main, #bd93f9))';
+            qEl.style.color = 'var(--mt-caret, var(--mt-main, #bd93f9))';
+            if (dot) dot.style.backgroundColor = 'var(--mt-caret, var(--mt-main, #bd93f9))';
           }
         }
       });
@@ -1586,12 +1586,12 @@
         countBtns.forEach(b => {
           b.classList.remove('active', 'font-bold');
           (b as HTMLElement).style.backgroundColor = 'transparent';
-          (b as HTMLElement).style.color = 'var(--mt-text, var(--site-ink, #d1d0c5))';
+          (b as HTMLElement).style.color = 'var(--mt-text, var(--site-ink, #f8f8f2))';
           b.classList.add('opacity-75');
         });
         btn.classList.add('active', 'font-bold');
-        (btn as HTMLElement).style.backgroundColor = 'var(--mt-main, var(--site-primary, #e2b714))';
-        (btn as HTMLElement).style.color = 'var(--site-on-primary, var(--mt-bg, #323437))';
+        (btn as HTMLElement).style.backgroundColor = 'var(--mt-main, var(--site-primary, #bd93f9))';
+        (btn as HTMLElement).style.color = 'var(--site-on-primary, var(--mt-bg, #282a36))';
         btn.classList.remove('opacity-75');
 
         targetWordCount = parseInt(btn.getAttribute('data-count') || '20', 10);

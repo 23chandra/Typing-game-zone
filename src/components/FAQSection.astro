@@ -72,7 +72,7 @@ const faqSchema = generateFAQSchema(FAQ_DATA);
             ? 'active bg-ink text-on-primary shadow-level-1'
             : 'border border-hairline bg-canvas-soft text-body hover:text-ink hover:bg-canvas'
         }`}
-        style={(cat.id === initialCategory || (initialCategory === 'all' && idx === 0)) ? 'background-color: var(--site-primary, #e2b714); color: var(--site-on-primary, #323437);' : ''}
+        style={(cat.id === initialCategory || (initialCategory === 'all' && idx === 0)) ? 'background-color: var(--site-primary, #bd93f9); color: var(--site-on-primary, #282a36);' : ''}
       >
         <span>{cat.icon}</span>
         <span data-i18n={`faq.cat.${cat.id}`}>{cat.label}</span>
@@ -252,8 +252,8 @@ const faqSchema = generateFAQSchema(FAQ_DATA);
         (b as HTMLElement).style.color = '';
         if (i === 0) {
           b.classList.add('active');
-          (b as HTMLElement).style.backgroundColor = 'var(--site-primary, #e2b714)';
-          (b as HTMLElement).style.color = 'var(--site-on-primary, #323437)';
+          (b as HTMLElement).style.backgroundColor = 'var(--site-primary, #bd93f9)';
+          (b as HTMLElement).style.color = 'var(--site-on-primary, #282a36)';
         }
       });
 
@@ -274,8 +274,8 @@ const faqSchema = generateFAQSchema(FAQ_DATA);
         });
 
         btn.classList.add('active');
-        (btn as HTMLElement).style.backgroundColor = 'var(--site-primary, #e2b714)';
-        (btn as HTMLElement).style.color = 'var(--site-on-primary, #323437)';
+        (btn as HTMLElement).style.backgroundColor = 'var(--site-primary, #bd93f9)';
+        (btn as HTMLElement).style.color = 'var(--site-on-primary, #282a36)';
 
         currentCategory = btn.getAttribute('data-faq-category') || 'all';
         const labelKey = `faq.cat.${currentCategory}`;

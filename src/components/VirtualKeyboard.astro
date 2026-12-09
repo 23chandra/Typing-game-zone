@@ -15,7 +15,7 @@
             type="button"
             id="vk-mode-touch-btn"
             class="vk-mode-btn active px-2.5 py-1 rounded-md text-[10px] font-bold transition cursor-pointer"
-            style="background-color: var(--site-primary, #e2b714); color: var(--site-on-primary, #323437);"
+            style="background-color: var(--site-primary, #bd93f9); color: var(--site-on-primary, #282a36);"
           >
             🎮 Touch Keys
           </button>
@@ -31,7 +31,7 @@
         <!-- Layout Switcher Pills -->
         <div class="flex items-center gap-1 overflow-x-auto no-scrollbar max-w-full pb-0.5" id="vk-layout-switcher">
           <span class="text-[9px] uppercase font-bold text-mute whitespace-nowrap">Layout:</span>
-          <button type="button" data-layout="qwerty" class="vk-layout-btn active px-2 py-0.5 rounded text-[10px] font-bold border transition cursor-pointer whitespace-nowrap" style="background-color: var(--site-primary, #e2b714); color: var(--site-on-primary, #323437); border-color: var(--site-primary, #e2b714);">QWERTY</button>
+          <button type="button" data-layout="qwerty" class="vk-layout-btn active px-2 py-0.5 rounded text-[10px] font-bold border transition cursor-pointer whitespace-nowrap" style="background-color: var(--site-primary, #bd93f9); color: var(--site-on-primary, #282a36); border-color: var(--site-primary, #bd93f9);">QWERTY</button>
           <button type="button" data-layout="azerty" class="vk-layout-btn px-2 py-0.5 rounded text-[10px] font-bold border border-hairline bg-canvas-soft text-mute hover:text-ink transition cursor-pointer whitespace-nowrap">AZERTY</button>
           <button type="button" data-layout="qwertz" class="vk-layout-btn px-2 py-0.5 rounded text-[10px] font-bold border border-hairline bg-canvas-soft text-mute hover:text-ink transition cursor-pointer whitespace-nowrap">QWERTZ</button>
           <button type="button" data-layout="dvorak" class="vk-layout-btn px-2 py-0.5 rounded text-[10px] font-bold border border-hairline bg-canvas-soft text-mute hover:text-ink transition cursor-pointer whitespace-nowrap">DVORAK</button>
@@ -150,8 +150,8 @@
         nativeInputBox?.classList.remove('hidden');
         modeNativeBtn?.classList.add('active');
         if (modeNativeBtn) {
-          modeNativeBtn.style.backgroundColor = 'var(--site-primary, #e2b714)';
-          modeNativeBtn.style.color = 'var(--site-on-primary, #323437)';
+          modeNativeBtn.style.backgroundColor = 'var(--site-primary, #bd93f9)';
+          modeNativeBtn.style.color = 'var(--site-on-primary, #282a36)';
         }
         modeTouchBtn?.classList.remove('active');
         if (modeTouchBtn) {
@@ -163,8 +163,8 @@
         nativeInputBox?.classList.add('hidden');
         modeTouchBtn?.classList.add('active');
         if (modeTouchBtn) {
-          modeTouchBtn.style.backgroundColor = 'var(--site-primary, #e2b714)';
-          modeTouchBtn.style.color = 'var(--site-on-primary, #323437)';
+          modeTouchBtn.style.backgroundColor = 'var(--site-primary, #bd93f9)';
+          modeTouchBtn.style.color = 'var(--site-on-primary, #282a36)';
         }
         modeNativeBtn?.classList.remove('active');
         if (modeNativeBtn) {
@@ -262,9 +262,9 @@
         const lKey = btn.getAttribute('data-layout');
         if (lKey === layoutKey) {
           btn.classList.add('active');
-          (btn as HTMLElement).style.backgroundColor = 'var(--site-primary, #e2b714)';
-          (btn as HTMLElement).style.color = 'var(--site-on-primary, #323437)';
-          (btn as HTMLElement).style.borderColor = 'var(--site-primary, #e2b714)';
+          (btn as HTMLElement).style.backgroundColor = 'var(--site-primary, #bd93f9)';
+          (btn as HTMLElement).style.color = 'var(--site-on-primary, #282a36)';
+          (btn as HTMLElement).style.borderColor = 'var(--site-primary, #bd93f9)';
         } else {
           btn.classList.remove('active');
           (btn as HTMLElement).style.backgroundColor = '';

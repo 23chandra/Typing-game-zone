@@ -137,15 +137,15 @@ export class KeyMasterGame extends BaseGame {
   // Get active website theme colors from root CSS variables
   private getThemeColors() {
     if (typeof document === 'undefined') {
-      return { bg: '#323437', subAlt: '#2c2e31', main: '#e2b714', text: '#d1d0c5', sub: '#646669', isLight: false };
+      return { bg: '#282a36', subAlt: '#21222c', main: '#bd93f9', text: '#f8f8f2', sub: '#6272a4', isLight: false };
     }
     const rootEl = document.documentElement;
     const computed = getComputedStyle(rootEl);
-    const bg = computed.getPropertyValue('--mt-bg').trim() || '#323437';
-    const subAlt = computed.getPropertyValue('--mt-sub-alt').trim() || '#2c2e31';
-    const main = computed.getPropertyValue('--mt-main').trim() || '#e2b714';
-    const text = computed.getPropertyValue('--mt-text').trim() || '#d1d0c5';
-    const sub = computed.getPropertyValue('--mt-sub').trim() || '#646669';
+    const bg = computed.getPropertyValue('--mt-bg').trim() || '#282a36';
+    const subAlt = computed.getPropertyValue('--mt-sub-alt').trim() || '#21222c';
+    const main = computed.getPropertyValue('--mt-main').trim() || '#bd93f9';
+    const text = computed.getPropertyValue('--mt-text').trim() || '#f8f8f2';
+    const sub = computed.getPropertyValue('--mt-sub').trim() || '#6272a4';
     const isLight = !rootEl.classList.contains('dark');
 
     return { bg, subAlt, main, text, sub, isLight };

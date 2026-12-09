@@ -11,17 +11,17 @@
 >
   <div
     class="w-full max-w-xl rounded-3xl p-4 sm:p-6 border shadow-2xl relative flex flex-col max-h-[75vh] animate-in fade-in zoom-in-95 duration-150"
-    style="background-color: var(--site-bg, #323437); border-color: var(--site-primary, #e2b714); color: var(--site-ink, #d1d0c5);"
+    style="background-color: var(--site-bg, #282a36); border-color: var(--site-primary, #bd93f9); color: var(--site-ink, #f8f8f2);"
   >
     <!-- Search Input Row -->
     <div class="relative mb-3">
-      <span class="absolute left-3.5 top-3 text-sm font-bold" style="color: var(--site-primary, #e2b714);">></span>
+      <span class="absolute left-3.5 top-3 text-sm font-bold" style="color: var(--site-primary, #bd93f9);">></span>
       <input
         type="text"
         id="global-cmd-search"
         placeholder="Type to search themes, games, sounds, pages... (e.g. matrix, dracula, arcade)"
         class="w-full rounded-2xl pl-8 pr-8 py-2.5 text-xs font-mono border focus:outline-none shadow-inner"
-        style="background-color: var(--site-canvas, #2c2e31); border-color: var(--site-mute, #646669); color: var(--site-ink, #d1d0c5);"
+        style="background-color: var(--site-canvas, #21222c); border-color: var(--site-mute, #6272a4); color: var(--site-ink, #f8f8f2);"
         autocomplete="off"
         spellcheck="false"
       />
@@ -37,7 +37,7 @@
 
     <!-- Filter Category Chips -->
     <div class="flex items-center gap-1.5 pb-2 mb-2 border-b text-[11px] overflow-x-auto no-scrollbar max-w-full" style="border-color: var(--site-hairline, rgba(255,255,255,0.08));">
-      <button type="button" data-cmd-filter="all" class="cmd-filter-pill active px-2.5 py-1 rounded-full font-bold transition cursor-pointer whitespace-nowrap flex-shrink-0" style="background-color: var(--site-primary, #e2b714); color: var(--site-on-primary, #323437);">All</button>
+      <button type="button" data-cmd-filter="all" class="cmd-filter-pill active px-2.5 py-1 rounded-full font-bold transition cursor-pointer whitespace-nowrap flex-shrink-0" style="background-color: var(--site-primary, #bd93f9); color: var(--site-on-primary, #282a36);">All</button>
       <button type="button" data-cmd-filter="themes" class="cmd-filter-pill px-2.5 py-1 rounded-full opacity-60 hover:opacity-100 transition cursor-pointer whitespace-nowrap flex-shrink-0">🎨 Themes (17)</button>
       <button type="button" data-cmd-filter="games" class="cmd-filter-pill px-2.5 py-1 rounded-full opacity-60 hover:opacity-100 transition cursor-pointer whitespace-nowrap flex-shrink-0">🎮 Games (21)</button>
       <button type="button" data-cmd-filter="sounds" class="cmd-filter-pill px-2.5 py-1 rounded-full opacity-60 hover:opacity-100 transition cursor-pointer whitespace-nowrap flex-shrink-0">🔊 Sounds</button>
@@ -50,7 +50,7 @@
     </div>
 
     <!-- Footer Instructions -->
-    <div class="pt-3 border-t mt-3 flex items-center justify-between text-[11px] select-none" style="border-color: var(--site-hairline, rgba(255,255,255,0.08)); color: var(--site-mute, #646669);">
+    <div class="pt-3 border-t mt-3 flex items-center justify-between text-[11px] select-none" style="border-color: var(--site-hairline, rgba(255,255,255,0.08)); color: var(--site-mute, #6272a4);">
       <div class="flex items-center gap-3">
         <span><kbd class="font-bold border px-1 py-0.5 rounded" style="border-color: var(--site-mute);">↑</kbd> <kbd class="font-bold border px-1 py-0.5 rounded" style="border-color: var(--site-mute);">↓</kbd> navigate</span>
         <span><kbd class="font-bold border px-1.5 py-0.5 rounded" style="border-color: var(--site-mute);">↵</kbd> select</span>
@@ -149,7 +149,7 @@
 
     function renderList(query = '') {
       const q = query.toLowerCase().trim();
-      const currentThemeId = localStorage.getItem('typing_theme') || 'serika_dark';
+      const currentThemeId = localStorage.getItem('typing_theme') || 'dracula';
 
       filteredList = allCommands.filter(c => {
         const matchesCategory = activeFilter === 'all' || c.category === activeFilter;
@@ -177,8 +177,8 @@
         itemBtn.className = `flex items-center justify-between p-2.5 rounded-2xl text-left transition cursor-pointer ${
           idx === selectedIndex ? 'font-bold shadow-md' : 'opacity-85 hover:opacity-100'
         }`;
-        itemBtn.style.backgroundColor = idx === selectedIndex ? 'var(--site-primary, #e2b714)' : 'var(--site-canvas, #2c2e31)';
-        itemBtn.style.color = idx === selectedIndex ? 'var(--site-on-primary, #323437)' : 'var(--site-ink, #d1d0c5)';
+        itemBtn.style.backgroundColor = idx === selectedIndex ? 'var(--site-primary, #bd93f9)' : 'var(--site-canvas, #21222c)';
+        itemBtn.style.color = idx === selectedIndex ? 'var(--site-on-primary, #282a36)' : 'var(--site-ink, #f8f8f2)';
         itemBtn.setAttribute('data-cmd-idx', `${idx}`);
 
         let dotsHtml = '';
@@ -216,13 +216,13 @@
       const items = listContainer.querySelectorAll('button');
       items.forEach((btn, idx) => {
         if (idx === selectedIndex) {
-          btn.style.backgroundColor = 'var(--site-primary, #e2b714)';
-          btn.style.color = 'var(--site-on-primary, #323437)';
+          btn.style.backgroundColor = 'var(--site-primary, #bd93f9)';
+          btn.style.color = 'var(--site-on-primary, #282a36)';
           btn.classList.add('font-bold', 'shadow-md');
           btn.scrollIntoView({ block: 'nearest' });
         } else {
-          btn.style.backgroundColor = 'var(--site-canvas, #2c2e31)';
-          btn.style.color = 'var(--site-ink, #d1d0c5)';
+          btn.style.backgroundColor = 'var(--site-canvas, #21222c)';
+          btn.style.color = 'var(--site-ink, #f8f8f2)';
           btn.classList.remove('font-bold', 'shadow-md');
         }
       });
@@ -292,8 +292,8 @@
           p.classList.add('opacity-60');
         });
         pill.classList.add('active');
-        (pill as HTMLElement).style.backgroundColor = 'var(--site-primary, #e2b714)';
-        (pill as HTMLElement).style.color = 'var(--site-on-primary, #323437)';
+        (pill as HTMLElement).style.backgroundColor = 'var(--site-primary, #bd93f9)';
+        (pill as HTMLElement).style.color = 'var(--site-on-primary, #282a36)';
         pill.classList.remove('opacity-60');
         activeFilter = pill.getAttribute('data-cmd-filter') || 'all';
         renderList(searchInput.value);

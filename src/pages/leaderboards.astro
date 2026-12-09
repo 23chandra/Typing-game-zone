@@ -54,7 +54,7 @@ const leaderboardStructuredData = {
 
       <!-- 1. Player Level & XP Progression Hero Banner -->
       <div class="mb-10 rounded-3xl border border-hairline bg-canvas p-6 sm:p-8 shadow-level-2 select-none relative overflow-hidden" id="player-hero-card">
-        <div class="absolute -right-12 -top-12 h-48 w-48 rounded-full opacity-10 blur-2xl pointer-events-none" style="background-color: var(--site-primary, #e2b714);"></div>
+        <div class="absolute -right-12 -top-12 h-48 w-48 rounded-full opacity-10 blur-2xl pointer-events-none" style="background-color: var(--site-primary, #bd93f9);"></div>
         
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
           <!-- Left: Rank Badge & Level Indicator -->
@@ -65,7 +65,7 @@ const leaderboardStructuredData = {
             <div class="flex-1">
               <div class="flex flex-wrap items-center gap-2 mb-1">
                 <h2 id="prof-rank-title" class="text-2xl sm:text-3xl font-bold text-ink tracking-tight">Novice Keyer</h2>
-                <span id="prof-level-badge" class="rounded-full px-3 py-0.5 text-xs font-mono font-bold" style="background-color: var(--site-primary, #e2b714); color: var(--site-on-primary, #323437);">Level 1</span>
+                <span id="prof-level-badge" class="rounded-full px-3 py-0.5 text-xs font-mono font-bold" style="background-color: var(--site-primary, #bd93f9); color: var(--site-on-primary, #282a36);">Level 1</span>
               </div>
               <p class="text-xs text-body mb-3">Earn XP by playing games, speed tests, and completing daily quests.</p>
               
@@ -76,7 +76,7 @@ const leaderboardStructuredData = {
                   <span id="prof-xp-ratio" class="font-bold text-ink">0 / 150 XP (0%)</span>
                 </div>
                 <div class="h-3 w-full rounded-full bg-canvas-soft border border-hairline overflow-hidden p-0.5 shadow-inner">
-                  <div id="prof-xp-bar" class="h-full rounded-full transition-all duration-500 ease-out" style="width: 0%; background-color: var(--site-primary, #e2b714);"></div>
+                  <div id="prof-xp-bar" class="h-full rounded-full transition-all duration-500 ease-out" style="width: 0%; background-color: var(--site-primary, #bd93f9);"></div>
                 </div>
               </div>
             </div>
@@ -154,7 +154,7 @@ const leaderboardStructuredData = {
             <!-- 52 columns of 7 day squares rendered via JavaScript -->
           </div>
           <!-- Floating Interactive Tooltip -->
-          <div id="heatmap-tooltip" class="absolute hidden pointer-events-none z-50 rounded-xl px-3 py-2 text-xs font-mono shadow-2xl border transition-opacity whitespace-nowrap" style="background-color: var(--site-canvas-soft, #2c2e31); border-color: var(--site-primary, #e2b714); color: var(--site-ink, #d1d0c5);"></div>
+          <div id="heatmap-tooltip" class="absolute hidden pointer-events-none z-50 rounded-xl px-3 py-2 text-xs font-mono shadow-2xl border transition-opacity whitespace-nowrap" style="background-color: var(--site-canvas-soft, #21222c); border-color: var(--site-primary, #bd93f9); color: var(--site-ink, #f8f8f2);"></div>
         </div>
 
         <!-- Heatmap Intensity Legend -->
@@ -166,10 +166,10 @@ const leaderboardStructuredData = {
           <div class="flex items-center gap-2">
             <span>Less</span>
             <span class="h-3 w-3 rounded-xs border border-hairline bg-canvas-soft inline-block"></span>
-            <span class="h-3 w-3 rounded-xs inline-block" style="background-color: color-mix(in srgb, var(--site-primary, #e2b714) 25%, var(--site-canvas-soft) 75%);"></span>
-            <span class="h-3 w-3 rounded-xs inline-block" style="background-color: color-mix(in srgb, var(--site-primary, #e2b714) 50%, var(--site-canvas-soft) 50%);"></span>
-            <span class="h-3 w-3 rounded-xs inline-block" style="background-color: color-mix(in srgb, var(--site-primary, #e2b714) 75%, var(--site-canvas-soft) 25%);"></span>
-            <span class="h-3 w-3 rounded-xs inline-block" style="background-color: var(--site-primary, #e2b714);"></span>
+            <span class="h-3 w-3 rounded-xs inline-block" style="background-color: color-mix(in srgb, var(--site-primary, #bd93f9) 25%, var(--site-canvas-soft) 75%);"></span>
+            <span class="h-3 w-3 rounded-xs inline-block" style="background-color: color-mix(in srgb, var(--site-primary, #bd93f9) 50%, var(--site-canvas-soft) 50%);"></span>
+            <span class="h-3 w-3 rounded-xs inline-block" style="background-color: color-mix(in srgb, var(--site-primary, #bd93f9) 75%, var(--site-canvas-soft) 25%);"></span>
+            <span class="h-3 w-3 rounded-xs inline-block" style="background-color: var(--site-primary, #bd93f9);"></span>
             <span>More</span>
           </div>
         </div>
@@ -212,7 +212,7 @@ const leaderboardStructuredData = {
           <a
             href="/practice"
             class="inline-flex items-center gap-1.5 rounded-full px-4 py-1.5 text-xs font-bold shadow-level-1 transition hover:opacity-90 active:scale-95"
-            style="background-color: var(--site-primary, #e2b714); color: var(--site-on-primary, #323437);"
+            style="background-color: var(--site-primary, #bd93f9); color: var(--site-on-primary, #282a36);"
           >
             <span data-i18n="lead.practiceDrills">Practice Drills →</span>
           </a>
@@ -385,7 +385,7 @@ const leaderboardStructuredData = {
               type="button"
               data-claim-quest="${quest.id}"
               class="w-full rounded-xl px-4 py-2 text-xs font-bold transition hover:scale-105 active:scale-95 cursor-pointer shadow-md"
-              style="background-color: var(--site-primary, #e2b714); color: var(--site-on-primary, #323437);"
+              style="background-color: var(--site-primary, #bd93f9); color: var(--site-on-primary, #282a36);"
             >
               🎉 Claim +${quest.xpReward} XP
             </button>
@@ -412,7 +412,7 @@ const leaderboardStructuredData = {
               <span>${progressPercent}%</span>
             </div>
             <div class="h-2 w-full rounded-full bg-canvas-soft overflow-hidden mb-3">
-              <div class="h-full rounded-full transition-all" style="width: ${progressPercent}%; background-color: var(--site-primary, #e2b714);"></div>
+              <div class="h-full rounded-full transition-all" style="width: ${progressPercent}%; background-color: var(--site-primary, #bd93f9);"></div>
             </div>
             <div class="text-right">
               ${actionHtml}
@@ -482,16 +482,16 @@ const leaderboardStructuredData = {
 
           // Intensity calculation
           if (words === 0 && xp === 0) {
-            cell.style.backgroundColor = 'var(--site-canvas-soft, #2c2e31)';
+            cell.style.backgroundColor = 'var(--site-canvas-soft, #21222c)';
             cell.style.border = '1px solid var(--site-hairline, rgba(255,255,255,0.06))';
           } else if (words < 100) {
-            cell.style.backgroundColor = 'color-mix(in srgb, var(--site-primary, #e2b714) 25%, var(--site-canvas-soft) 75%)';
+            cell.style.backgroundColor = 'color-mix(in srgb, var(--site-primary, #bd93f9) 25%, var(--site-canvas-soft) 75%)';
           } else if (words < 300) {
-            cell.style.backgroundColor = 'color-mix(in srgb, var(--site-primary, #e2b714) 50%, var(--site-canvas-soft) 50%)';
+            cell.style.backgroundColor = 'color-mix(in srgb, var(--site-primary, #bd93f9) 50%, var(--site-canvas-soft) 50%)';
           } else if (words < 700) {
-            cell.style.backgroundColor = 'color-mix(in srgb, var(--site-primary, #e2b714) 75%, var(--site-canvas-soft) 25%)';
+            cell.style.backgroundColor = 'color-mix(in srgb, var(--site-primary, #bd93f9) 75%, var(--site-canvas-soft) 25%)';
           } else {
-            cell.style.backgroundColor = 'var(--site-primary, #e2b714)';
+            cell.style.backgroundColor = 'var(--site-primary, #bd93f9)';
           }
 
           // Tooltip on Hover with horizontal scroll offset support
